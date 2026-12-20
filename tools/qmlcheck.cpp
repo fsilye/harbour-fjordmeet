@@ -12,9 +12,11 @@
 #include <QtQml>
 #include <QDirIterator>
 #include <cstdio>
+#include "account.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
+    qmlRegisterUncreatableType<Account>("FjordMeet", 1, 0, "Account", QStringLiteral("x"));
     QQmlEngine engine;
     int bad = 0;
     QDirIterator it(QString::fromLatin1(argv[1]), QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);

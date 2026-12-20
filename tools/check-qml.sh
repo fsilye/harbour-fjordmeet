@@ -13,13 +13,13 @@ cp tools/qmlcheck.cpp "$WORK/"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
 X="sb2 -t SailfishOS-'"$SAILFISH_SDK"'-i486"
-$X -m sdk-install -R zypper --non-interactive in qt5-qtdeclarative-devel sailfishsilica-qt5 >/dev/null 2>&1
+$X -m sdk-install -R zypper --non-interactive in qt5-qtdeclarative-devel libsailfishsecrets-devel sailfishsilica-qt5 >/dev/null 2>&1
 cd ~/t
 SRC=$(ls app/src/*.cpp 2>/dev/null | grep -v main.cpp || true)
 for h in app/src/*.h; do
     [ -f "$h" ] && grep -q Q_OBJECT "$h" && $X /usr/lib/qt5/bin/moc "$h" -o "moc_$(basename "$h" .h).cpp"
 done
 $X g++ -std=c++17 -fPIC -DQT_NO_CAST_FROM_ASCII -Iapp/src $SRC $(ls moc_*.cpp 2>/dev/null) qmlcheck.cpp -o qmlcheck \
-    $($X pkg-config --cflags --libs Qt5Quick Qt5Qml Qt5Gui)
+    $($X pkg-config --cflags --libs Qt5Quick Qt5Qml Qt5Network Qt5DBus Qt5Gui sailfishsecrets)
 QT_QPA_PLATFORM=minimal $X ./qmlcheck app/qml 2>&1 | grep -v "^QStandardPaths\|XDG_RUNTIME"
 '

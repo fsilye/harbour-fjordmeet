@@ -9,4 +9,10 @@ ApplicationWindow {
     initialPage: Component { ConversationsPage {} }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
+
+    // Logging in: the server's login page opens in the browser
+    Connections {
+        target: account
+        onOpenBrowser: Qt.openUrlExternally(url)
+    }
 }

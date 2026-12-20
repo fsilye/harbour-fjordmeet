@@ -61,33 +61,288 @@
     </message>
 </context>
 <context>
-    <name>BoardsPage</name>
+    <name>AccountPage</name>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="19"/>
+        <source>Yes</source>
+        <extracomment>Answer on the account page</extracomment>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="21"/>
+        <source>No</source>
+        <extracomment>Answer on the account page</extracomment>
+        <translation>Nei</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="35"/>
+        <source>Account</source>
+        <extracomment>Header of the account page</extracomment>
+        <translation>Konto</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="41"/>
+        <source>Server</source>
+        <extracomment>The address of the user&apos;s server</extracomment>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="46"/>
+        <source>User</source>
+        <extracomment>The user&apos;s id on the server</extracomment>
+        <translation>Bruker</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="52"/>
+        <source>Server version</source>
+        <extracomment>Version of the Nextcloud server</extracomment>
+        <translation>Serverversjon</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="57"/>
+        <source>Talk version</source>
+        <extracomment>Version of the Talk app on the server</extracomment>
+        <translation>Talk-versjon</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="63"/>
+        <source>Allowed on this server</source>
+        <extracomment>Section on the account page: what the server allows this user</extracomment>
+        <translation>Tillatt på denne serveren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="67"/>
+        <source>Calls</source>
+        <extracomment>Whether the server allows audio and video calls</extracomment>
+        <translation>Lyd- og videosamtaler</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="72"/>
+        <source>New conversations</source>
+        <extracomment>Whether this user may start new group conversations</extracomment>
+        <translation>Nye samtaler</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="77"/>
+        <source>Sharing files</source>
+        <extracomment>Whether this user may share files in conversations</extracomment>
+        <translation>Deling av filer</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="83"/>
+        <source>Longest message</source>
+        <extracomment>The longest message the server accepts</extracomment>
+        <translation>Lengste melding</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/AccountPage.qml" line="85"/>
+        <source>%n character(s)</source>
+        <extracomment>%n is a number of characters</extracomment>
+        <translation>
+            <numerusform>%n tegn</numerusform>
+            <numerusform>%n tegn</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="89"/>
+        <source>Talk features</source>
+        <extracomment>How many Talk features the server reports</extracomment>
+        <translation>Talk-funksjoner</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="101"/>
+        <source>Log out</source>
+        <extracomment>Button on the account page</extracomment>
+        <translation>Logg ut</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="103"/>
+        <source>Logging out</source>
+        <extracomment>Remorse timer text before logging out</extracomment>
+        <translation>Logger ut</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="113"/>
+        <source>Logging out also deletes FjordMeet&apos;s app password on the server.</source>
+        <extracomment>Below the log out button</extracomment>
+        <translation>Utlogging sletter også FjordMeets app-passord på serveren.</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsPage</name>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="21"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="22"/>
         <source>About FjordMeet</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation>Om FjordMeet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="32"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="28"/>
+        <source>Account</source>
+        <extracomment>Pulley menu of the conversations page: server, user, log out</extracomment>
+        <translation>Konto</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="35"/>
+        <source>Log in</source>
+        <extracomment>Pulley menu of the conversations page</extracomment>
+        <translation>Logg inn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="46"/>
         <source>Conversations</source>
         <extracomment>The page with the user&apos;s Talk conversations</extracomment>
         <translation>Samtaler</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="39"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="59"/>
+        <source>Logged in as %1</source>
+        <extracomment>%1 is the user&apos;s name on the server</extracomment>
+        <translation>Logget inn som %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="62"/>
+        <source>Logging out…</source>
+        <extracomment>While logging out</extracomment>
+        <translation>Logger ut …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="65"/>
         <source>Not connected</source>
-        <extracomment>The app has no Nextcloud account yet</extracomment>
+        <extracomment>The app has no account yet</extracomment>
         <translation>Ikke tilkoblet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="41"/>
-        <source>Logging in to your Nextcloud server comes in the next version</source>
-        <extracomment>Version 0.1 cannot log in yet</extracomment>
-        <translation>Innlogging på Nextcloud-serveren din kommer i neste versjon</translation>
+        <location filename="../qml/pages/ConversationsPage.qml" line="68"/>
+        <source>Logging in…</source>
+        <extracomment>While logging in</extracomment>
+        <translation>Logger inn …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="75"/>
+        <source>The conversations come in the next version</source>
+        <extracomment>Version 0.2 logs in, the conversations come in 0.3</extracomment>
+        <translation>Samtalene kommer i neste versjon</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="78"/>
+        <source>Pull down to log in to your Nextcloud server</source>
+        <extracomment>Hint when not logged in</extracomment>
+        <translation>Dra ned for å logge inn på Nextcloud-serveren din</translation>
+    </message>
+</context>
+<context>
+    <name>ErrorText</name>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="20"/>
+        <source>That is not a server address. Write it like cloud.example.org</source>
+        <extracomment>Login error: what the user typed cannot be a server</extracomment>
+        <translation>Dette er ikke en serveradresse. Skriv den slik: cloud.example.org</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="23"/>
+        <source>No Nextcloud server answered at this address (%1).</source>
+        <extracomment>Login error: %1 is the HTTP status</extracomment>
+        <translation>Ingen Nextcloud-server svarte på denne adressen (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="26"/>
+        <source>Could not reach the server: %1</source>
+        <extracomment>Login error: %1 is the network&apos;s own error text</extracomment>
+        <translation>Fikk ikke kontakt med serveren: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="29"/>
+        <source>The login took more than 20 minutes. Try again.</source>
+        <extracomment>Login error: the server keeps a login open for 20 minutes</extracomment>
+        <translation>Innloggingen tok mer enn 20 minutter. Prøv igjen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="32"/>
+        <source>Talk is not available for you on this server. It may not be installed, or it may be limited to certain groups. Ask the server&apos;s administrator.</source>
+        <extracomment>The server has no Talk app, or Talk is limited to groups the user is not in</extracomment>
+        <translation>Talk er ikke tilgjengelig for deg på denne serveren. Den er kanskje ikke installert, eller den er begrenset til bestemte grupper. Spør administratoren av serveren.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="35"/>
+        <source>The Talk app on this server is too old. FjordMeet needs Talk 12 or newer.</source>
+        <extracomment>The server&apos;s Talk lacks the conversation API FjordMeet needs (Talk 12 or newer)</extracomment>
+        <translation>Talk-appen på denne serveren er for gammel. FjordMeet trenger Talk 12 eller nyere.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="38"/>
+        <source>FjordMeet&apos;s access was removed on the server. Log in again.</source>
+        <extracomment>The app password was deleted on the server, e.g. under Settings &gt; Security</extracomment>
+        <translation>FjordMeets tilgang ble fjernet på serveren. Logg inn igjen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="41"/>
+        <source>Could not keep the app password safe on the phone: %1</source>
+        <extracomment>Sailfish Secrets could not store or read the app password. %1 is its error text</extracomment>
+        <translation>Kunne ikke lagre app-passordet trygt på telefonen: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="44"/>
+        <source>The server answered with an error (%1).</source>
+        <extracomment>Login error: %1 is the HTTP status</extracomment>
+        <translation>Serveren svarte med en feil (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>LoginPage</name>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="37"/>
+        <source>Log in</source>
+        <extracomment>Header of the login page</extracomment>
+        <translation>Logg inn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="47"/>
+        <source>FjordMeet opens your server&apos;s login page in the browser. Log in there and grant access. FjordMeet then gets an app password of its own; your password never passes through the app.</source>
+        <extracomment>How logging in works</extracomment>
+        <translation>FjordMeet åpner innloggingssiden til serveren din i nettleseren. Logg inn der og gi tilgang. Da får FjordMeet sitt eget app-passord; passordet ditt går aldri gjennom appen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="55"/>
+        <source>Server address</source>
+        <extracomment>Text field for the address of the user&apos;s server</extracomment>
+        <translation>Serveradresse</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="71"/>
+        <source>Log in in the browser</source>
+        <extracomment>Starts logging in: opens the server&apos;s login page in the browser</extracomment>
+        <translation>Logg inn i nettleseren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="92"/>
+        <source>Contacting the server…</source>
+        <extracomment>Asking the server for its login page</extracomment>
+        <translation>Kontakter serveren …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="94"/>
+        <source>Log in in the browser and grant access. FjordMeet waits here.</source>
+        <extracomment>The browser is open; the app waits until the user has granted access</extracomment>
+        <translation>Logg inn i nettleseren og gi tilgang. FjordMeet venter her.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="96"/>
+        <source>Checking the server…</source>
+        <extracomment>Logged in; checking that the server has Talk</extracomment>
+        <translation>Sjekker serveren …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="106"/>
+        <source>Open the browser again</source>
+        <extracomment>Opens the server&apos;s login page again, e.g. if the browser was closed</extracomment>
+        <translation>Åpne nettleseren igjen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="114"/>
+        <source>Cancel</source>
+        <extracomment>Stops logging in</extracomment>
+        <translation>Avbryt</translation>
     </message>
 </context>
 </TS>

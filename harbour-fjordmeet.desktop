@@ -13,3 +13,4 @@ Comment[nb]=Chat og samtaler med Talk på Nextcloud-serveren din
 [X-Sailjail]
 OrganizationName=io.github.fsilye
 ApplicationName=harbour-fjordmeet
+Permissions=Internet;Secrets

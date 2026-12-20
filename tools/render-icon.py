@@ -5,7 +5,8 @@
 # Draws FjordMeet's icon, FjordMeet's own design, in the same family as
 # FjordBoard's (a rounded blue square with white shapes).
 #   tools/render-icon.py            the icon in use: icons/harbour-fjordmeet.svg and the PNGs
-#   tools/render-icon.py proposals  docs/design/icon-proposals.png with all proposals
+#   tools/render-icon.py proposals  docs/design/icon-proposals.png (A-C) and
+#                                   icon-proposals-2.png (A, B and their combinations D, E)
 # Needs Pillow.
 
 import os
@@ -56,6 +57,26 @@ DESIGNS = {
         ("polygon", [(60, 156), (104, 92), (132, 130), (156, 104), (196, 156)], DEEP),
         ("polygon", [(60, 156), (196, 156), (186, 168), (70, 168)], SKY),
     ],
+    # D (A + B): A's two speech bubbles, a video camera in the front one
+    "D": [
+        BACK,
+        ("rect", 92, 52, 124, 92, 30, TEAL),
+        ("polygon", [(180, 136), (204, 136), (198, 168)], TEAL),
+        ("rect", 40, 92, 136, 100, 32, WHITE),
+        ("polygon", [(64, 184), (96, 184), (58, 216)], WHITE),
+        ("rect", 64, 120, 62, 44, 10, BLUE),
+        ("polygon", [(128, 142), (154, 124), (154, 160)], BLUE),
+    ],
+    # E (B + A): B's large bubble with the camera, A's teal bubble behind it
+    "E": [
+        BACK,
+        ("rect", 116, 38, 104, 76, 26, TEAL),
+        ("polygon", [(184, 108), (208, 108), (204, 134)], TEAL),
+        ("rect", 36, 78, 164, 118, 34, WHITE),
+        ("polygon", [(62, 188), (100, 188), (54, 222)], WHITE),
+        ("rect", 66, 110, 72, 54, 12, BLUE),
+        ("polygon", [(142, 137), (174, 115), (174, 159)], BLUE),
+    ],
 }
 
 
@@ -99,15 +120,15 @@ def png(shapes, size):
     return img.resize((size, size), Image.LANCZOS)
 
 
-def proposals():
+def proposals(names, out):
     font = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
     big = ImageFont.truetype(font, 44)
     small = ImageFont.truetype(font, 22)
-    names = sorted(DESIGNS)
     cell = 420
     sheet = Image.new("RGB", (cell * len(names), 560), (12, 22, 44))
     d = ImageDraw.Draw(sheet)
-    texts = {"A": "To snakkebobler", "B": "Boble med kamera", "C": "Boble med fjord"}
+    texts = {"A": "To snakkebobler", "B": "Boble med kamera", "C": "Boble med fjord",
+             "D": "A + B: kamera i boblene", "E": "B + A: to bobler, kamera"}
     for i, name in enumerate(names):
         x0 = i * cell
         d.text((x0 + 24, 16), name, font=big, fill=(250, 200, 60))
@@ -119,14 +140,15 @@ def proposals():
             small_icon = png(DESIGNS[name], size)
             sheet.paste(small_icon, (x0 + 100 + j * 130, 365 - size // 2), small_icon)
         d.text((x0 + cell // 2, 480), texts[name], font=small, fill=(235, 238, 245), anchor="mm")
-    out = os.path.join(ROOT, "docs", "design", "icon-proposals.png")
+    out = os.path.join(ROOT, "docs", "design", out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     sheet.save(out)
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "proposals":
-        proposals()
+        proposals(["A", "B", "C"], "icon-proposals.png")
+        proposals(["A", "B", "D", "E"], "icon-proposals-2.png")
     else:
         icons = os.path.join(ROOT, "icons")
         with open(os.path.join(icons, "harbour-fjordmeet.svg"), "w") as f:

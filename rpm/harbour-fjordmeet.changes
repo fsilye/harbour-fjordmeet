@@ -1,3 +1,12 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.2-1
+- Log in with the server's own login page in the browser (Login Flow v2).
+  FjordMeet gets an app password of its own, kept in Sailfish Secrets.
+- Checks that Talk is available for the user (Talk 12 or newer); otherwise
+  the new app password is deleted again and a clear message is shown.
+- Account page: server, user, versions, what the server allows (calls, new
+  conversations, sharing files, longest message), and log out.
+- Sailjail permissions Internet and Secrets.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.1-1
 - The app's frame: the conversations page (empty until logging in comes in
   0.2), an About page with the licence, the notices and the source, and a

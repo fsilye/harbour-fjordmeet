@@ -12,22 +12,29 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Passed by the RPM spec (-DAPP_VERSION=%{version})
 set(APP_VERSION "dev" CACHE STRING "Application version shown in the app")
 
-find_package(Qt5 COMPONENTS Core Gui Qml Quick LinguistTools REQUIRED)
+find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick LinguistTools REQUIRED)
 include(FindPkgConfig)
 pkg_search_module(SAILFISH sailfishapp REQUIRED)
+pkg_search_module(SECRETS sailfishsecrets REQUIRED)
 
 add_executable(harbour-fjordmeet
     src/main.cpp
+    src/account.cpp
+    src/account.h
+    src/secretstore.cpp
+    src/secretstore.h
 )
 target_include_directories(harbour-fjordmeet PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${SAILFISH_INCLUDE_DIRS}
+    ${SECRETS_INCLUDE_DIRS}
 )
 target_compile_definitions(harbour-fjordmeet PRIVATE
     APP_VERSION="${APP_VERSION}"
     QT_NO_CAST_FROM_ASCII
 )
-target_link_libraries(harbour-fjordmeet Qt5::Gui Qt5::Qml Qt5::Quick ${SAILFISH_LDFLAGS})
+target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick
+    ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS})
 
 # Translations: translations/harbour-fjordmeet-<lang>.ts -> .qm
 file(GLOB TsFiles "translations/*.ts")
