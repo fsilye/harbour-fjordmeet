@@ -1,3 +1,7 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.7.1-1
+- The clip for attaching a file is now outside the text field, on its
+  left, with a bigger touch area.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.7-1
 - Pictures in the chat with the server's preview; tap to download and open.
 - Other files show name and size; tap to open, or "Save the file" in the

@@ -585,37 +585,50 @@ Page {
             }
         }
 
-        TextArea {
-            id: input
+        // The clip outside the text field, on its left, so it is easy to hit
+        Item {
             visible: !recorder.recording
-            height: visible ? implicitHeight : 0
             width: panel.width
-            //: The text field of a chat
-            placeholderText: qsTr("Write a message")
-            label: page.tooLong
-                   //: Below the text field: the message is longer than the server allows. %1 length, %2 the most
-                   ? qsTr("Too long: %1 of %2 characters").arg(text.length).arg(page.maxLength)
-                   : ""
-            labelVisible: page.tooLong
-            onTextChanged: page.updateMentions()
-            onCursorPositionChanged: page.updateMentions()
-            onActiveFocusChanged: page.updateMentions()
-            leftItem: IconButton {
+            height: visible ? input.height : 0
+
+            IconButton {
+                id: attachButton
                 visible: page.canAttach && !page.editId
-                width: visible ? implicitWidth : 0
+                x: Theme.horizontalPageMargin - Theme.paddingMedium
+                width: visible ? Theme.itemSizeSmall : 0
+                height: Theme.itemSizeSmall
+                // Level with the first line of text, also when the text grows
+                y: Math.max(0, (Math.min(input.height, Theme.itemSizeMedium) - height) / 2)
                 icon.source: "image://theme/icon-m-attach"
                 onClicked: page.attach()
             }
-            // An empty field with voice messages: the microphone instead
-            rightItem: IconButton {
-                readonly property bool mic: input.text.trim() === "" && page.canRecord && !page.editId
-                enabled: mic || (input.text.trim() !== "" && !page.tooLong)
-                icon.source: mic ? "image://theme/icon-m-mic" : "image://theme/icon-m-enter-accept"
-                onClicked: {
-                    if (mic)
-                        recorder.start(files.newRecordingPath(page.displayName))
-                    else
-                        page.sendInput()
+
+            TextArea {
+                id: input
+                anchors.left: attachButton.visible ? attachButton.right : parent.left
+                anchors.right: parent.right
+                textLeftMargin: attachButton.visible ? Theme.paddingSmall : Theme.horizontalPageMargin
+                //: The text field of a chat
+                placeholderText: qsTr("Write a message")
+                label: page.tooLong
+                       //: Below the text field: the message is longer than the server allows. %1 length, %2 the most
+                       ? qsTr("Too long: %1 of %2 characters").arg(text.length).arg(page.maxLength)
+                       : ""
+                labelVisible: page.tooLong
+                onTextChanged: page.updateMentions()
+                onCursorPositionChanged: page.updateMentions()
+                onActiveFocusChanged: page.updateMentions()
+                // An empty field with voice messages: the microphone instead
+                rightItem: IconButton {
+                    readonly property bool mic: input.text.trim() === "" && page.canRecord && !page.editId
+                    enabled: mic || (input.text.trim() !== "" && !page.tooLong)
+                    icon.source: mic ? "image://theme/icon-m-mic" : "image://theme/icon-m-enter-accept"
+                    onClicked: {
+                        if (mic)
+                            recorder.start(files.newRecordingPath(page.displayName))
+                        else
+                            page.sendInput()
+                    }
                 }
             }
         }
