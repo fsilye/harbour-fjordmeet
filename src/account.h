@@ -49,6 +49,10 @@ class Account : public QObject
     Q_PROPERTY(int maxMessageLength READ maxMessageLength NOTIFY accountChanged)
     // Where shared files go in the user's files, e.g. "/Talk"
     Q_PROPERTY(QString attachmentsFolder READ attachmentsFolder NOTIFY accountChanged)
+    // The server's notifications app, push over websocket (notify_push) and user status
+    Q_PROPERTY(bool hasNotifications READ hasNotifications NOTIFY accountChanged)
+    Q_PROPERTY(bool hasPush READ hasPush NOTIFY accountChanged)
+    Q_PROPERTY(bool hasUserStatus READ hasUserStatus NOTIFY accountChanged)
 
 public:
     enum State {
@@ -101,6 +105,13 @@ public:
     bool attachmentsAllowed() const { return m_attachmentsAllowed; }
     int maxMessageLength() const { return m_maxMessageLength; }
     QString attachmentsFolder() const { return m_attachmentsFolder.isEmpty() ? QStringLiteral("/Talk") : m_attachmentsFolder; }
+    bool hasNotifications() const { return m_hasNotifications; }
+    bool hasPush() const { return !m_pushWebsocket.isEmpty(); }
+    bool hasUserStatus() const { return m_hasUserStatus; }
+    // notify_push's websocket address, e.g. wss://cloud.example.org/push/ws
+    QString pushWebsocket() const { return m_pushWebsocket; }
+    // For notify_push, which takes the login over the websocket; C++ only
+    QString appPassword() const { return m_password; }
 
     // Whether the server's Talk has a feature, e.g. "reactions"
     Q_INVOKABLE bool hasFeature(const QString &feature) const { return m_talkFeatures.contains(feature); }
@@ -167,6 +178,9 @@ private:
     bool m_attachmentsAllowed = false;
     int m_maxMessageLength = 0;
     QString m_attachmentsFolder;
+    bool m_hasNotifications = false;
+    bool m_hasUserStatus = false;
+    QString m_pushWebsocket;
 };
 
 #endif

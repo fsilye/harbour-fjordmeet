@@ -11,11 +11,13 @@
 #include <sailfishapp.h>
 
 #include "account.h"
+#include "appservice.h"
 #include "authnetwork.h"
 #include "chatmodel.h"
 #include "files.h"
 #include "framemeter.h"
 #include "mentionsmodel.h"
+#include "notifier.h"
 #include "outbox.h"
 #include "richtexthelper.h"
 #include "settings.h"
@@ -43,7 +45,19 @@ int main(int argc, char *argv[])
     qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     qmlRegisterType<VoiceRecorder>("FjordMeet", 1, 0, "VoiceRecorder");
     qmlRegisterType<RichTextHelper>("FjordMeet", 1, 0, "RichTextHelper");
+    // Started by systemd at boot (rpm/harbour-fjordmeet.service): no window
+    // until the user opens the app
+    const bool background = app->arguments().contains(QStringLiteral("--background"))
+            || qgetenv("FJORDMEET_BACKGROUND") == "1";
+    // One instance: a second start shows the first one's window
+    AppService service;
+    if (!service.registerOnBus()) {
+        if (background || AppService::showOther())
+            return 0;
+    }
     Settings settings;
+    if (background && !settings.background())
+        return 0;
     Account account;
     // The local database and keeping it up to date
     SyncEngine sync(&account);
@@ -52,24 +66,58 @@ int main(int argc, char *argv[])
     Outbox outbox(&account, &sync);
     // Downloads, uploads and sharing of files
     Files files(&account);
+    // Notifications for new messages, also while the window is closed
+    Notifier notifier(&account, &settings);
+    QObject::connect(&notifier, &Notifier::replyRequested, &outbox, &Outbox::sendText);
+    QObject::connect(&service, &AppService::conversationRequested, &notifier, &Notifier::action);
     // Avatars are loaded by QML: with the account's login, only for its server
     AuthNetworkFactory networkFactory;
-
-    QScopedPointer<QQuickView> view(SailfishApp::createView());
-    view->engine()->setNetworkAccessManagerFactory(&networkFactory);
     // How smoothly the window draws, for the scroll test (stop point 1)
     FrameMeter frameMeter;
-    frameMeter.setWindow(view.data());
-    view->rootContext()->setContextProperty(QStringLiteral("frameMeter"), &frameMeter);
-    view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
-    view->rootContext()->setContextProperty(QStringLiteral("sync"), &sync);
-    view->rootContext()->setContextProperty(QStringLiteral("conversations"), &conversations);
-    view->rootContext()->setContextProperty(QStringLiteral("outbox"), &outbox);
-    view->rootContext()->setContextProperty(QStringLiteral("files"), &files);
-    view->rootContext()->setContextProperty(QStringLiteral("settings"), &settings);
-    view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
-    view->setSource(SailfishApp::pathToMainQml());
-    view->show();
+
+    // Without a window it keeps running when notifications want it
+    app->setQuitOnLastWindowClosed(!settings.background());
+    QObject::connect(&settings, &Settings::changed, app.data(), [&]() {
+        app->setQuitOnLastWindowClosed(!settings.background());
+    });
+
+    // The QML is loaded also in the background, so sharing to the app works
+    // (its ShareProvider is in QML); the window shows when the user opens it
+    QScopedPointer<QQuickView> view;
+    auto loadQml = [&]() {
+        if (!view) {
+            view.reset(SailfishApp::createView());
+            view->engine()->setNetworkAccessManagerFactory(&networkFactory);
+            frameMeter.setWindow(view.data());
+            QQmlContext *context = view->rootContext();
+            context->setContextProperty(QStringLiteral("frameMeter"), &frameMeter);
+            context->setContextProperty(QStringLiteral("account"), &account);
+            context->setContextProperty(QStringLiteral("sync"), &sync);
+            context->setContextProperty(QStringLiteral("conversations"), &conversations);
+            context->setContextProperty(QStringLiteral("outbox"), &outbox);
+            context->setContextProperty(QStringLiteral("files"), &files);
+            context->setContextProperty(QStringLiteral("settings"), &settings);
+            context->setContextProperty(QStringLiteral("notifier"), &notifier);
+            context->setContextProperty(QStringLiteral("appService"), &service);
+            context->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
+            view->setSource(SailfishApp::pathToMainQml());
+        }
+    };
+    loadQml();
+    auto showWindow = [&]() {
+        view->show();
+        view->raise();
+        view->requestActivate();
+    };
+    QObject::connect(&service, &AppService::showRequested, app.data(), showWindow);
+    QObject::connect(&notifier, &Notifier::openRequested, app.data(), [&](const QString &token, bool reply) {
+        showWindow();
+        if (QObject *root = view->rootObject())
+            QMetaObject::invokeMethod(root, "openConversation",
+                                      Q_ARG(QVariant, token), Q_ARG(QVariant, reply));
+    });
+    if (!background)
+        showWindow();
     const int result = app->exec();
     Store::instance().close();
     return result;

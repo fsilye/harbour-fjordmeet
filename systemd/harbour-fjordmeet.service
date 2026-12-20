@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Frank Paul Silye
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Starts FjordMeet without a window when the phone starts, for notifications.
+# The app quits at once when notifications or "Keep running when closed" are
+# off in its settings. Sandboxed with the permissions of its .desktop file.
+
+[Unit]
+Description=FjordMeet notifications
+After=lipstick.service
+PartOf=lipstick.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sailjail -p harbour-fjordmeet.desktop -- /usr/bin/harbour-fjordmeet --background
+Restart=no
+
+[Install]
+WantedBy=post-user-session.target

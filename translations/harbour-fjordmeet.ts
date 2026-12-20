@@ -183,127 +183,127 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="41"/>
+        <location filename="../qml/pages/ChatPage.qml" line="47"/>
         <source>Send a file</source>
         <extracomment>Title of the picker for a file to send</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="93"/>
+        <location filename="../qml/pages/ChatPage.qml" line="99"/>
         <source>Could not download the file (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="98"/>
+        <location filename="../qml/pages/ChatPage.qml" line="104"/>
         <source>Saved in %1</source>
         <extracomment>After &quot;Save the file&quot;. %1 is the folder</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="107"/>
+        <location filename="../qml/pages/ChatPage.qml" line="113"/>
         <source>Could not record (%1)</source>
         <extracomment>%1 is the recorder&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="212"/>
+        <location filename="../qml/pages/ChatPage.qml" line="230"/>
         <source>Could not change the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="214"/>
+        <location filename="../qml/pages/ChatPage.qml" line="232"/>
         <source>Could not delete the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="216"/>
+        <location filename="../qml/pages/ChatPage.qml" line="234"/>
         <source>Could not react (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="218"/>
+        <location filename="../qml/pages/ChatPage.qml" line="236"/>
         <source>Could not mark as unread (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="252"/>
+        <location filename="../qml/pages/ChatPage.qml" line="270"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="257"/>
+        <location filename="../qml/pages/ChatPage.qml" line="275"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="261"/>
+        <location filename="../qml/pages/ChatPage.qml" line="279"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="265"/>
+        <location filename="../qml/pages/ChatPage.qml" line="283"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="296"/>
+        <location filename="../qml/pages/ChatPage.qml" line="314"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="302"/>
+        <location filename="../qml/pages/ChatPage.qml" line="320"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="309"/>
+        <location filename="../qml/pages/ChatPage.qml" line="327"/>
         <source>Simple text editor</source>
         <extracomment>Chat pulley: back to the plain text field</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="311"/>
+        <location filename="../qml/pages/ChatPage.qml" line="329"/>
         <source>Rich text editor</source>
         <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="317"/>
+        <location filename="../qml/pages/ChatPage.qml" line="335"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="335"/>
+        <location filename="../qml/pages/ChatPage.qml" line="353"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="345"/>
+        <location filename="../qml/pages/ChatPage.qml" line="363"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="347"/>
+        <location filename="../qml/pages/ChatPage.qml" line="365"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="390"/>
+        <location filename="../qml/pages/ChatPage.qml" line="408"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -312,49 +312,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="467"/>
+        <location filename="../qml/pages/ChatPage.qml" line="485"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="469"/>
+        <location filename="../qml/pages/ChatPage.qml" line="487"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="507"/>
+        <location filename="../qml/pages/ChatPage.qml" line="525"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="509"/>
+        <location filename="../qml/pages/ChatPage.qml" line="527"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="511"/>
+        <location filename="../qml/pages/ChatPage.qml" line="529"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="580"/>
+        <location filename="../qml/pages/ChatPage.qml" line="598"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="600"/>
+        <location filename="../qml/pages/ChatPage.qml" line="618"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="603"/>
+        <location filename="../qml/pages/ChatPage.qml" line="621"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation type="unfinished"></translation>
@@ -390,32 +390,38 @@
 <context>
     <name>ConversationsPage</name>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="37"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="40"/>
         <source>About FjordMeet</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="43"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="45"/>
+        <source>Settings</source>
+        <extracomment>Pulley menu of the conversations page: notifications, writing</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="51"/>
         <source>Account</source>
         <extracomment>Pulley menu of the conversations page: server, user, log out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="50"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="58"/>
         <source>Log in</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="56"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="64"/>
         <source>Update</source>
         <extracomment>Pulley menu of the conversations page: fetch the conversations again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="66"/>
-        <location filename="../qml/pages/ConversationsPage.qml" line="98"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="74"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="106"/>
         <source>Conversations</source>
         <extracomment>The page with the user&apos;s Talk conversations
 ----------
@@ -423,70 +429,82 @@ Section of the conversation list after the favourites</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="79"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="87"/>
         <source>Search</source>
         <extracomment>Search field above the conversations: filters them by name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="96"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="104"/>
         <source>Favorites</source>
         <extracomment>Section of the conversation list: the user&apos;s favourite conversations</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="115"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="123"/>
         <source>No conversations match</source>
         <extracomment>Searching found nothing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="119"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="127"/>
         <source>Could not fetch the conversations</source>
         <extracomment>Nothing stored and the server could not be reached</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="122"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="130"/>
         <source>No conversations yet</source>
         <extracomment>The user has no conversations on the server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="141"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="149"/>
         <source>Pull down to try again</source>
         <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="144"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="152"/>
         <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
         <extracomment>Below &quot;No conversations yet&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="125"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="133"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="128"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="136"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="131"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="139"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="147"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="155"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CoverPage</name>
+    <message numerus="yes">
+        <location filename="../qml/cover/CoverPage.qml" line="67"/>
+        <source>unread</source>
+        <extracomment>Cover: next to the number of unread messages</extracomment>
+        <translation>
+            <numerusform>unread</numerusform>
+            <numerusform>unread</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -707,6 +725,168 @@ A message that has been deleted</extracomment>
         <location filename="../qml/pages/MessageItem.qml" line="433"/>
         <source>Deleting</source>
         <extracomment>Remorse before deleting a message</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <location filename="../src/notifier.cpp" line="324"/>
+        <source>Reply</source>
+        <extracomment>Notification button: answer the message (in the notification where the phone allows it)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="28"/>
+        <source>Settings</source>
+        <extracomment>Title of the settings page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="33"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="38"/>
+        <source>Notifications</source>
+        <extracomment>Settings section
+----------
+Settings: notifications for new messages and calls</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="40"/>
+        <source>New messages and calls in your conversations, as Talk on the server announces them</source>
+        <extracomment>Settings: below the notifications switch</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="49"/>
+        <source>Keep running when closed</source>
+        <extracomment>Settings: keep FjordMeet running without a window</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="51"/>
+        <source>Notifications come also when the app is closed, and after the phone restarts. Turn off to get them only while FjordMeet is open.</source>
+        <extracomment>Settings: below &quot;Keep running when closed&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="60"/>
+        <source>Do not disturb</source>
+        <extracomment>Settings: do not disturb</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="63"/>
+        <source>Notifications without sound or banner. Also sets your status on the server, so others see it.</source>
+        <extracomment>Settings: below &quot;Do not disturb&quot; when the server has user status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="65"/>
+        <source>Notifications without sound or banner.</source>
+        <extracomment>Settings: below &quot;Do not disturb&quot; without user status on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="74"/>
+        <source>Check for new messages</source>
+        <extracomment>Settings: how often FjordMeet asks the server when it has no push</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="78"/>
+        <source>Your server sends notifications at once (push); this is used only when that connection is down.</source>
+        <extracomment>Settings: below &quot;Check for new messages&quot; when the server has notify_push</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="80"/>
+        <source>Your server has no push (notify_push), so FjordMeet asks it. More often uses more battery.</source>
+        <extracomment>Settings: below &quot;Check for new messages&quot; without push on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="83"/>
+        <source>Every 2–3 minutes</source>
+        <extracomment>Settings: check every 2–3 minutes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="85"/>
+        <source>Every 5 minutes</source>
+        <extracomment>Settings: check every 5 minutes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="87"/>
+        <source>Every 15 minutes</source>
+        <extracomment>Settings: check every 15 minutes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="89"/>
+        <source>Every 30 minutes</source>
+        <extracomment>Settings: check every 30 minutes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
+        <source>Log in to get notifications.</source>
+        <extracomment>Settings: notifications need a login</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="108"/>
+        <source>Your server does not have the Notifications app, so FjordMeet cannot show notifications.</source>
+        <extracomment>Settings: the server lacks the Notifications app</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="111"/>
+        <source>Push from the server is connected.</source>
+        <extracomment>Settings status: notify_push connected</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/SettingsPage.qml" line="113"/>
+        <source>Asking the server every %n minute(s).</source>
+        <extracomment>Settings status: asking the server every few minutes</extracomment>
+        <translation>
+            <numerusform>Asking the server every minute.</numerusform>
+            <numerusform>Asking the server every %n minutes.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="116"/>
+        <source>The last check failed (%1).</source>
+        <extracomment>Settings status: %1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="119"/>
+        <source>Last checked %1.</source>
+        <extracomment>Settings status: %1 is a time of day</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="126"/>
+        <source>Writing</source>
+        <extracomment>Settings section</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="131"/>
+        <source>Rich text editor</source>
+        <extracomment>Settings: the rich text editor (also in the chat&apos;s pulley menu)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="133"/>
+        <source>Buttons for headings, bold, italic, links and lists; the message is sent as Markdown.</source>
+        <extracomment>Settings: below &quot;Rich text editor&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

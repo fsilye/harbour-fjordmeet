@@ -7,6 +7,8 @@ import Sailfish.Share 1.0
 import "pages"
 
 ApplicationWindow {
+    id: app
+
     initialPage: Component { ConversationsPage {} }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
@@ -24,9 +26,43 @@ ApplicationWindow {
         registerName: true
         capabilities: ["*"]
         onTriggered: {
+            appService.requestShow()
             activate()
             pageStack.push(Qt.resolvedUrl("pages/SharePage.qml"), { resources: resources },
                            PageStackAction.Immediate)
+        }
+    }
+
+    // From a notification (main.cpp): the conversation on top of the list;
+    // reply: with the text field ready. Waits for the stored account.
+    property var pending: null
+    function openConversation(token, reply) {
+        if (account.state === Account.Restoring) {
+            pending = { token: token, reply: reply }
+            return
+        }
+        pending = null
+        if (!account.loggedIn)
+            return
+        var current = pageStack.currentPage
+        if (current && current.token === token && current.hasOwnProperty("canWrite")) {
+            if (reply)
+                current.focusInput()
+            return
+        }
+        var list = pageStack.find(function(page) { return page.hasOwnProperty("isConversationList") })
+        if (list)
+            pageStack.pop(list, PageStackAction.Immediate)
+        var c = conversations.find(token)
+        pageStack.push(Qt.resolvedUrl("pages/ChatPage.qml"),
+                       { token: token, displayName: c.displayName, readOnly: c.readOnly,
+                         focusOnOpen: reply }, PageStackAction.Immediate)
+    }
+    Connections {
+        target: account
+        onStateChanged: {
+            if (app.pending && account.state !== Account.Restoring)
+                app.openConversation(app.pending.token, app.pending.reply)
         }
     }
 

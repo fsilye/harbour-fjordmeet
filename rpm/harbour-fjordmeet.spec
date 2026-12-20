@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.7.2
+Version:    0.8
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -23,6 +23,10 @@ Requires:   gstreamer1.0-plugins-base
 # Choosing a file to send, and receiving files shared from other apps
 Requires:   sailfish-components-pickers-qt5
 Requires:   sailfishshare-components
+# Notifications: push from the server, the system's heartbeat, notifications
+Requires:   qt5-qtwebsockets
+Requires:   nemo-qml-plugin-notifications-qt5
+Requires:   sailjail
 BuildRequires:  pkgconfig(sailfishapp)
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5DBus)
@@ -32,6 +36,9 @@ BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Sql)
 BuildRequires:  pkgconfig(Qt5Multimedia)
+BuildRequires:  pkgconfig(Qt5WebSockets)
+BuildRequires:  pkgconfig(keepalive)
+BuildRequires:  pkgconfig(nemonotifications-qt5)
 BuildRequires:  pkgconfig(sailfishsecrets)
 BuildRequires:  qt5-qttools-linguist
 BuildRequires:  desktop-file-utils
@@ -45,6 +52,7 @@ This early version shows your conversations, lets you read them as new
 messages come in, and write: also offline, with the messages sent when
 the network is back. Pictures, files and voice messages can be sent and
 opened, and you can share to a conversation from Gallery, Files and Camera.
+Notifications come also while the app is closed, with Reply.
 
 FjordMeet is not made by or affiliated with Nextcloud GmbH.
 
@@ -62,9 +70,21 @@ desktop-file-install --delete-original \
     --dir %{buildroot}%{_datadir}/applications \
     %{buildroot}%{_datadir}/applications/*.desktop
 
+# Started with the user session, for notifications (it quits if they are off)
+mkdir -p %{buildroot}%{_userunitdir}/post-user-session.target.wants
+ln -s ../%{name}.service %{buildroot}%{_userunitdir}/post-user-session.target.wants/%{name}.service
+
+%preun
+# Removed, not upgraded: stop the background instance
+if [ "$1" = "0" ]; then
+    systemctl-user stop %{name}.service >/dev/null 2>&1 || :
+fi
+
 %files
 %defattr(-,root,root,-)
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_userunitdir}/%{name}.service
+%{_userunitdir}/post-user-session.target.wants/%{name}.service

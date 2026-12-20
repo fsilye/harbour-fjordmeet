@@ -10,11 +10,16 @@ Name=FjordMeet
 Comment=Chat and calls with Talk on your Nextcloud server
 Comment[nb]=Chat og samtaler med Talk på Nextcloud-serveren din
 X-Share-Methods=fjordmeet;
+X-Nemo-Single-Instance=no
+X-Maemo-Service=io.github.fsilye.harbour-fjordmeet
+X-Maemo-Object-Path=/
+X-Maemo-Method=io.github.fsilye.fjordmeet.show
 
 [X-Sailjail]
 OrganizationName=io.github.fsilye
 ApplicationName=harbour-fjordmeet
-Permissions=Internet;Secrets;Audio;Microphone;Downloads;UserDirs;RemovableMedia;Sharing
+Permissions=Internet;Secrets;Audio;Microphone;Downloads;UserDirs;RemovableMedia;Sharing;Notifications
+ExecDBus=harbour-fjordmeet
 
 [X-Share Method fjordmeet]
 Description=Send to a conversation

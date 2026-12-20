@@ -13,20 +13,46 @@ class Settings : public QObject
 {
     Q_OBJECT
     // Write with the rich text editor (bold, italic, headings, lists, links)
-    Q_PROPERTY(bool richTextEditor READ richTextEditor WRITE setRichTextEditor NOTIFY richTextEditorChanged)
+    Q_PROPERTY(bool richTextEditor READ richTextEditor WRITE setRichTextEditor NOTIFY changed)
+    // Show notifications for new messages and calls
+    Q_PROPERTY(bool notifications READ notifications WRITE setNotifications NOTIFY changed)
+    // Keep running without a window when the app is closed, and start when
+    // the phone starts, so notifications come also then
+    Q_PROPERTY(bool keepRunning READ keepRunning WRITE setKeepRunning NOTIFY changed)
+    // How often to ask the server when it has no push (minutes)
+    Q_PROPERTY(int checkMinutes READ checkMinutes WRITE setCheckMinutes NOTIFY changed)
+    // Notifications without sound and banner
+    Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY changed)
 
 public:
     explicit Settings(QObject *parent = nullptr);
 
     bool richTextEditor() const { return m_richTextEditor; }
     void setRichTextEditor(bool on);
+    bool notifications() const { return m_notifications; }
+    void setNotifications(bool on);
+    bool keepRunning() const { return m_keepRunning; }
+    void setKeepRunning(bool on);
+    int checkMinutes() const { return m_checkMinutes; }
+    void setCheckMinutes(int minutes);
+    bool doNotDisturb() const { return m_doNotDisturb; }
+    void setDoNotDisturb(bool on);
+
+    // Running in the background is wanted: notifications on and keepRunning
+    bool background() const { return m_notifications && m_keepRunning; }
 
 signals:
-    void richTextEditorChanged();
+    void changed();
 
 private:
+    void store(const QString &key, const QVariant &value);
+
     QSettings m_settings;
     bool m_richTextEditor = false;
+    bool m_notifications = true;
+    bool m_keepRunning = true;
+    int m_checkMinutes = 5;
+    bool m_doNotDisturb = false;
 };
 
 #endif

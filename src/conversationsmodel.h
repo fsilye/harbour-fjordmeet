@@ -5,6 +5,8 @@
 #define FJORDMEET_CONVERSATIONSMODEL_H
 
 #include <QAbstractListModel>
+#include <QVariantList>
+#include <QVariantMap>
 #include <QVector>
 
 #include "store.h"
@@ -24,6 +26,9 @@ class ConversationsModel : public QAbstractListModel
     Q_PROPERTY(int total READ total NOTIFY countChanged)
     // Some of the shown conversations are favourites: the list then has sections
     Q_PROPERTY(bool hasFavorites READ hasFavorites NOTIFY countChanged)
+    // For the cover: conversations with unread messages, and the messages
+    Q_PROPERTY(int unreadConversations READ unreadConversations NOTIFY unreadChanged)
+    Q_PROPERTY(int unreadMessages READ unreadMessages NOTIFY unreadChanged)
 
 public:
     enum Roles {
@@ -57,10 +62,18 @@ public:
     void setFilter(const QString &filter);
     int total() const { return m_all.size(); }
     bool hasFavorites() const { return !m_shown.isEmpty() && m_shown.first().favorite; }
+    int unreadConversations() const;
+    int unreadMessages() const;
+
+    // { token, displayName, readOnly, found } of a conversation, also a filtered-out one
+    Q_INVOKABLE QVariantMap find(const QString &token) const;
+    // The newest conversations with unread messages: [{ displayName, unread, mention }]
+    Q_INVOKABLE QVariantList unreadList(int max) const;
 
 signals:
     void filterChanged();
     void countChanged();
+    void unreadChanged();
 
 private:
     void reload();

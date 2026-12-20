@@ -11,6 +11,9 @@ import FjordMeet 1.0
 Page {
     id: page
 
+    // Found by the window when a notification opens a conversation
+    readonly property bool isConversationList: true
+
     allowedOrientations: Orientation.All
 
     readonly property bool hasStored: conversations.total > 0
@@ -36,6 +39,11 @@ Page {
                 //: Pulley menu of the conversations page
                 text: qsTr("About FjordMeet")
                 onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml"))
+            }
+            MenuItem {
+                //: Pulley menu of the conversations page: notifications, writing
+                text: qsTr("Settings")
+                onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"))
             }
             MenuItem {
                 visible: account.loggedIn

@@ -17,6 +17,12 @@ Page {
     property string displayName
     property int testMessages: 0
     property bool readOnly: false
+    // Opened by "Reply" in a notification: the keyboard comes up
+    property bool focusOnOpen: false
+    function focusInput() {
+        if (canWrite)
+            input.focusEditor()
+    }
     readonly property bool canWrite: !readOnly && testMessages === 0
 
     // Writing: the message answered or being changed (0: none)
@@ -182,6 +188,18 @@ Page {
     allowedOrientations: Orientation.All
 
     onStatusChanged: {
+        // No notifications for the conversation on screen
+        if (testMessages === 0) {
+            if (status === PageStatus.Active) {
+                notifier.shownToken = token
+                if (focusOnOpen) {
+                    focusOnOpen = false
+                    focusInput()
+                }
+            } else if (status === PageStatus.Deactivating && notifier.shownToken === token) {
+                notifier.shownToken = ""
+            }
+        }
         if (status === PageStatus.Deactivating) {
             player.stop()
             if (recorder.recording)
@@ -616,7 +634,7 @@ Page {
             Component.onCompleted: setRich(settings.richTextEditor)
             Connections {
                 target: settings
-                onRichTextEditorChanged: input.setRich(settings.richTextEditor)
+                onChanged: input.setRich(settings.richTextEditor)
             }
         }
     }

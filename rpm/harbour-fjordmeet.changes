@@ -1,3 +1,21 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.8-1
+- Notifications for new messages and calls: one per conversation, with the
+  newest message, how many there are, and Reply (write the answer in the
+  notification where the phone allows it, else the chat opens ready to
+  write). Tap to open the conversation. They go away when read, here or on
+  another device.
+- At once with the server's push (notify_push) when it has it; else FjordMeet
+  asks every 2–30 minutes, woken by the system's heartbeat so the phone can
+  sleep in between.
+- Keeps running without a window when closed, and starts with the phone
+  (systemd user service), so notifications come also then. Can be turned
+  off in the new Settings page.
+- Do not disturb: notifications without sound or banner; also sets your
+  status on the server, and follows it when set elsewhere.
+- The cover shows the number of unread messages and the conversations they
+  are in, with a refresh action.
+- One instance only: opening the app again shows the running one.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.7.2-1
 - Rich text editor, as in FjordTalk: turn it on in the chat's push-up menu.
   Buttons above the text box for headings, bold, italic, links and lists;

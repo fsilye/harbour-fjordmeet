@@ -5,6 +5,7 @@
 #include "syncengine.h"
 
 #include <QDateTime>
+#include <algorithm>
 
 ConversationsModel::ConversationsModel(SyncEngine *sync, QObject *parent)
     : QAbstractListModel(parent)
@@ -22,6 +23,56 @@ void ConversationsModel::reload()
             m_all << c;
     }
     applyFilter();
+    emit unreadChanged();
+}
+
+int ConversationsModel::unreadConversations() const
+{
+    int n = 0;
+    for (const Store::Conversation &c : m_all)
+        n += c.unread > 0 ? 1 : 0;
+    return n;
+}
+
+int ConversationsModel::unreadMessages() const
+{
+    int n = 0;
+    for (const Store::Conversation &c : m_all)
+        n += c.unread;
+    return n;
+}
+
+QVariantMap ConversationsModel::find(const QString &token) const
+{
+    for (const Store::Conversation &c : m_all) {
+        if (c.token == token) {
+            return { { QStringLiteral("token"), c.token },
+                     { QStringLiteral("displayName"), c.displayName },
+                     { QStringLiteral("readOnly"), c.readOnly },
+                     { QStringLiteral("found"), true } };
+        }
+    }
+    return { { QStringLiteral("token"), token }, { QStringLiteral("displayName"), QString() },
+             { QStringLiteral("readOnly"), false }, { QStringLiteral("found"), false } };
+}
+
+QVariantList ConversationsModel::unreadList(int max) const
+{
+    QVector<Store::Conversation> unread;
+    for (const Store::Conversation &c : m_all) {
+        if (c.unread > 0)
+            unread << c;
+    }
+    std::stable_sort(unread.begin(), unread.end(), [](const Store::Conversation &a, const Store::Conversation &b) {
+        return a.lastActivity > b.lastActivity;
+    });
+    QVariantList list;
+    for (int i = 0; i < unread.size() && i < max; ++i) {
+        list << QVariantMap{ { QStringLiteral("displayName"), unread.at(i).displayName },
+                             { QStringLiteral("unread"), unread.at(i).unread },
+                             { QStringLiteral("mention"), unread.at(i).unreadMention } };
+    }
+    return list;
 }
 
 void ConversationsModel::setFilter(const QString &filter)

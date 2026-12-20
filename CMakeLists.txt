@@ -12,15 +12,19 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Passed by the RPM spec (-DAPP_VERSION=%{version})
 set(APP_VERSION "dev" CACHE STRING "Application version shown in the app")
 
-find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql Multimedia LinguistTools REQUIRED)
+find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql Multimedia WebSockets LinguistTools REQUIRED)
 include(FindPkgConfig)
 pkg_search_module(SAILFISH sailfishapp REQUIRED)
 pkg_search_module(SECRETS sailfishsecrets REQUIRED)
+pkg_search_module(KEEPALIVE keepalive REQUIRED)
+pkg_search_module(NOTIFICATIONS nemonotifications-qt5 REQUIRED)
 
 add_executable(harbour-fjordmeet
     src/main.cpp
     src/account.cpp
     src/account.h
+    src/appservice.cpp
+    src/appservice.h
     src/authnetwork.cpp
     src/authnetwork.h
     src/chatmodel.cpp
@@ -37,6 +41,8 @@ add_executable(harbour-fjordmeet
     src/mentionsmodel.h
     src/messageformat.cpp
     src/messageformat.h
+    src/notifier.cpp
+    src/notifier.h
     src/outbox.cpp
     src/outbox.h
     src/richtexthelper.cpp
@@ -56,13 +62,15 @@ target_include_directories(harbour-fjordmeet PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${SAILFISH_INCLUDE_DIRS}
     ${SECRETS_INCLUDE_DIRS}
+    ${KEEPALIVE_INCLUDE_DIRS}
+    ${NOTIFICATIONS_INCLUDE_DIRS}
 )
 target_compile_definitions(harbour-fjordmeet PRIVATE
     APP_VERSION="${APP_VERSION}"
     QT_NO_CAST_FROM_ASCII
 )
-target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql Qt5::Multimedia
-    ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS})
+target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql Qt5::Multimedia Qt5::WebSockets
+    ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS} ${KEEPALIVE_LDFLAGS} ${NOTIFICATIONS_LDFLAGS})
 
 # Translations: translations/harbour-fjordmeet-<lang>.ts -> .qm
 file(GLOB TsFiles "translations/*.ts")
@@ -74,6 +82,7 @@ install(DIRECTORY qml DESTINATION share/harbour-fjordmeet)
 install(FILES LICENSE NOTICE DESTINATION share/harbour-fjordmeet)
 install(FILES ${QmFiles} DESTINATION share/harbour-fjordmeet/translations)
 install(FILES harbour-fjordmeet.desktop DESTINATION share/applications)
+install(FILES systemd/harbour-fjordmeet.service DESTINATION lib/systemd/user)
 foreach(size 86x86 108x108 128x128 172x172)
     install(FILES icons/${size}/harbour-fjordmeet.png DESTINATION share/icons/hicolor/${size}/apps)
 endforeach()
