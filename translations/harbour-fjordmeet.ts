@@ -181,6 +181,39 @@
     </message>
 </context>
 <context>
+    <name>AddParticipantPage</name>
+    <message>
+        <location filename="../qml/pages/AddParticipantPage.qml" line="38"/>
+        <source>Add participant</source>
+        <extracomment>Title of the page for adding someone to a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddParticipantPage.qml" line="44"/>
+        <source>Search for a person or group</source>
+        <extracomment>Search field for people, groups and teams</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddParticipantPage.qml" line="54"/>
+        <source>People</source>
+        <extracomment>Search results: users</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddParticipantPage.qml" line="56"/>
+        <source>Groups and teams</source>
+        <extracomment>Search results: groups and teams</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddParticipantPage.qml" line="66"/>
+        <source>Nobody found</source>
+        <extracomment>Nobody matches the search</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ChatPage</name>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="47"/>
@@ -231,79 +264,85 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="270"/>
+        <location filename="../qml/pages/ChatPage.qml" line="281"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="275"/>
+        <location filename="../qml/pages/ChatPage.qml" line="286"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="279"/>
+        <location filename="../qml/pages/ChatPage.qml" line="290"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="283"/>
+        <location filename="../qml/pages/ChatPage.qml" line="294"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="314"/>
+        <location filename="../qml/pages/ChatPage.qml" line="325"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="320"/>
+        <location filename="../qml/pages/ChatPage.qml" line="331"/>
+        <source>About the conversation</source>
+        <extracomment>Chat pulley: settings and participants of the conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="337"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="327"/>
+        <location filename="../qml/pages/ChatPage.qml" line="344"/>
         <source>Simple text editor</source>
         <extracomment>Chat pulley: back to the plain text field</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="329"/>
+        <location filename="../qml/pages/ChatPage.qml" line="346"/>
         <source>Rich text editor</source>
         <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="335"/>
+        <location filename="../qml/pages/ChatPage.qml" line="352"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="353"/>
+        <location filename="../qml/pages/ChatPage.qml" line="370"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="363"/>
+        <location filename="../qml/pages/ChatPage.qml" line="380"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="365"/>
+        <location filename="../qml/pages/ChatPage.qml" line="382"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="408"/>
+        <location filename="../qml/pages/ChatPage.qml" line="425"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -312,51 +351,342 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="485"/>
+        <location filename="../qml/pages/ChatPage.qml" line="502"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="487"/>
+        <location filename="../qml/pages/ChatPage.qml" line="504"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="525"/>
+        <location filename="../qml/pages/ChatPage.qml" line="542"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="527"/>
+        <location filename="../qml/pages/ChatPage.qml" line="544"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="529"/>
+        <location filename="../qml/pages/ChatPage.qml" line="546"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="598"/>
+        <location filename="../qml/pages/ChatPage.qml" line="615"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="618"/>
+        <location filename="../qml/pages/ChatPage.qml" line="635"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="621"/>
+        <location filename="../qml/pages/ChatPage.qml" line="638"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ConversationInfoPage</name>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="39"/>
+        <source>Private conversation</source>
+        <extracomment>About a conversation: its kind</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="41"/>
+        <source>Group conversation</source>
+        <extracomment>About a conversation: its kind</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="43"/>
+        <source>Public conversation</source>
+        <extracomment>About a conversation: its kind (guests may join by the link)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="45"/>
+        <source>Changelog</source>
+        <extracomment>About a conversation: its kind</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="47"/>
+        <source>Former private conversation</source>
+        <extracomment>About a conversation: a one-to-one conversation whose other user is gone</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="49"/>
+        <source>Note to self</source>
+        <extracomment>About a conversation: its kind</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="57"/>
+        <source>Owner</source>
+        <extracomment>Participant role</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="59"/>
+        <source>Moderator</source>
+        <extracomment>Participant role</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="61"/>
+        <source>Guest moderator</source>
+        <extracomment>Participant role</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="63"/>
+        <source>Guest</source>
+        <extracomment>Participant role</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="66"/>
+        <source>Group</source>
+        <extracomment>A participant that is a whole group of users</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="68"/>
+        <source>Team</source>
+        <extracomment>A participant that is a team (circle)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="70"/>
+        <source>By e-mail</source>
+        <extracomment>A participant invited by e-mail</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="93"/>
+        <source>Could not leave the conversation (%1). If you are its only moderator, make someone else moderator first.</source>
+        <extracomment>Leaving failed; %1 is the server&apos;s answer. The last moderator must hand over first</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="96"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="112"/>
+        <source>That did not work (%1)</source>
+        <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="125"/>
+        <source>Delete conversation</source>
+        <extracomment>About a conversation: delete it for everybody</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="128"/>
+        <source>Deleting the conversation</source>
+        <extracomment>Remorse while deleting a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="134"/>
+        <source>Leave conversation</source>
+        <extracomment>About a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="137"/>
+        <source>Leaving the conversation</source>
+        <extracomment>Remorse while leaving a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="144"/>
+        <source>Unarchive</source>
+        <extracomment>About a conversation: back among the others</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="146"/>
+        <source>Archive</source>
+        <extracomment>About a conversation: hide it from the list, kept under Archived</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="152"/>
+        <source>Change the description</source>
+        <extracomment>About a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="153"/>
+        <source>Description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="155"/>
+        <source>What the conversation is about</source>
+        <extracomment>Text field label</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="161"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="162"/>
+        <source>Rename</source>
+        <extracomment>About a conversation: rename it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="164"/>
+        <source>Name of the conversation</source>
+        <extracomment>Text field label</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="206"/>
+        <source>Notifications</source>
+        <extracomment>About a conversation: which messages notify</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="216"/>
+        <source>All messages</source>
+        <extracomment>Notifications for every message</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="218"/>
+        <source>Only mentions</source>
+        <extracomment>Notifications only when you are mentioned</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="220"/>
+        <source>Off</source>
+        <extracomment>No notifications for messages</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="227"/>
+        <source>Notify about calls</source>
+        <extracomment>About a conversation: notify when a call starts</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="236"/>
+        <source>Favorite</source>
+        <extracomment>About a conversation: at the top of the list</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="246"/>
+        <source>Lobby</source>
+        <extracomment>About a conversation: only moderators get in until it is turned off</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="248"/>
+        <source>Only moderators can take part; the others wait</source>
+        <extracomment>Below the lobby switch</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="257"/>
+        <source>Allow guests</source>
+        <extracomment>About a conversation: people without an account may join by the link</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="259"/>
+        <source>Anyone with the link can join, also without an account</source>
+        <extracomment>Below the guests switch</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="268"/>
+        <source>Open conversation</source>
+        <extracomment>About a conversation: who finds it among open conversations</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="272"/>
+        <source>No, by invitation</source>
+        <extracomment>Open conversation: only those added can join</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="274"/>
+        <source>For users on the server</source>
+        <extracomment>Open conversation: users on the server find and join it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="276"/>
+        <source>For everyone, also guest accounts</source>
+        <extracomment>Open conversation: also guest accounts find it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="291"/>
+        <source>Copy the link</source>
+        <extracomment>About a conversation: copy its web address</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="299"/>
+        <source>Participants (%1)</source>
+        <extracomment>About a conversation: %1 is how many</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="310"/>
+        <source>+ Add participant</source>
+        <extracomment>About a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="345"/>
+        <source>%1 (you)</source>
+        <extracomment>The user in the participant list. %1 is their name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="368"/>
+        <source>Make moderator</source>
+        <extracomment>Participant menu</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="374"/>
+        <source>Remove as moderator</source>
+        <extracomment>Participant menu</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="379"/>
+        <source>Remove from the conversation</source>
+        <extracomment>Participant menu: take them out of the conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="380"/>
+        <source>Removing</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -390,38 +720,62 @@
 <context>
     <name>ConversationsPage</name>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="40"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="53"/>
         <source>About FjordMeet</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="45"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="58"/>
         <source>Settings</source>
         <extracomment>Pulley menu of the conversations page: notifications, writing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="51"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="64"/>
         <source>Account</source>
         <extracomment>Pulley menu of the conversations page: server, user, log out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="58"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="71"/>
         <source>Log in</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="64"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="78"/>
+        <source>Show conversations</source>
+        <extracomment>Pulley menu of the conversations page: back from the archived ones</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="80"/>
+        <source>Archived conversations (%1)</source>
+        <extracomment>Pulley menu of the conversations page. %1 is how many are archived</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="86"/>
+        <source>New conversation</source>
+        <extracomment>Pulley menu of the conversations page: a private or group conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="92"/>
         <source>Update</source>
         <extracomment>Pulley menu of the conversations page: fetch the conversations again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="74"/>
-        <location filename="../qml/pages/ConversationsPage.qml" line="106"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="103"/>
+        <source>Archived</source>
+        <extracomment>The page while it shows the archived conversations</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="105"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="147"/>
         <source>Conversations</source>
         <extracomment>The page with the user&apos;s Talk conversations
 ----------
@@ -429,67 +783,103 @@ Section of the conversation list after the favourites</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="87"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="128"/>
         <source>Search</source>
         <extracomment>Search field above the conversations: filters them by name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="104"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="145"/>
         <source>Favorites</source>
         <extracomment>Section of the conversation list: the user&apos;s favourite conversations</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="123"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="163"/>
+        <source>Remove from favorites</source>
+        <extracomment>Conversation menu</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="165"/>
+        <source>Add to favorites</source>
+        <extracomment>Conversation menu</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="172"/>
+        <source>Unarchive</source>
+        <extracomment>Conversation menu: back among the others</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="174"/>
+        <source>Archive</source>
+        <extracomment>Conversation menu: hide it from the list, kept under Archived</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="179"/>
+        <source>About the conversation</source>
+        <extracomment>Conversation menu: settings, participants</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="195"/>
         <source>No conversations match</source>
         <extracomment>Searching found nothing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="127"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="199"/>
         <source>Could not fetch the conversations</source>
         <extracomment>Nothing stored and the server could not be reached</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="130"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="202"/>
         <source>No conversations yet</source>
         <extracomment>The user has no conversations on the server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="149"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="221"/>
         <source>Pull down to try again</source>
         <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="152"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="224"/>
         <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
         <extracomment>Below &quot;No conversations yet&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="133"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="205"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="136"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="26"/>
+        <source>That did not work (%1)</source>
+        <extracomment>A change from the conversation menu failed. %1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="208"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="139"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="211"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="155"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="227"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>
@@ -729,11 +1119,98 @@ A message that has been deleted</extracomment>
     </message>
 </context>
 <context>
+    <name>NewConversationPage</name>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="32"/>
+        <source>Could not start the conversation (%1)</source>
+        <extracomment>Making a conversation failed. %1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="46"/>
+        <source>New conversation</source>
+        <extracomment>Title of the page for starting a conversation</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="52"/>
+        <source>Search for a person or group</source>
+        <extracomment>Search field for people, groups and teams</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="73"/>
+        <location filename="../qml/pages/NewConversationPage.qml" line="92"/>
+        <source>New group conversation</source>
+        <extracomment>Dialog title: a new group conversation
+----------
+New conversation page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="75"/>
+        <source>Name of the conversation</source>
+        <extracomment>Text field label</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="115"/>
+        <source>Open conversations</source>
+        <extracomment>New conversation page: conversations anyone on the server may join</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="125"/>
+        <source>People</source>
+        <extracomment>Search results: users</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="127"/>
+        <source>Groups and teams</source>
+        <extracomment>Search results: groups and teams</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewConversationPage.qml" line="144"/>
+        <source>Nobody found</source>
+        <extracomment>Nobody matches the search</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Notifier</name>
     <message>
         <location filename="../src/notifier.cpp" line="324"/>
         <source>Reply</source>
         <extracomment>Notification button: answer the message (in the notification where the phone allows it)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpenConversationsPage</name>
+    <message>
+        <location filename="../qml/pages/OpenConversationsPage.qml" line="26"/>
+        <source>Could not join (%1)</source>
+        <extracomment>Joining failed. %1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpenConversationsPage.qml" line="39"/>
+        <source>Open conversations</source>
+        <extracomment>Title: conversations anyone on the server may join</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpenConversationsPage.qml" line="44"/>
+        <source>Search</source>
+        <extracomment>Search among open conversations</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpenConversationsPage.qml" line="106"/>
+        <source>No open conversations</source>
+        <extracomment>No open conversations on the server</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

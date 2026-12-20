@@ -27,6 +27,9 @@ class ConversationsModel : public QAbstractListModel
     // Some of the shown conversations are favourites: the list then has sections
     Q_PROPERTY(bool hasFavorites READ hasFavorites NOTIFY countChanged)
     // For the cover: conversations with unread messages, and the messages
+    // Archived conversations instead of the others
+    Q_PROPERTY(bool showArchived READ showArchived WRITE setShowArchived NOTIFY showArchivedChanged)
+    Q_PROPERTY(int archivedCount READ archivedCount NOTIFY countChanged)
     Q_PROPERTY(int unreadConversations READ unreadConversations NOTIFY unreadChanged)
     Q_PROPERTY(int unreadMessages READ unreadMessages NOTIFY unreadChanged)
 
@@ -62,6 +65,9 @@ public:
     void setFilter(const QString &filter);
     int total() const { return m_all.size(); }
     bool hasFavorites() const { return !m_shown.isEmpty() && m_shown.first().favorite; }
+    bool showArchived() const { return m_showArchived; }
+    void setShowArchived(bool show);
+    int archivedCount() const { return m_archivedCount; }
     int unreadConversations() const;
     int unreadMessages() const;
 
@@ -74,12 +80,16 @@ signals:
     void filterChanged();
     void countChanged();
     void unreadChanged();
+    void showArchivedChanged();
 
 private:
     void reload();
     void applyFilter();
 
-    QVector<Store::Conversation> m_all;
+    QVector<Store::Conversation> m_every;   // also the archived ones
+    QVector<Store::Conversation> m_all;     // archived or not, as showArchived says
+    bool m_showArchived = false;
+    int m_archivedCount = 0;
     QVector<Store::Conversation> m_shown;
     QString m_filter;
 };

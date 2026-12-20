@@ -17,9 +17,12 @@ ConversationsModel::ConversationsModel(SyncEngine *sync, QObject *parent)
 
 void ConversationsModel::reload()
 {
+    m_every = Store::instance().conversations();
     m_all.clear();
-    for (const Store::Conversation &c : Store::instance().conversations()) {
-        if (!c.archived)
+    m_archivedCount = 0;
+    for (const Store::Conversation &c : m_every) {
+        m_archivedCount += c.archived ? 1 : 0;
+        if (c.archived == m_showArchived)
             m_all << c;
     }
     applyFilter();
@@ -29,22 +32,31 @@ void ConversationsModel::reload()
 int ConversationsModel::unreadConversations() const
 {
     int n = 0;
-    for (const Store::Conversation &c : m_all)
-        n += c.unread > 0 ? 1 : 0;
+    for (const Store::Conversation &c : m_every)
+        n += c.unread > 0 && !c.archived ? 1 : 0;
     return n;
 }
 
 int ConversationsModel::unreadMessages() const
 {
     int n = 0;
-    for (const Store::Conversation &c : m_all)
-        n += c.unread;
+    for (const Store::Conversation &c : m_every)
+        n += c.archived ? 0 : c.unread;
     return n;
+}
+
+void ConversationsModel::setShowArchived(bool show)
+{
+    if (show == m_showArchived)
+        return;
+    m_showArchived = show;
+    emit showArchivedChanged();
+    reload();
 }
 
 QVariantMap ConversationsModel::find(const QString &token) const
 {
-    for (const Store::Conversation &c : m_all) {
+    for (const Store::Conversation &c : m_every) {
         if (c.token == token) {
             return { { QStringLiteral("token"), c.token },
                      { QStringLiteral("displayName"), c.displayName },
@@ -59,8 +71,8 @@ QVariantMap ConversationsModel::find(const QString &token) const
 QVariantList ConversationsModel::unreadList(int max) const
 {
     QVector<Store::Conversation> unread;
-    for (const Store::Conversation &c : m_all) {
-        if (c.unread > 0)
+    for (const Store::Conversation &c : m_every) {
+        if (c.unread > 0 && !c.archived)
             unread << c;
     }
     std::stable_sort(unread.begin(), unread.end(), [](const Store::Conversation &a, const Store::Conversation &b) {

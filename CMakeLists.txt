@@ -42,10 +42,21 @@ add_executable(harbour-fjordmeet
     src/messageformat.cpp
     src/messageformat.h
     src/notifier.cpp
+    src/ocs.cpp
+    src/ocsform.cpp
+    src/ocs.h
+    src/openconversationsmodel.cpp
+    src/openconversationsmodel.h
+    src/participantsmodel.cpp
+    src/participantsmodel.h
+    src/peoplemodel.cpp
+    src/peoplemodel.h
     src/notifier.h
     src/outbox.cpp
     src/outbox.h
     src/richtexthelper.cpp
+    src/room.cpp
+    src/room.h
     src/richtexthelper.h
     src/secretstore.cpp
     src/secretstore.h

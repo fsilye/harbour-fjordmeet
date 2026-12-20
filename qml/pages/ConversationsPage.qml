@@ -14,6 +14,19 @@ Page {
     // Found by the window when a notification opens a conversation
     readonly property bool isConversationList: true
 
+    // Favourite and archive from the long-press menu
+    function act(token, change) {
+        listError = ""
+        listRoom.token = token
+        change()
+    }
+    Room {
+        id: listRoom
+        //: A change from the conversation menu failed. %1 is the HTTP status or the server's error
+        onActionFailed: if (action !== "refresh") page.listError = qsTr("That did not work (%1)").arg(detail)
+    }
+    property string listError
+
     allowedOrientations: Orientation.All
 
     readonly property bool hasStored: conversations.total > 0
@@ -59,6 +72,21 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("LoginPage.qml"))
             }
             MenuItem {
+                visible: account.loggedIn && (conversations.archivedCount > 0 || conversations.showArchived)
+                text: conversations.showArchived
+                      //: Pulley menu of the conversations page: back from the archived ones
+                      ? qsTr("Show conversations")
+                      //: Pulley menu of the conversations page. %1 is how many are archived
+                      : qsTr("Archived conversations (%1)").arg(conversations.archivedCount)
+                onClicked: conversations.showArchived = !conversations.showArchived
+            }
+            MenuItem {
+                visible: account.loggedIn
+                //: Pulley menu of the conversations page: a private or group conversation
+                text: qsTr("New conversation")
+                onClicked: pageStack.push(Qt.resolvedUrl("NewConversationPage.qml"))
+            }
+            MenuItem {
                 visible: account.loggedIn
                 //: Pulley menu of the conversations page: fetch the conversations again
                 text: qsTr("Update")
@@ -70,12 +98,25 @@ Page {
             width: list.width
 
             PageHeader {
-                //: The page with the user's Talk conversations
-                title: qsTr("Conversations")
+                title: conversations.showArchived
+                       //: The page while it shows the archived conversations
+                       ? qsTr("Archived")
+                       //: The page with the user's Talk conversations
+                       : qsTr("Conversations")
                 description: account.server !== "" ? account.server.replace(/^https?:\/\//, "") : ""
             }
 
             ErrorText {}
+
+            Label {
+                visible: page.listError !== ""
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                text: page.listError
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.errorColor
+            }
 
             SyncStatus {}
 
@@ -107,9 +148,40 @@ Page {
         }
 
         delegate: ConversationItem {
+            id: item
             onClicked: pageStack.push(Qt.resolvedUrl("ChatPage.qml"),
                                       { token: model.token, displayName: model.displayName,
                                         readOnly: model.readOnly })
+            readonly property string itemToken: model.token
+            readonly property bool itemFavorite: model.favorite
+            menu: Component {
+                ContextMenu {
+                    MenuItem {
+                        visible: account.hasFeature("favorites")
+                        text: item.itemFavorite
+                              //: Conversation menu
+                              ? qsTr("Remove from favorites")
+                              //: Conversation menu
+                              : qsTr("Add to favorites")
+                        onClicked: page.act(item.itemToken, function() { listRoom.setFavorite(!item.itemFavorite) })
+                    }
+                    MenuItem {
+                        visible: account.hasFeature("archived-conversations-v2")
+                        text: conversations.showArchived
+                              //: Conversation menu: back among the others
+                              ? qsTr("Unarchive")
+                              //: Conversation menu: hide it from the list, kept under Archived
+                              : qsTr("Archive")
+                        onClicked: page.act(item.itemToken, function() { listRoom.setArchived(!conversations.showArchived) })
+                    }
+                    MenuItem {
+                        //: Conversation menu: settings, participants
+                        text: qsTr("About the conversation")
+                        onClicked: pageStack.push(Qt.resolvedUrl("ConversationInfoPage.qml"),
+                                                  { token: item.itemToken })
+                    }
+                }
+            }
         }
 
         ViewPlaceholder {

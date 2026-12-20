@@ -20,6 +20,10 @@
 #include "notifier.h"
 #include "outbox.h"
 #include "richtexthelper.h"
+#include "room.h"
+#include "participantsmodel.h"
+#include "peoplemodel.h"
+#include "openconversationsmodel.h"
 #include "settings.h"
 #include "conversationsmodel.h"
 #include "store.h"
@@ -45,6 +49,10 @@ int main(int argc, char *argv[])
     qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     qmlRegisterType<VoiceRecorder>("FjordMeet", 1, 0, "VoiceRecorder");
     qmlRegisterType<RichTextHelper>("FjordMeet", 1, 0, "RichTextHelper");
+    qmlRegisterType<Room>("FjordMeet", 1, 0, "Room");
+    qmlRegisterType<ParticipantsModel>("FjordMeet", 1, 0, "ParticipantsModel");
+    qmlRegisterType<PeopleModel>("FjordMeet", 1, 0, "PeopleModel");
+    qmlRegisterType<OpenConversationsModel>("FjordMeet", 1, 0, "OpenConversationsModel");
     // Started by systemd at boot (rpm/harbour-fjordmeet.service): no window
     // until the user opens the app
     const bool background = app->arguments().contains(QStringLiteral("--background"))

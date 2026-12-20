@@ -1,3 +1,18 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.9-1
+- New conversation (pulley of the list): search for a person for a private
+  conversation, or a group or team for a group conversation with its
+  members; a new group conversation with a name; open conversations on
+  the server to join.
+- About the conversation (tap the name in a chat, or long press it in the
+  list): description, notifications (all messages, only mentions, off),
+  notify about calls, favourite, and the participants with their roles.
+- Moderators: add participants, make or remove moderators, remove people,
+  rename, change the description, lobby, allow guests by link, make it an
+  open conversation, copy the link.
+- Archive and unarchive (the archived ones under the list's pulley), leave
+  and delete conversations.
+- Long press a conversation in the list: favourite, archive, about.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.8.1-1
 - Attach a file: the picker now shows your pictures, videos, music and
   documents. It reads them from the phone's media index, which the sandbox

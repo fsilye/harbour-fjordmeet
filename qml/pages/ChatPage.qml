@@ -261,6 +261,17 @@ Page {
         return bottom >= 0 && bottom <= 1
     }
 
+    // Tap the name: about the conversation (mockup E)
+    MouseArea {
+        anchors.fill: header
+        enabled: page.testMessages === 0
+        onClicked: page.openInfo()
+    }
+    function openInfo() {
+        var info = pageStack.push(Qt.resolvedUrl("ConversationInfoPage.qml"),
+                                  { token: page.token, displayName: page.displayName })
+    }
+
     PageHeader {
         id: header
         title: page.displayName
@@ -313,6 +324,12 @@ Page {
                 //: Scroll test: start measuring again
                 text: qsTr("Reset the measurement")
                 onClicked: frameMeter.reset()
+            }
+            MenuItem {
+                visible: page.testMessages === 0
+                //: Chat pulley: settings and participants of the conversation
+                text: qsTr("About the conversation")
+                onClicked: page.openInfo()
             }
             MenuItem {
                 visible: page.testMessages === 0

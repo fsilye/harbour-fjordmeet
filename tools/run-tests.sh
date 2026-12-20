@@ -8,7 +8,7 @@ set -e
 WORK=${1:?usage: tools/run-tests.sh <empty work dir>}
 . "$(dirname "$0")/../versions.env"
 mkdir -p "$WORK"
-cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp tests/*.cpp "$WORK/"
+cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp tests/*.cpp "$WORK/"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
 X="sb2 -t SailfishOS-'"$SAILFISH_SDK"'-i486"
@@ -22,6 +22,8 @@ rc=0
 XDG_DATA_HOME=/home/mersdk/t/data $X ./store_test || rc=1
 $X g++ $F filenames.cpp filenames_test.cpp -o filenames_test $($X pkg-config --cflags --libs Qt5Core)
 $X ./messageformat_test || rc=1
+$X g++ $F ocsform.cpp ocsform_test.cpp -o ocsform_test $($X pkg-config --cflags --libs Qt5Core)
 $X ./filenames_test || rc=1
+$X ./ocsform_test || rc=1
 exit $rc
 '
