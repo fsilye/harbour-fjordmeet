@@ -208,7 +208,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | **0.1** | Rammen: app, ikon, Om-side med lisens og NOTICE, cover, bygg i GitHub Actions for aarch64 og armv7hl | | RPM-er bygges ved push |
 | **0.2** | Innlogging med Login Flow v2, app-passord i Secrets (fra FjordBoard). Sjekk av kapabiliteter (`spreed.features`, `config`). Utlogging | | Innlogging mot din server og en testserver. Server uten Talk gir en tydelig melding |
 | **0.3** | Samtalelisten: avatarer, siste melding, uleste, @-omtaler, favoritter, pågående samtale, søk. Lokal database | A | Listen vises med det samme fra databasen |
-| **0.4** | Lese chat: historikk med blaing bakover, dagsskille, systemmeldinger, omtaler og filer i teksten, svar med sitat, reaksjoner, Markdown (fra FjordBoard) | B | **Stoppunkt 1:** en samtale med 5000 meldinger ruller uten hakk |
+| **0.4** | Lese chat: historikk med blaing bakover, dagsskille, systemmeldinger, omtaler og filer i teksten, svar med sitat, reaksjoner, Markdown (fra FjordBoard) | B | **Stoppunkt 1:** en samtale med 5000 meldinger ruller uten hakk. **Bestått 20. desember 2026:** rulletesten i 0.4 ble testet på telefonen, og rullingen var «imponerende bra» |
 | **0.5** | Sanntid: lang polling i den åpne samtalen, lest-markør, uleste oppdateres. Viser når du er uten nett. («Skriver …» med HPB er flyttet til 0.11, fordi det trenger den samme websocketen som samtalene) | B | Melding fra nettet vises på telefonen innen to sekunder |
 
 ### Del B – Skrive (0.6–0.10)
