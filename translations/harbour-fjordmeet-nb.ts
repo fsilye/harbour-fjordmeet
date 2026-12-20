@@ -775,7 +775,7 @@
     </message>
     <message>
         <location filename="../qml/pages/ConversationsPage.qml" line="105"/>
-        <location filename="../qml/pages/ConversationsPage.qml" line="147"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="169"/>
         <source>Conversations</source>
         <extracomment>The page with the user&apos;s Talk conversations
 ----------
@@ -783,79 +783,91 @@ Section of the conversation list after the favourites</extracomment>
         <translation>Samtaler</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="121"/>
+        <source>Waiting for the phone&apos;s keyring to open the stored login. FjordMeet tries again by itself. (%1)</source>
+        <extracomment>The stored password cannot be read yet. %1 is the keyring&apos;s error</extracomment>
+        <translation>Venter på at telefonens nøkkelring skal åpne den lagrede innloggingen. FjordMeet prøver igjen av seg selv. (%1)</translation>
+    </message>
+    <message>
         <location filename="../qml/pages/ConversationsPage.qml" line="128"/>
+        <source>Log in again</source>
+        <extracomment>Give up the stored login that cannot be read, and log in again</extracomment>
+        <translation>Logg inn på nytt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="150"/>
         <source>Search</source>
         <extracomment>Search field above the conversations: filters them by name</extracomment>
         <translation>Søk</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="145"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="167"/>
         <source>Favorites</source>
         <extracomment>Section of the conversation list: the user&apos;s favourite conversations</extracomment>
         <translation>Favoritter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="163"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="185"/>
         <source>Remove from favorites</source>
         <extracomment>Conversation menu</extracomment>
         <translation>Fjern fra favoritter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="165"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="187"/>
         <source>Add to favorites</source>
         <extracomment>Conversation menu</extracomment>
         <translation>Legg til i favoritter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="172"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="194"/>
         <source>Unarchive</source>
         <extracomment>Conversation menu: back among the others</extracomment>
         <translation>Hent fra arkivet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="174"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="196"/>
         <source>Archive</source>
         <extracomment>Conversation menu: hide it from the list, kept under Archived</extracomment>
         <translation>Arkiver</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="179"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="201"/>
         <source>About the conversation</source>
         <extracomment>Conversation menu: settings, participants</extracomment>
         <translation>Om samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="195"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="217"/>
         <source>No conversations match</source>
         <extracomment>Searching found nothing</extracomment>
         <translation>Ingen samtaler passer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="199"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="221"/>
         <source>Could not fetch the conversations</source>
         <extracomment>Nothing stored and the server could not be reached</extracomment>
         <translation>Fikk ikke hentet samtalene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="202"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="224"/>
         <source>No conversations yet</source>
         <extracomment>The user has no conversations on the server</extracomment>
         <translation>Ingen samtaler ennå</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="221"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="243"/>
         <source>Pull down to try again</source>
         <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
         <translation>Dra ned for å prøve igjen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="224"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="246"/>
         <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
         <extracomment>Below &quot;No conversations yet&quot;</extracomment>
         <translation>Start en samtale i Talk på nettet. Å starte samtaler her kommer i en senere versjon.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="205"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="227"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation>Logger ut …</translation>
@@ -867,19 +879,19 @@ Section of the conversation list after the favourites</extracomment>
         <translation>Det virket ikke (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="208"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="230"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation>Ikke tilkoblet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="211"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="233"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation>Logger inn …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="227"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="249"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation>Dra ned for å logge inn på Nextcloud-serveren din</translation>

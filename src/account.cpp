@@ -5,7 +5,9 @@
 #include "secretstore.h"
 #include "authnetwork.h"
 
+#include <QGuiApplication>
 #include <QJsonArray>
+#include <QLoggingCategory>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -82,6 +84,15 @@ Account::Account(QObject *parent)
     m_pollTimer.setSingleShot(true);
     m_pollTimer.setInterval(PollInterval);
     connect(&m_pollTimer, &QTimer::timeout, this, &Account::poll);
+    m_restoreTimer.setSingleShot(true);
+    connect(&m_restoreTimer, &QTimer::timeout, this, &Account::loadPassword);
+    // Unlocked and opened: the keyring may be open now
+    connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+        if (state == Qt::ApplicationActive && waitingForPassword() && m_restoreTimer.isActive()) {
+            m_restoreTimer.stop();
+            loadPassword();
+        }
+    });
     s_current = this;
     restore();
 }
@@ -186,15 +197,36 @@ void Account::restore()
         setState(LoggedOut);
         return;
     }
+    loadPassword();
+}
+
+// The stored password. When it cannot be read the account is kept, not
+// forgotten: after a restart the keyring stays locked until the phone is
+// unlocked, and the app may have been started before that (for
+// notifications). It is tried again, at once when the app comes to the
+// front; the user can give up with startOver().
+void Account::loadPassword()
+{
+    if (m_state != Restoring)
+        return;
     m_secrets->load([this](bool ok, const QByteArray &data, const QString &error) {
+        if (m_state != Restoring)
+            return;
         if (!ok || data.isEmpty()) {
-            // The settings survived but the password did not (restored backup, reset)
-            m_secrets->remove([](bool, const QString &) {});
-            forget();
-            fail(SecretsError, error);
-            setState(LoggedOut);
+            ++m_restoreAttempts;
+            m_restoreDetail = error.isEmpty() ? QStringLiteral("no password") : error;
+            const int seconds = qMin(5 * m_restoreAttempts, 60);
+            qInfo() << "account: password not readable yet (" << m_restoreDetail << "), again in" << seconds << "s";
+            m_restoreTimer.start(seconds * 1000);
+            emit restoreChanged();
             return;
         }
+        m_restoreTimer.stop();
+        const bool waited = m_restoreAttempts > 0;
+        m_restoreAttempts = 0;
+        m_restoreDetail.clear();
+        if (waited)
+            emit restoreChanged();
         m_password = QString::fromUtf8(data);
         AuthNetworkFactory::setCredentials(m_server, m_loginName, m_password);
         setState(LoggedIn);
@@ -325,6 +357,15 @@ void Account::check(const QString &server, const QString &loginName, const QStri
             if (fresh) {
                 fail(ServerError, QString::number(status));
                 setState(LoggedOut);
+            } else if (!m_unauthorizedOnce) {
+                // Once could be the server's hiccup (or its brute-force
+                // protection): ask again before giving up the account
+                m_unauthorizedOnce = true;
+                qInfo() << "account: 401 at start, asking again in 30 s";
+                QTimer::singleShot(30000, this, [this, server, loginName, password]() {
+                    if (m_state == LoggedIn && m_server == server && m_password == password)
+                        check(server, loginName, password, false);
+                });
             } else {
                 // The app password was revoked on the server
                 m_secrets->remove([](bool, const QString &) {});
@@ -364,6 +405,7 @@ void Account::check(const QString &server, const QString &loginName, const QStri
             }
             return;
         }
+        m_unauthorizedOnce = false;
         m_server = server;
         m_loginName = loginName;
         m_password = password;
@@ -520,6 +562,19 @@ void Account::revokeAndForget(const QString &server, const QString &loginName, c
     QNetworkReply *reply = m_net->sendCustomRequest(authRequest(server,
             QStringLiteral("/ocs/v2.php/core/apppassword"), loginName, password), "DELETE");
     connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
+}
+
+void Account::startOver()
+{
+    if (m_state != Restoring)
+        return;
+    m_restoreTimer.stop();
+    m_restoreAttempts = 0;
+    m_restoreDetail.clear();
+    m_secrets->remove([](bool, const QString &) {});
+    forget();
+    emit restoreChanged();
+    setState(LoggedOut);
 }
 
 void Account::logout()

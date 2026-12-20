@@ -108,6 +108,28 @@ Page {
 
             ErrorText {}
 
+            // The keyring is still locked (e.g. right after the phone started)
+            Column {
+                visible: account.waitingForPassword
+                width: parent.width
+                spacing: Theme.paddingSmall
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * x
+                    wrapMode: Text.Wrap
+                    //: The stored password cannot be read yet. %1 is the keyring's error
+                    text: qsTr("Waiting for the phone's keyring to open the stored login. FjordMeet tries again by itself. (%1)").arg(account.restoreDetail)
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.secondaryHighlightColor
+                }
+                Button {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    //: Give up the stored login that cannot be read, and log in again
+                    text: qsTr("Log in again")
+                    onClicked: account.startOver()
+                }
+            }
+
             Label {
                 visible: page.listError !== ""
                 x: Theme.horizontalPageMargin
@@ -237,6 +259,7 @@ Page {
     BusyIndicator {
         anchors.centerIn: parent
         size: BusyIndicatorSize.Large
-        running: account.state === Account.Restoring || (sync.syncing && !page.hasStored)
+        running: (account.state === Account.Restoring && !page.hasStored && !account.waitingForPassword)
+                 || (sync.syncing && !page.hasStored)
     }
 }

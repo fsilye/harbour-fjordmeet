@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.9.1-1
+- The login is kept: when the stored password could not be read at start
+  (the keyring is locked until the phone is unlocked after a restart, and
+  FjordMeet now starts with the phone for notifications), the account and
+  the stored conversations were thrown away. Now it waits and tries again,
+  and shows the stored conversations meanwhile; "Log in again" if it never
+  opens.
+- One 401 from the server at start no longer logs out; it is asked again
+  after 30 seconds first.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.9-1
 - New conversation (pulley of the list): search for a person for a private
   conversation, or a group or team for a group conversation with its

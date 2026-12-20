@@ -32,6 +32,11 @@ class Account : public QObject
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(bool loggedIn READ loggedIn NOTIFY stateChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY stateChanged)
+    // Restoring, but the stored password could not be read yet (the
+    // keyring is locked until the phone is unlocked after a restart);
+    // tried again until it works. restoreDetail: the keyring's error
+    Q_PROPERTY(bool waitingForPassword READ waitingForPassword NOTIFY restoreChanged)
+    Q_PROPERTY(QString restoreDetail READ restoreDetail NOTIFY restoreChanged)
     Q_PROPERTY(Error error READ error NOTIFY errorChanged)
     Q_PROPERTY(QString errorDetail READ errorDetail NOTIFY errorChanged)
     Q_PROPERTY(QString loginUrl READ loginUrl NOTIFY loginUrlChanged)
@@ -124,6 +129,11 @@ public:
     Q_INVOKABLE void cancel();
     Q_INVOKABLE void logout();
     Q_INVOKABLE void clearError();
+    // Gives up the stored account the password of which cannot be read: log in again
+    Q_INVOKABLE void startOver();
+
+    bool waitingForPassword() const { return m_restoreAttempts > 0 && m_state == Restoring; }
+    QString restoreDetail() const { return m_restoreDetail; }
 
 signals:
     void stateChanged();
@@ -132,10 +142,12 @@ signals:
     void accountChanged();
     // The browser should open the server's login page
     void openBrowser(const QString &url);
+    void restoreChanged();
 
 private:
     static Account *s_current;
     void restore();
+    void loadPassword();
     void setState(State state);
     void fail(Error error, const QString &detail = QString());
     void poll();
@@ -153,6 +165,10 @@ private:
     QNetworkAccessManager *m_net;
     SecretStore *m_secrets;
     QTimer m_pollTimer;
+    QTimer m_restoreTimer;
+    int m_restoreAttempts = 0;
+    QString m_restoreDetail;
+    bool m_unauthorizedOnce = false;   // one 401 at start: asked again before logging out
     QElapsedTimer m_waited;
     QPointer<QNetworkReply> m_reply;
     int m_generation = 0;   // bumped by cancel/logout so late replies are ignored
