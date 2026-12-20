@@ -209,7 +209,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | **0.2** | Innlogging med Login Flow v2, app-passord i Secrets (fra FjordBoard). Sjekk av kapabiliteter (`spreed.features`, `config`). Utlogging | | Innlogging mot din server og en testserver. Server uten Talk gir en tydelig melding |
 | **0.3** | Samtalelisten: avatarer, siste melding, uleste, @-omtaler, favoritter, pågående samtale, søk. Lokal database | A | Listen vises med det samme fra databasen |
 | **0.4** | Lese chat: historikk med blaing bakover, dagsskille, systemmeldinger, omtaler og filer i teksten, svar med sitat, reaksjoner, Markdown (fra FjordBoard) | B | **Stoppunkt 1:** en samtale med 5000 meldinger ruller uten hakk |
-| **0.5** | Sanntid: lang polling i den åpne samtalen, lest-markør, uleste oppdateres, «skriver …» med HPB. Viser når du er uten nett | B | Melding fra nettet vises på telefonen innen to sekunder |
+| **0.5** | Sanntid: lang polling i den åpne samtalen, lest-markør, uleste oppdateres. Viser når du er uten nett. («Skriver …» med HPB er flyttet til 0.11, fordi det trenger den samme websocketen som samtalene) | B | Melding fra nettet vises på telefonen innen to sekunder |
 
 ### Del B – Skrive (0.6–0.10)
 
@@ -225,7 +225,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 
 | Trinn | Innhold | Mockup | Ferdig når |
 |---|---|---|---|
-| **0.11** | **Stoppunkt 4: forsøk med vei A.** Talks samtaleside i Sailfish WebView med mikrofon og kamera. Test med og uten HPB, på wifi og mobilnett | C | Beslutning: vei A, B eller C, skrevet ned med målinger |
+| **0.11** | «Skriver …» over HPB-websocketen (fra 0.5). **Stoppunkt 4: forsøk med vei A.** Talks samtaleside i Sailfish WebView med mikrofon og kamera. Test med og uten HPB, på wifi og mobilnett | C | Beslutning: vei A, B eller C, skrevet ned med målinger |
 | **0.12** | Lydsamtaler, én til én og i gruppe: bli med og forlat, ringing inn og ut (ngfd), øre eller høyttaler, nærhetssensor, demp | C, G | En samtale på 30 minutter uten brudd |
 | **0.13** | Video: fram- og bakkamera, ruter (C), den som snakker får ramme, liggende visning | C | |
 | **0.14** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |

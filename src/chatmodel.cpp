@@ -4,6 +4,7 @@
 #include "chatmodel.h"
 #include "account.h"
 #include "store.h"
+#include "syncengine.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -19,6 +20,9 @@ namespace {
 const int PageSize = 100;            // messages per request (Talk allows up to 200)
 const qint64 GroupSeconds = 5 * 60;  // messages closer than this from one writer are grouped
 const QString MetaBeginning = QStringLiteral("beginning:");   // + token: id of the first message
+const int PollSeconds = 30;          // the server answers within this, with 304 if nothing came
+const int PollGuardMs = (PollSeconds + 15) * 1000;
+const int RetryMs[] = { 2000, 5000, 15000, 30000 };   // after failed polls
 
 qint64 number(const QJsonObject &object, const char *key)
 {
@@ -43,12 +47,159 @@ ChatModel::ChatModel(QObject *parent)
 {
     if (Account *account = Account::current())
         m_me = account->userId();
+    m_pollTimer.setSingleShot(true);
+    connect(&m_pollTimer, &QTimer::timeout, this, &ChatModel::poll);
+    m_pollGuard.setSingleShot(true);
+    m_pollGuard.setInterval(PollGuardMs);
+    connect(&m_pollGuard, &QTimer::timeout, this, [this]() {
+        if (m_pollReply) {
+            qCInfo(lcChat) << m_token << "poll: no answer in time, starting again";
+            m_pollReply->abort();
+        }
+    });
+    if (SyncEngine *sync = SyncEngine::instance()) {
+        connect(sync, &SyncEngine::onlineChanged, this, [this, sync]() {
+            // Back online: catch up at once rather than wait for the pause
+            if (sync->online() && m_active && !m_token.isEmpty()) {
+                m_failures = 0;
+                stopPolling();
+                refresh();
+            }
+        });
+    }
 }
 
 ChatModel::~ChatModel()
 {
-    if (m_reply)
-        m_reply->abort();
+    m_pollTimer.stop();
+    // Abort without running the answer handlers on a model that is going away
+    for (QNetworkReply *reply : { m_pollReply.data(), m_reply.data() }) {
+        if (reply) {
+            reply->disconnect(this);
+            reply->abort();
+        }
+    }
+}
+
+void ChatModel::setActive(bool active)
+{
+    if (active == m_active)
+        return;
+    m_active = active;
+    emit activeChanged();
+    if (m_token.isEmpty() || m_testMessages > 0)
+        return;
+    if (active) {
+        m_failures = 0;
+        if (m_reply && !m_older)
+            return;   // the newest messages are on their way; listening starts after
+        if (m_refreshed.isValid() && m_refreshed.elapsed() < 10000)
+            schedulePoll(0);   // just fetched (the page opened): listen at once
+        else
+            refresh();         // back in front: fetch what came meanwhile, then listen
+    } else {
+        stopPolling();
+    }
+}
+
+void ChatModel::stopPolling()
+{
+    m_pollTimer.stop();
+    m_pollGuard.stop();
+    if (m_pollReply) {
+        QNetworkReply *reply = m_pollReply;
+        m_pollReply = nullptr;
+        reply->abort();
+        emit listeningChanged();
+    }
+}
+
+void ChatModel::schedulePoll(int delayMs)
+{
+    if (!m_active || m_token.isEmpty() || m_testMessages > 0 || m_pollReply)
+        return;
+    if (delayMs <= 0)
+        poll();
+    else
+        m_pollTimer.start(delayMs);
+}
+
+void ChatModel::readHeaders(QNetworkReply *reply)
+{
+    // Which of the user's messages everybody has read (servers with
+    // chat-read-status, and only if the user shares read status)
+    const QByteArray header = reply->rawHeader("X-Chat-Last-Common-Read");
+    if (header.isEmpty())
+        return;
+    const qint64 lastCommonRead = header.toLongLong();
+    if (lastCommonRead != m_lastCommonRead) {
+        m_lastCommonRead = lastCommonRead;
+        if (!m_rows.isEmpty())
+            emit dataChanged(index(0), index(m_rows.size() - 1), { ReadStatusRole });
+    }
+}
+
+void ChatModel::poll()
+{
+    Account *account = Account::current();
+    if (!account || !account->loggedIn() || !m_active || m_pollReply)
+        return;
+    if (m_reply && !m_older) {
+        // The newest messages are being fetched; listen when they are in
+        return;
+    }
+    const qint64 newest = m_rows.isEmpty() ? 0 : m_rows.first().id;
+    QString path = QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/%1?format=json&lookIntoFuture=1"
+                                  "&timeout=%2&limit=%3&includeLastKnown=0&setReadMarker=1"
+                                  "&markNotificationsAsRead=1")
+            .arg(QString::fromLatin1(QUrl::toPercentEncoding(m_token))).arg(PollSeconds).arg(PageSize);
+    if (newest > 0)
+        path += QStringLiteral("&lastKnownMessageId=%1").arg(newest);
+    m_pollReply = account->network()->get(account->apiRequest(path));
+    m_pollGuard.start();
+    emit listeningChanged();
+    QNetworkReply *reply = m_pollReply;
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        reply->deleteLater();
+        if (reply != m_pollReply)
+            return;   // stopped meanwhile
+        m_pollReply = nullptr;
+        m_pollGuard.stop();
+        emit listeningChanged();
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (status == 200 || status == 304) {
+            m_failures = 0;
+            setError(NoError, QString());
+            readHeaders(reply);
+            if (status == 200) {
+                const QJsonArray messages = QJsonDocument::fromJson(reply->readAll()).object()
+                        .value(QStringLiteral("ocs")).toObject().value(QStringLiteral("data")).toArray();
+                Store::instance().saveMessages(m_token, messages);
+                const int added = merge(messages, true);
+                qCInfo(lcChat) << m_token << "poll: 200," << messages.size() << "messages," << added << "new";
+            }
+            schedulePoll(0);
+            return;
+        }
+        if (status == 404 || status == 412 || status == 401) {
+            // Gone, behind the lobby, or no longer allowed: stop listening
+            qCInfo(lcChat) << m_token << "poll: stopped," << status;
+            setError(ServerError, QString::number(status));
+            return;
+        }
+        const int retry = RetryMs[qMin(m_failures, int(sizeof(RetryMs) / sizeof(RetryMs[0])) - 1)];
+        ++m_failures;
+        if (status == 0) {
+            qCInfo(lcChat) << m_token << "poll: failed" << reply->errorString() << "; again in" << retry << "ms";
+            // One dropped poll is normal on mobile networks; say offline after the second
+            if (m_failures > 1)
+                setError(NetworkError, reply->errorString());
+        } else {
+            qCInfo(lcChat) << m_token << "poll: failed" << status << "; again in" << retry << "ms";
+            setError(ServerError, QString::number(status));
+        }
+        schedulePoll(retry);
+    });
 }
 
 void ChatModel::setToken(const QString &token)
@@ -182,6 +333,12 @@ QVariant ChatModel::data(const QModelIndex &index, int role) const
     case ParentActorRole: return row.parentActor;
     case ParentTextRole: return row.parentText;
     case ParentDeletedRole: return row.parentDeleted;
+    case ReadStatusRole:
+        if (!row.mine || row.system || m_testMessages > 0)
+            return 0;
+        if (m_lastCommonRead <= 0)
+            return 0;
+        return row.id <= m_lastCommonRead ? 2 : 1;
     default: return QVariant();
     }
 }
@@ -206,6 +363,7 @@ QHash<int, QByteArray> ChatModel::roleNames() const
         { ParentActorRole, "parentActor" },
         { ParentTextRole, "parentText" },
         { ParentDeletedRole, "parentDeleted" },
+        { ReadStatusRole, "readStatus" },
     };
 }
 
@@ -249,9 +407,13 @@ void ChatModel::neighboursChanged(int row)
         emit dataChanged(index(row + 1), index(row + 1), roles);
 }
 
-void ChatModel::merge(const QJsonArray &messages)
+// Returns how many messages were added. countNew: they came at the bottom
+// (polling), so the page is told before and after.
+int ChatModel::merge(const QJsonArray &messages, bool countNew)
 {
     const int before = m_rows.size();
+    if (countNew)
+        emit newestArriving();
     // Oldest first, so a block of older messages is appended in order
     QVector<QJsonObject> list;
     for (const QJsonValue &value : messages)
@@ -284,8 +446,12 @@ void ChatModel::merge(const QJsonArray &messages)
         endInsertRows();
         neighboursChanged(pos);
     }
-    if (m_rows.size() != before)
+    const int added = m_rows.size() - before;
+    if (added != 0)
         emit countChanged();
+    if (countNew)
+        emit newestArrived(added);
+    return added;
 }
 
 void ChatModel::setAtBeginning(bool value)
@@ -369,8 +535,9 @@ void ChatModel::request(bool older)
                     setAtBeginning(false);
                 }
             }
+            readHeaders(reply);
             Store::instance().saveMessages(m_token, messages);
-            merge(messages);
+            merge(messages, !older && !m_rows.isEmpty());
             if (messages.size() < PageSize && (older || m_rows.size() < PageSize)) {
                 // Fewer than asked for: this is where the conversation starts
                 if (!m_rows.isEmpty())
@@ -380,6 +547,7 @@ void ChatModel::request(bool older)
         } else if (status == 304) {
             qCInfo(lcChat) << m_token << (older ? "older" : "newest") << ": 304 nothing more";
             setError(NoError, QString());
+            readHeaders(reply);
             if (older || m_rows.isEmpty()) {
                 if (!m_rows.isEmpty())
                     Store::instance().setMeta(MetaBeginning + m_token, QString::number(m_rows.last().id));
@@ -395,6 +563,15 @@ void ChatModel::request(bool older)
             setError(ServerError, QString::number(status));
         }
         emit loadingChanged();
+        // After the newest messages: listen for what comes next
+        if (!older) {
+            if (status == 200 || status == 304) {
+                m_refreshed.start();
+                schedulePoll(0);
+            }
+            else if (status == 0 && reply->error() != QNetworkReply::OperationCanceledError)
+                schedulePoll(RetryMs[qMin(m_failures++, 3)]);
+        }
     });
 }
 

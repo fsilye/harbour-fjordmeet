@@ -166,10 +166,12 @@ Item {
                     Label {
                         id: foot
                         anchors.right: parent.right
+                        // ✓ sent, ✓✓ read by everybody (when the server tells)
                         text: Qt.formatTime(model.timestamp, "hh:mm")
                               + (model.edited
                                  //: After the time of a message that has been changed
                                  ? " · " + qsTr("edited") : "")
+                              + (model.readStatus === 2 ? "  ✓✓" : model.readStatus === 1 ? "  ✓" : "")
                         font.pixelSize: Theme.fontSizeTiny
                         color: Theme.secondaryColor
                     }

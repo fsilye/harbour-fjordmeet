@@ -5,8 +5,8 @@ for Sailfish OS: conversations, chat, files, notifications, and audio and video
 calls with the people on your own Nextcloud server. It is a native Silica app
 that talks to the server through Talk's documented APIs.
 
-**Early work.** Version 0.4 shows your conversations and lets you read them,
-also offline from its own database; writing comes in 0.6. The plan
+**Early work.** Version 0.5 shows your conversations and lets you read them as new
+messages come in, also offline from its own database; writing comes in 0.6. The plan
 (in Norwegian) is in [docs/PLAN.md](docs/PLAN.md), and the mockups are in
 [docs/mockups](docs/mockups).
 

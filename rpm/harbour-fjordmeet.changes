@@ -1,3 +1,15 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.5-1
+- New messages appear in the open conversation as they come (long polling,
+  as Talk does without its signaling server), and mark it as read.
+  Listening stops when the app is in the background and starts again,
+  with what came meanwhile, when it is back in front.
+- ✓ and ✓✓ on your own messages: sent, and read by everybody (servers
+  that share read status).
+- A button with the number of new messages when you are reading older ones.
+- Offline: the chat says so and shows the stored messages; it catches up
+  when the network is back.
+- The conversation list updates every 30 seconds while it is on the screen.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.4-1
 - Read a conversation: the newest messages at the bottom, older ones are
   fetched while scrolling up, 100 at a time. Stored on the phone, so an

@@ -6,6 +6,7 @@
 
 #include <QAbstractListModel>
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QJsonObject>
 #include <QPointer>
 #include <QVariantList>
@@ -14,12 +15,17 @@
 #include "messageformat.h"
 
 #include <QNetworkReply>
+#include <QTimer>
 
 // One conversation's messages (mockup B), newest first, for a ListView
 // that grows upwards (verticalLayoutDirection: ListView.BottomToTop).
 // Shows what the database has at once, then fetches the newest messages;
 // fetchOlder() pages backwards, 100 messages at a time. Fetching the
 // newest messages also moves the user's read marker, as in Talk itself.
+// While active, new messages come by long polling (lookIntoFuture=1, 30
+// seconds), as Talk does without its signaling server; messages that
+// arrive mark the conversation as read. The X-Chat-Last-Common-Read header
+// tells which of the user's messages everybody has read.
 // testMessages > 0 fills the model with made-up messages and no network,
 // to measure scrolling (stop point 1).
 class ChatModel : public QAbstractListModel
@@ -34,6 +40,10 @@ class ChatModel : public QAbstractListModel
     Q_PROPERTY(Error error READ error NOTIFY errorChanged)
     Q_PROPERTY(QString errorDetail READ errorDetail NOTIFY errorChanged)
     Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
+    // The page is shown and the app is in front: listen for new messages
+    Q_PROPERTY(bool active READ active WRITE setActive NOTIFY activeChanged)
+    // Listening for new messages right now
+    Q_PROPERTY(bool listening READ listening NOTIFY listeningChanged)
     // Theme colours for the styled text, set from QML
     Q_PROPERTY(QString linkColor READ linkColor WRITE setLinkColor NOTIFY colorsChanged)
     Q_PROPERTY(QString mentionColor READ mentionColor WRITE setMentionColor NOTIFY colorsChanged)
@@ -60,7 +70,8 @@ public:
         HasParentRole,     // a reply: the quoted message follows
         ParentActorRole,
         ParentTextRole,    // plain text, empty if deleted
-        ParentDeletedRole
+        ParentDeletedRole,
+        ReadStatusRole     // the user's own messages: 0 unknown, 1 sent, 2 read by everybody
     };
 
     explicit ChatModel(QObject *parent = nullptr);
@@ -85,6 +96,9 @@ public:
     void setLinkColor(const QString &color);
     void setMentionColor(const QString &color);
     void setSecondaryColor(const QString &color);
+    bool active() const { return m_active; }
+    void setActive(bool active);
+    bool listening() const { return m_pollReply != nullptr; }
 
     // Fetches the newest messages
     Q_INVOKABLE void refresh();
@@ -98,6 +112,12 @@ signals:
     void errorChanged();
     void countChanged();
     void colorsChanged();
+    void activeChanged();
+    void listeningChanged();
+    // Around adding new messages at the bottom, so the page can keep the
+    // newest in view or offer to jump to it
+    void newestArriving();
+    void newestArrived(int count);
 
 private:
     struct Row {
@@ -123,7 +143,6 @@ private:
     Row makeRow(const QJsonObject &message) const;
     void load();
     void fillTest();
-    void merge(const QJsonArray &messages);
     int findRow(qint64 id) const;      // index, or -1
     int insertPosition(qint64 id) const;
     void neighboursChanged(int row);
@@ -132,6 +151,11 @@ private:
     void request(bool older);
     void resetColors();
     bool sameDay(qint64 a, qint64 b) const;
+    void poll();
+    void schedulePoll(int delayMs);
+    void stopPolling();
+    void readHeaders(QNetworkReply *reply);
+    int merge(const QJsonArray &messages, bool countNew);
 
     QVector<Row> m_rows;   // newest first
     QString m_token;
@@ -143,6 +167,13 @@ private:
     Error m_error = NoError;
     QString m_errorDetail;
     MessageFormat::Colors m_colors;
+    bool m_active = false;
+    QPointer<QNetworkReply> m_pollReply;
+    QTimer m_pollTimer;       // the next poll, after an error with a pause
+    QTimer m_pollGuard;       // aborts a poll the network has silently dropped
+    int m_failures = 0;
+    qint64 m_lastCommonRead = 0;
+    QElapsedTimer m_refreshed;   // since the newest messages were last fetched
 };
 
 #endif

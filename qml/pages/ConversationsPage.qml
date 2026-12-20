@@ -15,6 +15,16 @@ Page {
 
     readonly property bool hasStored: conversations.total > 0
 
+    // Unread counts and new conversations while the list is on the screen,
+    // every 30 seconds, as Talk on the web does
+    Timer {
+        interval: 30000
+        repeat: true
+        running: page.status === PageStatus.Active && account.loggedIn
+                 && Qt.application.state === Qt.ApplicationActive
+        onTriggered: sync.syncAll()
+    }
+
     SilicaListView {
         id: list
         anchors.fill: parent

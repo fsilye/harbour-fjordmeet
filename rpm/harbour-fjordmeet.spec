@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.4
+Version:    0.5
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -33,7 +33,8 @@ BuildRequires:  cmake
 FjordMeet is a client for the Talk app on Nextcloud servers: conversations,
 chat, files, notifications, and audio and video calls.
 
-This early version shows your conversations and lets you read them.
+This early version shows your conversations and lets you read them as
+new messages come in.
 Writing comes in a later version.
 
 FjordMeet is not made by or affiliated with Nextcloud GmbH.
