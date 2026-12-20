@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.11.3-1
+- Pictures and files are no longer posted the moment they are chosen. They
+  upload at once and wait above the text field, with a preview; write a
+  message and send, and they go together as one message with the text as
+  the caption. Tap the cross to take a file back (what was uploaded is
+  removed again), the arrow to try a failed upload again. Several files can
+  wait; the text goes with the first.
+- The same for pictures shared from the Gallery or other apps: they wait
+  in the chat for a message.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.11.2-1
 - Updates take effect: the FjordMeet that keeps running for notifications
   kept the old version in memory after an update, and opening the app only

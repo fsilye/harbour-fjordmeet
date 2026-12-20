@@ -6,8 +6,9 @@ import Sailfish.Silica 1.0
 import FjordMeet 1.0
 
 // Something shared to FjordMeet from another app (Gallery, Files, Camera,
-// the browser): pick the conversation, then files are sent like attached
-// ones and text goes through the outbox. Opens the chat afterwards.
+// the browser): pick the conversation; files wait in the chat above the
+// text field, to be sent with a message (0.11.3), and text goes through
+// the outbox. Opens the chat afterwards.
 Page {
     id: page
 
@@ -40,7 +41,7 @@ Page {
         for (var i = 0; i < resources.length; ++i) {
             var path = pathOf(resources[i])
             if (path !== "") {
-                files.upload(token, path, "", false)
+                files.stage(token, path)
             } else {
                 var text = textOf(resources[i])
                 if (text.trim() !== "")

@@ -52,14 +52,20 @@ Page {
             var path = picker.selectedContentProperties.filePath
             if (!path)
                 return
-            var caption = ""
-            if (account.hasFeature("media-caption") && !page.editId) {
-                caption = input.content().trim()
-                input.clear()
-            }
-            files.upload(page.token, path, caption, false)
+            // Uploaded now, sent with the next message (0.11.3)
+            files.stage(page.token, path)
         })
     }
+    // Files waiting above the text field for this conversation
+    readonly property var stagedFiles: {
+        var list = []
+        var all = files.staged
+        for (var i = 0; i < all.length; ++i)
+            if (all[i].token === page.token)
+                list.push(all[i])
+        return list
+    }
+    readonly property bool hasStaged: stagedFiles.length > 0
 
     // Voice messages: one player for the page; the message shows the position
     property string playingId
@@ -141,7 +147,23 @@ Page {
     }
     function sendInput() {
         var text = input.content()
-        if (text.trim() === "" || page.tooLong)
+        if (page.tooLong)
+            return
+        if (!editId && page.hasStaged) {
+            // The files with the text as their caption, in one message
+            var captions = account.hasFeature("media-caption")
+            // False when only failed ones wait: then the text goes alone
+            if (files.sendStaged(page.token, captions ? text.trim() : "")) {
+                if (!captions && text.trim() !== "")
+                    chat.send(text, replyId)
+                input.clear()
+                replyId = 0
+                mentions.clear()
+                list.positionViewAtBeginning()
+                return
+            }
+        }
+        if (text.trim() === "")
             return
         if (editId)
             chat.editMessage(editId, text)
@@ -627,9 +649,94 @@ Page {
             }
         }
 
+        // Files chosen, waiting to be sent with the message (0.11.3)
+        Flickable {
+            visible: page.hasStaged
+            width: panel.width
+            height: visible ? Theme.itemSizeLarge + Theme.paddingMedium : 0
+            contentWidth: stagedRow.width + 2 * Theme.horizontalPageMargin
+            flickableDirection: Flickable.HorizontalFlick
+            clip: true
+            Row {
+                id: stagedRow
+                x: Theme.horizontalPageMargin
+                y: Theme.paddingSmall
+                spacing: Theme.paddingMedium
+                Repeater {
+                    model: page.stagedFiles
+                    Item {
+                        width: Theme.itemSizeLarge
+                        height: Theme.itemSizeLarge
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: Theme.paddingSmall
+                            color: Theme.rgba(Theme.primaryColor, 0.08)
+                        }
+                        Image {
+                            anchors.fill: parent
+                            visible: modelData.image
+                            source: modelData.image ? modelData.url : ""
+                            sourceSize.width: 2 * Theme.itemSizeLarge
+                            sourceSize.height: 2 * Theme.itemSizeLarge
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            clip: true
+                            opacity: modelData.state === "ready" ? 1 : 0.6
+                        }
+                        Label {
+                            visible: !modelData.image
+                            anchors.centerIn: parent
+                            width: parent.width - Theme.paddingSmall
+                            horizontalAlignment: Text.AlignHCenter
+                            wrapMode: Text.WrapAnywhere
+                            maximumLineCount: 3
+                            elide: Text.ElideRight
+                            text: "📎 " + modelData.name
+                            font.pixelSize: Theme.fontSizeTiny
+                        }
+                        // Uploading
+                        ProgressBar {
+                            visible: modelData.state === "uploading" || modelData.state === "waiting"
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            leftMargin: 0
+                            rightMargin: 0
+                            minimumValue: 0
+                            maximumValue: 1
+                            indeterminate: modelData.state === "waiting"
+                            value: modelData.state === "uploading" ? files.uploadProgress : 0
+                        }
+                        // Failed: tap to try again
+                        Rectangle {
+                            visible: modelData.state === "failed"
+                            anchors.fill: parent
+                            radius: Theme.paddingSmall
+                            color: Theme.rgba(Theme.errorColor, 0.35)
+                            IconButton {
+                                anchors.centerIn: parent
+                                icon.source: "image://theme/icon-m-refresh"
+                                onClicked: files.retryStaged(modelData.id)
+                            }
+                        }
+                        // Take it back
+                        IconButton {
+                            anchors {
+                                top: parent.top
+                                right: parent.right
+                                topMargin: -Theme.paddingMedium
+                                rightMargin: -Theme.paddingMedium
+                            }
+                            icon.source: "image://theme/icon-s-clear-opaque-cross"
+                            onClicked: files.unstage(modelData.id)
+                        }
+                    }
+                }
+            }
+        }
+
         // Sending a file: its name and progress, or why it failed
         Item {
-            visible: files.uploading || files.failedName !== ""
+            visible: (files.uploading && !files.uploadStaged) || files.failedName !== ""
             width: panel.width
             height: visible ? Theme.itemSizeSmall : 0
             Label {
@@ -639,8 +746,8 @@ Page {
                 width: parent.width - x - (failedButtons.visible ? failedButtons.width : 0) - Theme.horizontalPageMargin
                 truncationMode: TruncationMode.Fade
                 font.pixelSize: Theme.fontSizeExtraSmall
-                color: files.uploading ? Theme.highlightColor : Theme.errorColor
-                text: files.uploading
+                color: files.uploading && !files.uploadStaged ? Theme.highlightColor : Theme.errorColor
+                text: files.uploading && !files.uploadStaged
                       ? (files.uploadsWaiting > 0
                          //: Sending a file. %1 is its name, %2 how many wait after it
                          ? qsTr("Sending %1 (+%2)").arg(files.uploadName).arg(files.uploadsWaiting)
@@ -650,7 +757,7 @@ Page {
                       : qsTr("Not sent: %1 (%2)").arg(files.failedName).arg(files.failedDetail)
             }
             ProgressBar {
-                visible: files.uploading
+                visible: files.uploading && !files.uploadStaged
                 anchors.top: uploadLabel.bottom
                 width: parent.width
                 height: Theme.paddingLarge
@@ -662,7 +769,7 @@ Page {
             }
             Row {
                 id: failedButtons
-                visible: !files.uploading && files.failedName !== ""
+                visible: (!files.uploading || files.uploadStaged) && files.failedName !== ""
                 anchors {
                     right: parent.right
                     rightMargin: Theme.horizontalPageMargin
@@ -744,6 +851,7 @@ Page {
             canAttach: page.canAttach && !page.editId
             canRecord: page.canRecord && !page.editId
             canSend: !page.tooLong
+            hasAttachment: page.hasStaged && !page.editId
             onChanged: {
                 page.updateMentions()
                 if (input.textLength > 0)

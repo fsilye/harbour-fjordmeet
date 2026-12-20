@@ -9,6 +9,7 @@
 #include <QPointer>
 #include <QQueue>
 #include <QStringList>
+#include <QVariantList>
 
 class Account;
 class QFile;
@@ -31,6 +32,13 @@ class Files : public QObject
     // The last upload that failed: its file name and why, until retry or dismiss
     Q_PROPERTY(QString failedName READ failedName NOTIFY uploadChanged)
     Q_PROPERTY(QString failedDetail READ failedDetail NOTIFY uploadChanged)
+    // Files chosen in a chat (0.11.3): uploaded at once, shared only when
+    // the user sends, with the text as caption. [{id, token, name, url,
+    // image, state ("waiting", "uploading", "ready", "failed"), progress,
+    // detail}]
+    Q_PROPERTY(QVariantList staged READ staged NOTIFY stagedChanged)
+    // The upload going on is a staged file (shown with it, not as "Sending")
+    Q_PROPERTY(bool uploadStaged READ uploadStaged NOTIFY uploadChanged)
 
 public:
     explicit Files(Account *account, QObject *parent = nullptr);
@@ -42,6 +50,8 @@ public:
     int uploadsWaiting() const { return m_queue.size(); }
     QString failedName() const;
     QString failedDetail() const { return m_failedDetail; }
+    QVariantList staged() const;
+    bool uploadStaged() const;
 
     Q_INVOKABLE void open(const QString &fileId, const QString &path, const QString &name, qint64 size);
     Q_INVOKABLE void save(const QString &fileId, const QString &path, const QString &name, qint64 size);
@@ -54,6 +64,16 @@ public:
     // Forwarding (0.10): shares a file the user can already reach (path in
     // the user's files, as the message gives it) to another conversation
     Q_INVOKABLE void forwardFile(const QString &token, const QString &path, const QString &caption = QString());
+    // Chosen to send with the next message (0.11.3): uploads now, shares at
+    // sendStaged(). Returns the staged file's id.
+    Q_INVOKABLE QString stage(const QString &token, const QString &localPath);
+    // Shares the conversation's staged files; the first gets caption
+    // (pass "" when the server has no captions). False when none was staged.
+    Q_INVOKABLE bool sendStaged(const QString &token, const QString &caption);
+    // Takes a staged file back (deletes what was uploaded of it)
+    Q_INVOKABLE void unstage(const QString &id);
+    Q_INVOKABLE void retryStaged(const QString &id);
+    Q_INVOKABLE int stagedCount(const QString &token) const;
     Q_INVOKABLE void retryUpload();
     Q_INVOKABLE void dismissFailed();
 
@@ -70,6 +90,7 @@ signals:
     void uploaded(const QString &token);
     void forwarded(const QString &token);
     void forwardFailed(const QString &detail);
+    void stagedChanged();
 
 private:
     enum Purpose { Open, Save, Fetch };
@@ -80,7 +101,20 @@ private:
         bool voice = false;
         QString remotePath;   // "/Talk/name.jpg" once a free name is found
         int nameTry = 0;
+        QString stageId;      // staged (0.11.3): wait for sendStaged() before sharing
+        bool hold = false;    // do not share after uploading
+        bool shareOnly = false;   // uploaded already: only share
+        bool discard = false;     // taken back while uploading
     };
+    enum StageState { StageWaiting, StageUploading, StageReady, StageFailed };
+    struct Staged {
+        QString id;
+        Upload upload;
+        StageState state = StageWaiting;
+        QString detail;
+    };
+    int findStaged(const QString &id) const;
+    void setStageState(const QString &id, StageState state, const QString &detail = QString());
 
     void download(const QString &fileId, const QString &path, const QString &name, qint64 size, Purpose purpose);
     QString davUrl(const QString &path) const;
@@ -104,6 +138,8 @@ private:
     Upload m_failed;
     bool m_hasFailed = false;
     QString m_failedDetail;
+    QList<Staged> m_staged;
+    int m_stageSeq = 0;
 };
 
 #endif

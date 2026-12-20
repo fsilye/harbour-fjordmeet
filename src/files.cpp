@@ -209,6 +209,13 @@ void Files::startNextUpload()
     m_hasCurrent = true;
     m_uploadProgress = 0;
     emit uploadChanged();
+    if (m_current.shareOnly) {
+        qCInfo(lcFiles) << "sharing staged" << m_current.remotePath << "to" << m_current.token;
+        share();
+        return;
+    }
+    if (!m_current.stageId.isEmpty())
+        setStageState(m_current.stageId, StageUploading);
     qCInfo(lcFiles) << "uploading" << m_current.localPath << "to" << m_current.token;
     ensureFolder(1);
 }
@@ -216,6 +223,16 @@ void Files::startNextUpload()
 void Files::uploadFailed(const QString &detail)
 {
     qCInfo(lcFiles) << "upload failed" << detail;
+    if (m_current.discard || (m_current.hold && !m_current.stageId.isEmpty())) {
+        // A staged file: shown in its place above the text field
+        if (!m_current.discard)
+            setStageState(m_current.stageId, StageFailed, detail);
+        m_hasCurrent = false;
+        m_upload = nullptr;
+        emit uploadChanged();
+        startNextUpload();
+        return;
+    }
     m_failed = m_current;
     m_hasFailed = true;
     m_failedDetail = detail;
@@ -312,7 +329,24 @@ void Files::put()
         reply->deleteLater();
         m_uploadFile = nullptr;
         const int status = statusOf(reply);
-        if (status == 201 || status == 204)
+        if ((status == 201 || status == 204) && m_current.hold) {
+            // Staged: uploaded, shared when the user sends
+            const int i = findStaged(m_current.stageId);
+            if (m_current.discard || i < 0) {
+                // Taken back meanwhile
+                QNetworkReply *gone = m_account->network()->sendCustomRequest(
+                            m_account->apiRequest(davUrl(m_current.remotePath)), "DELETE");
+                connect(gone, &QNetworkReply::finished, gone, &QObject::deleteLater);
+            } else {
+                m_staged[i].upload = m_current;
+                setStageState(m_current.stageId, StageReady);
+            }
+            qCInfo(lcFiles) << "staged" << m_current.remotePath;
+            m_hasCurrent = false;
+            m_upload = nullptr;
+            emit uploadChanged();
+            startNextUpload();
+        } else if (status == 201 || status == 204)
             share();
         else
             uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
@@ -378,4 +412,169 @@ void Files::forwardFile(const QString &token, const QString &path, const QString
             emit forwardFailed(detail);
         }
     });
+}
+
+// Staged files (0.11.3) -----------------------------------------------------
+
+QString Files::stage(const QString &token, const QString &localPath)
+{
+    Upload u;
+    u.token = token;
+    u.localPath = localFile(localPath);
+    if (!QFileInfo(u.localPath).isFile()) {
+        qCInfo(lcFiles) << "not a file:" << u.localPath;
+        return QString();
+    }
+    u.stageId = QStringLiteral("s%1").arg(++m_stageSeq);
+    u.hold = true;
+    Staged staged;
+    staged.id = u.stageId;
+    staged.upload = u;
+    m_staged << staged;
+    emit stagedChanged();
+    m_queue.enqueue(u);
+    emit uploadChanged();
+    startNextUpload();
+    return u.stageId;
+}
+
+int Files::findStaged(const QString &id) const
+{
+    for (int i = 0; i < m_staged.size(); ++i) {
+        if (m_staged.at(i).id == id)
+            return i;
+    }
+    return -1;
+}
+
+void Files::setStageState(const QString &id, StageState state, const QString &detail)
+{
+    const int i = findStaged(id);
+    if (i < 0)
+        return;
+    m_staged[i].state = state;
+    m_staged[i].detail = detail;
+    emit stagedChanged();
+}
+
+bool Files::uploadStaged() const
+{
+    return m_hasCurrent && (m_current.hold || m_current.discard);
+}
+
+int Files::stagedCount(const QString &token) const
+{
+    int n = 0;
+    for (const Staged &staged : m_staged)
+        n += staged.upload.token == token ? 1 : 0;
+    return n;
+}
+
+QVariantList Files::staged() const
+{
+    static const QStringList states = { QStringLiteral("waiting"), QStringLiteral("uploading"),
+                                        QStringLiteral("ready"), QStringLiteral("failed") };
+    QVariantList list;
+    for (const Staged &staged : m_staged) {
+        const QFileInfo info(staged.upload.localPath);
+        const QString suffix = info.suffix().toLower();
+        QVariantMap item;
+        item.insert(QStringLiteral("id"), staged.id);
+        item.insert(QStringLiteral("token"), staged.upload.token);
+        item.insert(QStringLiteral("name"), info.fileName());
+        item.insert(QStringLiteral("url"), QUrl::fromLocalFile(staged.upload.localPath).toString());
+        item.insert(QStringLiteral("image"), QStringList({ QStringLiteral("jpg"), QStringLiteral("jpeg"),
+                QStringLiteral("png"), QStringLiteral("gif"), QStringLiteral("webp"), QStringLiteral("bmp") })
+                .contains(suffix));
+        item.insert(QStringLiteral("state"), states.value(staged.state));
+        item.insert(QStringLiteral("progress"), staged.state == StageUploading ? m_uploadProgress : 0.0);
+        item.insert(QStringLiteral("detail"), staged.detail);
+        list << item;
+    }
+    return list;
+}
+
+bool Files::sendStaged(const QString &token, const QString &caption)
+{
+    bool any = false;
+    bool captionGiven = false;
+    for (int i = 0; i < m_staged.size();) {
+        Staged &staged = m_staged[i];
+        if (staged.upload.token != token || staged.state == StageFailed) {
+            ++i;
+            continue;
+        }
+        any = true;
+        const QString text = captionGiven ? QString() : caption;
+        captionGiven = true;
+        if (staged.state == StageReady) {
+            Upload u = staged.upload;
+            u.hold = false;
+            u.shareOnly = true;
+            u.caption = text;
+            u.stageId.clear();
+            m_queue.enqueue(u);
+        } else if (m_hasCurrent && m_current.stageId == staged.id) {
+            m_current.hold = false;
+            m_current.caption = text;
+            m_current.stageId.clear();
+        } else {
+            for (Upload &queued : m_queue) {
+                if (queued.stageId == staged.id) {
+                    queued.hold = false;
+                    queued.caption = text;
+                    queued.stageId.clear();
+                }
+            }
+        }
+        m_staged.removeAt(i);
+    }
+    if (any) {
+        emit stagedChanged();
+        emit uploadChanged();
+        startNextUpload();
+    }
+    return any;
+}
+
+void Files::unstage(const QString &id)
+{
+    const int i = findStaged(id);
+    if (i < 0)
+        return;
+    const Staged staged = m_staged.takeAt(i);
+    emit stagedChanged();
+    if (staged.state == StageReady && !staged.upload.remotePath.isEmpty()) {
+        // Uploaded but never shared: take it out of the Talk folder again
+        QNetworkReply *reply = m_account->network()->sendCustomRequest(
+                    m_account->apiRequest(davUrl(staged.upload.remotePath)), "DELETE");
+        connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
+    } else if (m_hasCurrent && m_current.stageId == id) {
+        m_current.discard = true;
+        if (m_upload)
+            m_upload->abort();
+    } else {
+        for (int q = 0; q < m_queue.size(); ++q) {
+            if (m_queue.at(q).stageId == id) {
+                m_queue.removeAt(q);
+                break;
+            }
+        }
+        emit uploadChanged();
+    }
+}
+
+void Files::retryStaged(const QString &id)
+{
+    const int i = findStaged(id);
+    if (i < 0 || m_staged.at(i).state != StageFailed)
+        return;
+    Upload u = m_staged.at(i).upload;
+    u.remotePath.clear();
+    u.nameTry = 0;
+    m_staged[i].upload = u;
+    setStageState(id, StageWaiting);
+    m_queue.enqueue(u);
+    emit uploadChanged();
+    startNextUpload();
 }

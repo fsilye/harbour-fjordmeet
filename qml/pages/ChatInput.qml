@@ -23,6 +23,8 @@
         canAttach, canRecord (bool) - show the clip, and the microphone
                                     when the box is empty.
         canSend (bool)            - e.g. false when the text is too long.
+        hasAttachment (bool)      - something waits to be sent with the text:
+                                    send works also with an empty box.
         placeholderText, label (string) - label: shown below, e.g. "Too long".
 
     Signals:
@@ -56,6 +58,8 @@ Column {
     property bool canAttach
     property bool canRecord
     property bool canSend: true
+    property bool hasAttachment: false
+    readonly property bool sendable: (hasText || hasAttachment) && canSend
     property string placeholderText
     property string label
 
@@ -141,7 +145,7 @@ Column {
 
     function send() {
         commit()
-        if (hasText && canSend)
+        if (sendable)
             sendRequested(content())
     }
 
@@ -323,12 +327,12 @@ Column {
         IconButton {
             id: sendButton
 
-            readonly property bool mic: !root.hasText && root.canRecord
+            readonly property bool mic: !root.hasText && !root.hasAttachment && root.canRecord
 
             anchors.right: parent.right
             anchors.rightMargin: Theme.horizontalPageMargin - Theme.paddingMedium
             anchors.verticalCenter: box.verticalCenter
-            enabled: mic || (root.hasText && root.canSend)
+            enabled: mic || root.sendable
             icon.source: mic ? "image://theme/icon-m-mic" : "image://theme/icon-m-enter-accept"
             onClicked: {
                 if (mic)
