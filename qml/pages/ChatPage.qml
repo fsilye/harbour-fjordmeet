@@ -290,7 +290,10 @@ Page {
     function atNewest() {
         if (list.count === 0)
             return true
-        var bottom = list.indexAt(list.width / 2, list.contentY + list.height - Theme.paddingLarge)
+        // Above the part of the writing panel (the header) that is in sight
+        var header = list.headerItem
+        var panelShown = header ? Math.max(0, Math.min(header.height, list.contentY + list.height - header.y)) : 0
+        var bottom = list.indexAt(list.width / 2, list.contentY + list.height - panelShown - Theme.paddingLarge)
         return bottom >= 0 && bottom <= 1
     }
 
@@ -443,12 +446,21 @@ Page {
             top: callBar.bottom
             left: parent.left
             right: parent.right
-            bottom: panel.top
+            bottom: parent.bottom
         }
         clip: true
         model: chat
         verticalLayoutDirection: ListView.BottomToTop
         cacheBuffer: page.height
+        // Below the newest message (the list grows upwards): the writing
+        // panel sits here (0.12.3), so the push-up menu comes out under it,
+        // at the bottom of the screen
+        header: Item {
+            width: list.width
+            height: panel.height
+        }
+        // The keyboard came up: keep the text field in sight
+        onHeightChanged: if (input.focused) positionViewAtBeginning()
         delegate: MessageItem {
             canWrite: page.canWrite
             onReplyRequested: page.reply(id)
@@ -501,15 +513,6 @@ Page {
                 //: Opens the conversation in Talk on the web, e.g. to write until the app can
                 text: qsTr("Open in the browser")
                 onClicked: Qt.openUrlExternally(account.server + "/index.php/call/" + page.token)
-            }
-            MenuItem {
-                visible: page.canWrite
-                text: settings.richTextEditor
-                      //: Chat pulley: back to the plain text field
-                      ? qsTr("Simple text editor")
-                      //: Chat pulley: write with bold, italic, headings, lists and links
-                      : qsTr("Rich text editor")
-                onClicked: settings.richTextEditor = !settings.richTextEditor
             }
             MenuItem {
                 visible: page.testMessages === 0
@@ -572,7 +575,7 @@ Page {
         visible: page.unseen > 0
         anchors {
             horizontalCenter: parent.horizontalCenter
-            bottom: panel.top
+            bottom: parent.bottom
             bottomMargin: Theme.paddingLarge
         }
         width: newLabel.implicitWidth + 2 * Theme.paddingLarge
@@ -605,10 +608,13 @@ Page {
 
     // Writing (mockup B): who you answer or what you change, @ suggestions,
     // and the text field with the send button
+    // Lives in the list's header (0.12.3), so it scrolls with the messages
+    // and the push-up menu is below it; declared here so its ids reach the page
     Column {
         id: panel
+        parent: list.headerItem ? list.headerItem : page
         anchors.bottom: parent.bottom
-        width: parent.width
+        width: list.width
         visible: page.canWrite
         height: visible ? implicitHeight : 0
 

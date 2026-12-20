@@ -1,3 +1,10 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.12.3-1
+- The chat's push-up menu comes out at the very bottom of the screen,
+  below the text field, instead of above it. The text field now sits
+  under the newest message and scrolls with the messages.
+- Simple or rich text editor is chosen only in Settings; the choice is
+  gone from the chat's push-up menu.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.12.2-1
 - Tapping a FjordMeet notification opens its chat again, not just the
   app (the main page stopped with an error before it got there). The same

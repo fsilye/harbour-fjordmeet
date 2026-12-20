@@ -432,31 +432,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="318"/>
+        <location filename="../qml/pages/ChatPage.qml" line="321"/>
         <source>Finding the message…</source>
         <extracomment>While the chat fetches older messages to show one from search or shared items</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="329"/>
+        <location filename="../qml/pages/ChatPage.qml" line="332"/>
         <source>Forwarded to %1</source>
         <extracomment>After forwarding; %1 is the conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="354"/>
+        <location filename="../qml/pages/ChatPage.qml" line="357"/>
         <source>%1 is typing …</source>
         <extracomment>One person is typing; %1 is the name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="356"/>
+        <location filename="../qml/pages/ChatPage.qml" line="359"/>
         <source>%1 and %2 are typing …</source>
         <extracomment>Two people are typing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="358"/>
+        <location filename="../qml/pages/ChatPage.qml" line="361"/>
         <source>%1 and %n other(s) are typing …</source>
         <extracomment>More than two are typing; %1 is the first name, %n how many others</extracomment>
         <translation>
@@ -465,127 +465,115 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="364"/>
+        <location filename="../qml/pages/ChatPage.qml" line="367"/>
         <source>Could not forward the file (%1)</source>
         <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="394"/>
+        <location filename="../qml/pages/ChatPage.qml" line="397"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="399"/>
+        <location filename="../qml/pages/ChatPage.qml" line="402"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="403"/>
+        <location filename="../qml/pages/ChatPage.qml" line="406"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="407"/>
+        <location filename="../qml/pages/ChatPage.qml" line="410"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="432"/>
+        <location filename="../qml/pages/ChatPage.qml" line="435"/>
         <source>📞 You are in the call</source>
         <extracomment>Bar in a chat: the user is in the call (on this or another device)</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="434"/>
+        <location filename="../qml/pages/ChatPage.qml" line="437"/>
         <source>📞 A call is going on · tap to join</source>
         <extracomment>Bar in a chat: a call goes on in this conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="468"/>
+        <location filename="../qml/pages/ChatPage.qml" line="480"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="474"/>
+        <location filename="../qml/pages/ChatPage.qml" line="486"/>
         <source>About the conversation</source>
         <extracomment>Chat pulley: settings and participants of the conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="480"/>
+        <location filename="../qml/pages/ChatPage.qml" line="492"/>
         <source>Search messages</source>
         <extracomment>Chat pulley: search the messages of this conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="487"/>
+        <location filename="../qml/pages/ChatPage.qml" line="499"/>
         <source>Join the call</source>
         <extracomment>Chat pulley: take part in the call going on</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="489"/>
+        <location filename="../qml/pages/ChatPage.qml" line="501"/>
         <source>Call</source>
         <extracomment>Chat pulley: start a call in this conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="495"/>
+        <location filename="../qml/pages/ChatPage.qml" line="507"/>
         <source>Call in the web view (test)</source>
         <extracomment>Chat pulley: stop point 4, the server&apos;s call page in the app&apos;s web view</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="502"/>
+        <location filename="../qml/pages/ChatPage.qml" line="514"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="509"/>
-        <source>Simple text editor</source>
-        <extracomment>Chat pulley: back to the plain text field</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ChatPage.qml" line="511"/>
-        <source>Rich text editor</source>
-        <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ChatPage.qml" line="517"/>
+        <location filename="../qml/pages/ChatPage.qml" line="520"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="535"/>
+        <location filename="../qml/pages/ChatPage.qml" line="538"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="545"/>
+        <location filename="../qml/pages/ChatPage.qml" line="548"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="547"/>
+        <location filename="../qml/pages/ChatPage.qml" line="550"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="590"/>
+        <location filename="../qml/pages/ChatPage.qml" line="593"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -594,49 +582,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="680"/>
+        <location filename="../qml/pages/ChatPage.qml" line="686"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="682"/>
+        <location filename="../qml/pages/ChatPage.qml" line="688"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="805"/>
+        <location filename="../qml/pages/ChatPage.qml" line="811"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="807"/>
+        <location filename="../qml/pages/ChatPage.qml" line="813"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="809"/>
+        <location filename="../qml/pages/ChatPage.qml" line="815"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="878"/>
+        <location filename="../qml/pages/ChatPage.qml" line="884"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="898"/>
+        <location filename="../qml/pages/ChatPage.qml" line="904"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="901"/>
+        <location filename="../qml/pages/ChatPage.qml" line="907"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation type="unfinished"></translation>
@@ -1622,29 +1610,29 @@ New conversation page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="398"/>
+        <location filename="../src/notifier.cpp" line="400"/>
         <source>%1 is calling</source>
         <extracomment>Notification of an incoming call. %1 is who calls</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="401"/>
+        <location filename="../src/notifier.cpp" line="403"/>
         <source>Call in FjordMeet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="403"/>
+        <location filename="../src/notifier.cpp" line="405"/>
         <source>Call in %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="414"/>
+        <location filename="../src/notifier.cpp" line="416"/>
         <source>Answer</source>
         <extracomment>Notification button for an incoming call</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="418"/>
+        <location filename="../src/notifier.cpp" line="420"/>
         <source>Decline</source>
         <extracomment>Notification button for an incoming call</extracomment>
         <translation type="unfinished"></translation>
