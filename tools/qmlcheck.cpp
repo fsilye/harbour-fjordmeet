@@ -28,6 +28,8 @@
 #include "poll.h"
 #include "shareditemsmodel.h"
 #include "messagesearchmodel.h"
+#include "signaling.h"
+#include "callmeter.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
@@ -45,6 +47,8 @@ int main(int argc, char **argv) {
     qmlRegisterType<Poll>("FjordMeet", 1, 0, "Poll");
     qmlRegisterType<SharedItemsModel>("FjordMeet", 1, 0, "SharedItemsModel");
     qmlRegisterType<MessageSearchModel>("FjordMeet", 1, 0, "MessageSearchModel");
+    qmlRegisterType<Signaling>("FjordMeet", 1, 0, "Signaling");
+    qmlRegisterType<CallMeter>("FjordMeet", 1, 0, "CallMeter");
     QQmlEngine engine;
     FrameMeter meter;
     engine.rootContext()->setContextProperty(QStringLiteral("frameMeter"), &meter);

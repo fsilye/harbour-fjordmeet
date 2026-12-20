@@ -18,7 +18,7 @@ X-Maemo-Method=io.github.fsilye.fjordmeet.show
 [X-Sailjail]
 OrganizationName=io.github.fsilye
 ApplicationName=harbour-fjordmeet
-Permissions=Internet;Secrets;Audio;Microphone;Downloads;UserDirs;RemovableMedia;Sharing;Notifications;MediaIndexing;Thumbnails
+Permissions=Internet;Secrets;Audio;Microphone;Downloads;UserDirs;RemovableMedia;Sharing;Notifications;MediaIndexing;Thumbnails;WebView;Camera
 ExecDBus=harbour-fjordmeet
 
 [X-Share Method fjordmeet]

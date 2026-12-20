@@ -31,6 +31,8 @@ add_executable(harbour-fjordmeet
     src/chatmodel.h
     src/conversationsmodel.cpp
     src/conversationsmodel.h
+    src/callmeter.cpp
+    src/callmeter.h
     src/filenames.cpp
     src/filenames.h
     src/files.cpp
@@ -45,6 +47,8 @@ add_executable(harbour-fjordmeet
     src/ocs.cpp
     src/ocsform.cpp
     src/ocs.h
+    src/meterformat.cpp
+    src/meterformat.h
     src/messagesearchmodel.cpp
     src/messagesearchmodel.h
     src/openconversationsmodel.cpp
@@ -61,6 +65,10 @@ add_executable(harbour-fjordmeet
     src/richtexthelper.cpp
     src/room.cpp
     src/sharedformat.cpp
+    src/signaling.cpp
+    src/signaling.h
+    src/signalingformat.cpp
+    src/signalingformat.h
     src/sharedformat.h
     src/shareditemsmodel.cpp
     src/shareditemsmodel.h

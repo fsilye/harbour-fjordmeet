@@ -8,7 +8,7 @@ set -e
 WORK=${1:?usage: tools/run-tests.sh <empty work dir>}
 . "$(dirname "$0")/../versions.env"
 mkdir -p "$WORK"
-cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp tests/*.cpp "$WORK/"
+cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp src/signalingformat.h src/signalingformat.cpp src/meterformat.h src/meterformat.cpp tests/*.cpp "$WORK/"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
 X="sb2 -t SailfishOS-'"$SAILFISH_SDK"'-i486"
@@ -27,5 +27,7 @@ $X ./filenames_test || rc=1
 $X ./ocsform_test || rc=1
 $X g++ $F store.cpp sharedformat.cpp sharedformat_test.cpp -o sharedformat_test $($X pkg-config --cflags --libs Qt5Sql Qt5Gui Qt5Core)
 $X ./sharedformat_test || rc=1
+$X g++ $F signalingformat.cpp meterformat.cpp signalingformat_test.cpp -o signalingformat_test $($X pkg-config --cflags --libs Qt5Core)
+$X ./signalingformat_test || rc=1
 exit $rc
 '

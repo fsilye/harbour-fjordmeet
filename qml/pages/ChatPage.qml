@@ -318,6 +318,24 @@ Page {
         token: page.testMessages > 0 ? "" : page.token
         onDataChanged: page.moderator = room.canModerate
     }
+    // "Ola is typing …" over the signaling server (0.11)
+    Signaling {
+        id: signaling
+        token: page.testMessages > 0 ? "" : page.token
+        active: page.status === PageStatus.Active && Qt.application.state === Qt.ApplicationActive
+    }
+    function typingText() {
+        var names = signaling.typing
+        if (names.length === 0)
+            return ""
+        //: One person is typing; %1 is the name
+        if (names.length === 1) return qsTr("%1 is typing …").arg(names[0])
+        //: Two people are typing
+        if (names.length === 2) return qsTr("%1 and %2 are typing …").arg(names[0]).arg(names[1])
+        //: More than two are typing; %1 is the first name, %n how many others
+        return qsTr("%1 and %n other(s) are typing …", "", names.length - 1).arg(names[0])
+    }
+
     Connections {
         target: files
         //: %1 is the HTTP status or the server's error
@@ -396,6 +414,13 @@ Page {
                 //: Chat pulley: search the messages of this conversation
                 text: qsTr("Search messages")
                 onClicked: page.openSearch()
+            }
+            MenuItem {
+                visible: page.testMessages === 0 && account.callsEnabled
+                //: Chat pulley: stop point 4, the server's call page in the app's web view
+                text: qsTr("Call in the web view (test)")
+                onClicked: pageStack.push(Qt.resolvedUrl("CallTestPage.qml"),
+                                          { token: page.token, displayName: page.displayName })
             }
             MenuItem {
                 visible: page.testMessages === 0
@@ -512,6 +537,19 @@ Page {
         width: parent.width
         visible: page.canWrite
         height: visible ? implicitHeight : 0
+
+        // "Kari is typing …" (0.11)
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2 * x
+            height: text !== "" ? implicitHeight + Theme.paddingSmall : 0
+            visible: text !== ""
+            text: page.typingText()
+            truncationMode: TruncationMode.Fade
+            font.pixelSize: Theme.fontSizeExtraSmall
+            font.italic: true
+            color: Theme.secondaryHighlightColor
+        }
 
         Repeater {
             model: mentions
@@ -706,7 +744,13 @@ Page {
             canAttach: page.canAttach && !page.editId
             canRecord: page.canRecord && !page.editId
             canSend: !page.tooLong
-            onChanged: page.updateMentions()
+            onChanged: {
+                page.updateMentions()
+                if (input.textLength > 0)
+                    signaling.typed()
+                else
+                    signaling.stopped()
+            }
             onSendRequested: page.sendInput()
             onAttachRequested: page.attach()
             onMicRequested: recorder.start(files.newRecordingPath(page.displayName))

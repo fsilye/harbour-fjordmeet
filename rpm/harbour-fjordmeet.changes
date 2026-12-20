@@ -1,3 +1,15 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.11-1
+- "Kari is typing …" above the text field, over the server's signaling
+  server (HPB) when it has one. Sent and shown only when typing is not
+  hidden in the user's Talk settings. The app joins the open conversation
+  while it is on the screen, and never pushes out a call on another device.
+- Stop point 4, way A: "Call in the web view (test)" in the chat pulley
+  opens the server's own call page in the Sailfish web view, with
+  microphone and camera. A bar on top measures the app's and the phone's
+  CPU, memory, network traffic and battery; "Copy the results" for
+  docs/STOPPUNKT4.md, which has the test plan.
+- New permissions: WebView and Camera.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.10-1
 - Polls: a poll in the chat opens its page, to vote (one or more answers)
   and see the results; whoever made it, and moderators, can close it.

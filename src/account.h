@@ -58,6 +58,8 @@ class Account : public QObject
     Q_PROPERTY(bool hasNotifications READ hasNotifications NOTIFY accountChanged)
     Q_PROPERTY(bool hasPush READ hasPush NOTIFY accountChanged)
     Q_PROPERTY(bool hasUserStatus READ hasUserStatus NOTIFY accountChanged)
+    // The user's own choice on the server: show and send "is typing" (0.11)
+    Q_PROPERTY(bool typingShared READ typingShared NOTIFY accountChanged)
 
 public:
     enum State {
@@ -109,6 +111,7 @@ public:
     bool canCreateConversations() const { return m_canCreateConversations; }
     bool attachmentsAllowed() const { return m_attachmentsAllowed; }
     int maxMessageLength() const { return m_maxMessageLength; }
+    bool typingShared() const { return m_talkFeatures.contains(QStringLiteral("typing-privacy")) && m_typingPrivacy == 0; }
     QString attachmentsFolder() const { return m_attachmentsFolder.isEmpty() ? QStringLiteral("/Talk") : m_attachmentsFolder; }
     bool hasNotifications() const { return m_hasNotifications; }
     bool hasPush() const { return !m_pushWebsocket.isEmpty(); }
@@ -193,6 +196,7 @@ private:
     bool m_canCreateConversations = false;
     bool m_attachmentsAllowed = false;
     int m_maxMessageLength = 0;
+    int m_typingPrivacy = 0;   // chat.typing-privacy: 0 public, 1 private
     QString m_attachmentsFolder;
     bool m_hasNotifications = false;
     bool m_hasUserStatus = false;

@@ -27,6 +27,8 @@
 #include "poll.h"
 #include "shareditemsmodel.h"
 #include "messagesearchmodel.h"
+#include "signaling.h"
+#include "callmeter.h"
 #include "settings.h"
 #include "conversationsmodel.h"
 #include "store.h"
@@ -59,6 +61,8 @@ int main(int argc, char *argv[])
     qmlRegisterType<Poll>("FjordMeet", 1, 0, "Poll");
     qmlRegisterType<SharedItemsModel>("FjordMeet", 1, 0, "SharedItemsModel");
     qmlRegisterType<MessageSearchModel>("FjordMeet", 1, 0, "MessageSearchModel");
+    qmlRegisterType<Signaling>("FjordMeet", 1, 0, "Signaling");
+    qmlRegisterType<CallMeter>("FjordMeet", 1, 0, "CallMeter");
     // Started by systemd at boot (rpm/harbour-fjordmeet.service): no window
     // until the user opens the app
     const bool background = app->arguments().contains(QStringLiteral("--background"))

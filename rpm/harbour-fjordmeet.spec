@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.10
+Version:    0.11
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -27,6 +27,10 @@ Requires:   sailfishshare-components
 Requires:   qt5-qtwebsockets
 Requires:   nemo-qml-plugin-notifications-qt5
 Requires:   sailjail
+# Stop point 4 (0.11): the server's call page in the Sailfish web view
+Requires:   sailfish-components-webview-qt5
+Requires:   sailfish-components-webview-qt5-popups
+Requires:   sailfish-components-webview-qt5-pickers
 BuildRequires:  pkgconfig(sailfishapp)
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5DBus)

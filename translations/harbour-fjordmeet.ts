@@ -214,6 +214,150 @@
     </message>
 </context>
 <context>
+    <name>CallMeterPage</name>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="31"/>
+        <source>Start again</source>
+        <extracomment>Call test: forget the measurements and start again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="36"/>
+        <source>Copy the results</source>
+        <extracomment>Call test: copy the measurements and notes as text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="40"/>
+        <source>Copied. Paste it into docs/STOPPUNKT4.md or a message.</source>
+        <extracomment>After copying the call test&apos;s results</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="51"/>
+        <source>Call measurements</source>
+        <extracomment>Title of the call test&apos;s results</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="57"/>
+        <source>Duration</source>
+        <extracomment>Call test: how long it has measured</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="62"/>
+        <source>Signaling server (HPB)</source>
+        <extracomment>Call test: whether the server has a signaling server (HPB)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="65"/>
+        <source>Yes</source>
+        <extracomment>Call test: there is a signaling server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="68"/>
+        <source>No</source>
+        <extracomment>Call test: no signaling server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="73"/>
+        <source>STUN / TURN</source>
+        <extracomment>Call test: how many STUN and TURN servers the server gives</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="78"/>
+        <source>App CPU</source>
+        <extracomment>Call test: the app&apos;s processor use</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="80"/>
+        <source>%1 % (average %2 %) of one of %3 cores</source>
+        <extracomment>Call test: %1 now, %2 on average, in per cent of one core; %3 cores</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="85"/>
+        <source>Phone CPU</source>
+        <extracomment>Call test: the whole phone&apos;s processor use</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="87"/>
+        <source>%1 % (average %2 %)</source>
+        <extracomment>Call test: %1 now, %2 on average</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="91"/>
+        <source>Memory</source>
+        <extracomment>Call test: the app&apos;s memory</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="93"/>
+        <source>%1 MB (peak %2 MB)</source>
+        <extracomment>Call test: %1 now, %2 the most, in megabytes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="97"/>
+        <source>Network</source>
+        <extracomment>Call test: the network interface with the traffic (wlan0 is wifi, rmnet… mobile)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="102"/>
+        <source>Now</source>
+        <extracomment>Call test: traffic now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="107"/>
+        <source>In all</source>
+        <extracomment>Call test: all traffic while measuring</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="112"/>
+        <source>Battery</source>
+        <extracomment>Call test: battery at the start and now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="121"/>
+        <source>Notes</source>
+        <extracomment>Call test: what the user notes about the call</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallMeterPage.qml" line="123"/>
+        <source>Wifi or mobile, one-to-one or group, sound and picture quality, breaks…</source>
+        <extracomment>Call test: placeholder of the notes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CallTestPage</name>
+    <message>
+        <location filename="../qml/pages/CallTestPage.qml" line="69"/>
+        <source>Tap ▶ to measure · tap here for the results</source>
+        <extracomment>Call test bar before measuring: tap play to start</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallTestPage.qml" line="71"/>
+        <source>%1 · CPU %2 % · ↓%3 ↑%4 kbit/s · 🔋%5 %</source>
+        <extracomment>Call test bar: duration, app CPU, traffic in and out, battery. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ChatPage</name>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="49"/>
@@ -282,97 +426,124 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="324"/>
+        <location filename="../qml/pages/ChatPage.qml" line="332"/>
+        <source>%1 is typing …</source>
+        <extracomment>One person is typing; %1 is the name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="334"/>
+        <source>%1 and %2 are typing …</source>
+        <extracomment>Two people are typing</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/ChatPage.qml" line="336"/>
+        <source>%1 and %n other(s) are typing …</source>
+        <extracomment>More than two are typing; %1 is the first name, %n how many others</extracomment>
+        <translation>
+            <numerusform>%1 and %n other is typing …</numerusform>
+            <numerusform>%1 and %n others are typing …</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="342"/>
         <source>Could not forward the file (%1)</source>
         <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="338"/>
+        <location filename="../qml/pages/ChatPage.qml" line="356"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="343"/>
+        <location filename="../qml/pages/ChatPage.qml" line="361"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="347"/>
+        <location filename="../qml/pages/ChatPage.qml" line="365"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="351"/>
+        <location filename="../qml/pages/ChatPage.qml" line="369"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="385"/>
+        <location filename="../qml/pages/ChatPage.qml" line="403"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="391"/>
+        <location filename="../qml/pages/ChatPage.qml" line="409"/>
         <source>About the conversation</source>
         <extracomment>Chat pulley: settings and participants of the conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="397"/>
+        <location filename="../qml/pages/ChatPage.qml" line="415"/>
         <source>Search messages</source>
         <extracomment>Chat pulley: search the messages of this conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="403"/>
+        <location filename="../qml/pages/ChatPage.qml" line="421"/>
+        <source>Call in the web view (test)</source>
+        <extracomment>Chat pulley: stop point 4, the server&apos;s call page in the app&apos;s web view</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="428"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="410"/>
+        <location filename="../qml/pages/ChatPage.qml" line="435"/>
         <source>Simple text editor</source>
         <extracomment>Chat pulley: back to the plain text field</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="412"/>
+        <location filename="../qml/pages/ChatPage.qml" line="437"/>
         <source>Rich text editor</source>
         <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="418"/>
+        <location filename="../qml/pages/ChatPage.qml" line="443"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="436"/>
+        <location filename="../qml/pages/ChatPage.qml" line="461"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="446"/>
+        <location filename="../qml/pages/ChatPage.qml" line="471"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="448"/>
+        <location filename="../qml/pages/ChatPage.qml" line="473"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="491"/>
+        <location filename="../qml/pages/ChatPage.qml" line="516"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -381,49 +552,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="568"/>
+        <location filename="../qml/pages/ChatPage.qml" line="606"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="570"/>
+        <location filename="../qml/pages/ChatPage.qml" line="608"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="608"/>
+        <location filename="../qml/pages/ChatPage.qml" line="646"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="610"/>
+        <location filename="../qml/pages/ChatPage.qml" line="648"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="612"/>
+        <location filename="../qml/pages/ChatPage.qml" line="650"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="681"/>
+        <location filename="../qml/pages/ChatPage.qml" line="719"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="701"/>
+        <location filename="../qml/pages/ChatPage.qml" line="739"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="704"/>
+        <location filename="../qml/pages/ChatPage.qml" line="742"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation type="unfinished"></translation>
