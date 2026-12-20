@@ -73,6 +73,11 @@ public:
     // From the D-Bus service: a notification's action
     void action(const QString &token, const QString &mode, const QString &text);
 
+    // The user's status on the server is now this (set on the account page,
+    // or seen in an answer): do not disturb follows it, without sending
+    // it back (0.12.4)
+    void serverStatusIs(const QString &status);
+
     // For tests: the conversation a notification belongs to ("token/123" -> "token")
     static QString tokenOf(const QString &objectId);
 
@@ -86,6 +91,8 @@ signals:
     // Answer was tapped: open the call (0.12)
     void callRequested(const QString &token);
     void ringingChanged();
+    // The user's status as the server or the app just set it (0.12.4)
+    void userStatusSeen(const QString &status);
 
 private:
     struct Group {

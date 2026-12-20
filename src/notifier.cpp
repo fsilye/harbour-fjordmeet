@@ -205,15 +205,8 @@ void Notifier::check()
         m_lastCheck = QDateTime::currentDateTime();
         // The user's status on the server: do not disturb there too
         const QByteArray userStatus = reply->rawHeader("X-Nextcloud-User-Status");
-        if (!userStatus.isEmpty()) {
-            const bool dnd = userStatus == "dnd";
-            if (dnd != m_serverDnd) {
-                m_serverDnd = dnd;
-                m_dndFromServer = true;
-                m_settings->setDoNotDisturb(dnd);
-                m_dndFromServer = false;
-            }
-        }
+        if (!userStatus.isEmpty())
+            serverStatusIs(QString::fromUtf8(userStatus));
         if (status == 304) {
             setError(QString());
         } else if (status == 200) {
@@ -543,6 +536,18 @@ void Notifier::markRead(const QString &token)
     connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
 }
 
+void Notifier::serverStatusIs(const QString &status)
+{
+    const bool dnd = status == QLatin1String("dnd");
+    if (dnd != m_serverDnd) {
+        m_serverDnd = dnd;
+        m_dndFromServer = true;
+        m_settings->setDoNotDisturb(dnd);
+        m_dndFromServer = false;
+    }
+    emit userStatusSeen(status);
+}
+
 // Do not disturb changed in the app: the same status on the server
 void Notifier::sendStatus()
 {
@@ -554,9 +559,13 @@ void Notifier::sendStatus()
     const QByteArray body = "statusType=" + QByteArray(m_settings->doNotDisturb() ? "dnd" : "online");
     QNetworkReply *reply = m_account->network()->put(request, body);
     m_serverDnd = m_settings->doNotDisturb();
-    connect(reply, &QNetworkReply::finished, reply, [reply]() {
-        qCInfo(lcNotify) << "status sent:" << statusOf(reply);
+    const QString sent = m_serverDnd ? QStringLiteral("dnd") : QStringLiteral("online");
+    connect(reply, &QNetworkReply::finished, this, [this, reply, sent]() {
+        const int status = statusOf(reply);
+        qCInfo(lcNotify) << "status sent:" << status;
         reply->deleteLater();
+        if (status >= 200 && status < 300)
+            emit userStatusSeen(sent);
     });
 }
 

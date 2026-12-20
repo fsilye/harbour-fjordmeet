@@ -93,106 +93,186 @@
 <context>
     <name>AccountPage</name>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="19"/>
-        <source>Yes</source>
-        <extracomment>Answer on the account page</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="201"/>
+        <source>Server</source>
+        <extracomment>Account page section</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="21"/>
-        <source>No</source>
-        <extracomment>Answer on the account page</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="38"/>
+        <source>until %1</source>
+        <extracomment>Account page: when the status message goes away. %1 a time or a day and time</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="35"/>
-        <source>Account</source>
+        <location filename="../qml/pages/AccountPage.qml" line="53"/>
+        <source>Open the account in the browser</source>
+        <extracomment>Account page pulley: the account&apos;s settings in Nextcloud on the web</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="58"/>
+        <source>Update</source>
+        <extracomment>Account page pulley: fetch status and details again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="70"/>
+        <source>My Account</source>
         <extracomment>Header of the account page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="41"/>
-        <source>Server</source>
+        <location filename="../qml/pages/AccountPage.qml" line="158"/>
+        <source>Fetching the status …</source>
+        <extracomment>Account page: the status is being fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="165"/>
+        <source>Change</source>
+        <extracomment>Account page: on the status card, opens the status page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="179"/>
+        <source>No status message</source>
+        <extracomment>Account page: no status message is set</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="205"/>
+        <source>Address</source>
         <extracomment>The address of the user&apos;s server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="46"/>
-        <source>User</source>
-        <extracomment>The user&apos;s id on the server</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="219"/>
+        <source>Notifications</source>
+        <extracomment>Account page: how notifications get to the phone</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="52"/>
-        <source>Server version</source>
-        <extracomment>Version of the Nextcloud server</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="222"/>
+        <source>Push (notify_push)</source>
+        <extracomment>Account page: notifications come by push (notify_push)</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="57"/>
-        <source>Talk version</source>
-        <extracomment>Version of the Talk app on the server</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AccountPage.qml" line="63"/>
-        <source>Allowed on this server</source>
-        <extracomment>Section on the account page: what the server allows this user</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AccountPage.qml" line="67"/>
-        <source>Calls</source>
-        <extracomment>Whether the server allows audio and video calls</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AccountPage.qml" line="72"/>
-        <source>New conversations</source>
-        <extracomment>Whether this user may start new group conversations</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AccountPage.qml" line="77"/>
-        <source>Sharing files</source>
-        <extracomment>Whether this user may share files in conversations</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AccountPage.qml" line="83"/>
-        <source>Longest message</source>
-        <extracomment>The longest message the server accepts</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="225"/>
+        <source>Push, not connected</source>
+        <extracomment>Account page: the server has push, but it is not connected now</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/AccountPage.qml" line="85"/>
+        <location filename="../qml/pages/AccountPage.qml" line="227"/>
+        <source>Checked every %n minute(s)</source>
+        <extracomment>Account page: FjordMeet asks the server every few minutes</extracomment>
+        <translation>
+            <numerusform>Checked every minute</numerusform>
+            <numerusform>Checked every %n minutes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="233"/>
+        <source>Storage</source>
+        <extracomment>Account page section: space used on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="261"/>
+        <source>%1 of %2 used</source>
+        <extracomment>Account page: %1 used, %2 the user&apos;s quota</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="263"/>
+        <source>%1 used, no limit</source>
+        <extracomment>Account page: %1 used, no quota</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="272"/>
+        <source>The Talk folder (%2): %1</source>
+        <extracomment>Account page: %1 the size of the folder Talk keeps shared files in, %2 its name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="279"/>
+        <source>Allowed on this server</source>
+        <extracomment>Account page section</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="284"/>
+        <source>Calls</source>
+        <extracomment>Account page: can the user make calls</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="286"/>
+        <source>New conversations</source>
+        <extracomment>Account page: can the user start conversations</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="288"/>
+        <source>Sharing files</source>
+        <extracomment>Account page: can the user share files in chats</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="290"/>
+        <source>Notifications by push</source>
+        <extracomment>Account page: the server sends notifications at once (notify_push)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="292"/>
+        <source>User status</source>
+        <extracomment>Account page: the server has the user status app</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="315"/>
+        <source>Longest message</source>
+        <extracomment>Account page: the longest message the server takes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/AccountPage.qml" line="316"/>
         <source>%n character(s)</source>
-        <extracomment>%n is a number of characters</extracomment>
         <translation>
             <numerusform>%n character</numerusform>
             <numerusform>%n characters</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="89"/>
-        <source>Talk features</source>
-        <extracomment>How many Talk features the server reports</extracomment>
+        <location filename="../qml/pages/AccountPage.qml" line="325"/>
+        <source>All Talk features (%1)</source>
+        <extracomment>Account page: opens the list of the server&apos;s Talk features. %1 how many</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="101"/>
+        <location filename="../qml/pages/AccountPage.qml" line="341"/>
+        <source>Could not fetch everything (%1)</source>
+        <extracomment>Account page: status or details could not be fetched. %1 the reason</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="350"/>
         <source>Log out</source>
         <extracomment>Button on the account page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="103"/>
+        <location filename="../qml/pages/AccountPage.qml" line="352"/>
         <source>Logging out</source>
         <extracomment>Remorse timer text before logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="113"/>
+        <location filename="../qml/pages/AccountPage.qml" line="363"/>
         <source>Logging out also deletes FjordMeet&apos;s app password on the server.</source>
         <extracomment>Below the log out button</extracomment>
         <translation type="unfinished"></translation>
@@ -1011,62 +1091,56 @@
 <context>
     <name>ConversationsPage</name>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="53"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="56"/>
         <source>About FjordMeet</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="58"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="61"/>
         <source>Settings</source>
         <extracomment>Pulley menu of the conversations page: notifications, writing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="64"/>
-        <source>Account</source>
-        <extracomment>Pulley menu of the conversations page: server, user, log out</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="71"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="74"/>
         <source>Log in</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="78"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="81"/>
         <source>Show conversations</source>
         <extracomment>Pulley menu of the conversations page: back from the archived ones</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="80"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="83"/>
         <source>Archived conversations (%1)</source>
         <extracomment>Pulley menu of the conversations page. %1 is how many are archived</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="86"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="89"/>
         <source>New conversation</source>
         <extracomment>Pulley menu of the conversations page: a private or group conversation</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="92"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="95"/>
         <source>Update</source>
         <extracomment>Pulley menu of the conversations page: fetch the conversations again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="103"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="112"/>
         <source>Archived</source>
         <extracomment>The page while it shows the archived conversations</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="105"/>
-        <location filename="../qml/pages/ConversationsPage.qml" line="169"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="114"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="202"/>
         <source>Conversations</source>
         <extracomment>The page with the user&apos;s Talk conversations
 ----------
@@ -1074,91 +1148,91 @@ Section of the conversation list after the favourites</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="121"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="154"/>
         <source>Waiting for the phone&apos;s keyring to open the stored login. FjordMeet tries again by itself. (%1)</source>
         <extracomment>The stored password cannot be read yet. %1 is the keyring&apos;s error</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="128"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="161"/>
         <source>Log in again</source>
         <extracomment>Give up the stored login that cannot be read, and log in again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="150"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="183"/>
         <source>Search</source>
         <extracomment>Search field above the conversations: filters them by name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="167"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="200"/>
         <source>Favorites</source>
         <extracomment>Section of the conversation list: the user&apos;s favourite conversations</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="185"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="218"/>
         <source>Remove from favorites</source>
         <extracomment>Conversation menu</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="187"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="220"/>
         <source>Add to favorites</source>
         <extracomment>Conversation menu</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="194"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="227"/>
         <source>Unarchive</source>
         <extracomment>Conversation menu: back among the others</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="196"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="229"/>
         <source>Archive</source>
         <extracomment>Conversation menu: hide it from the list, kept under Archived</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="201"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="234"/>
         <source>About the conversation</source>
         <extracomment>Conversation menu: settings, participants</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="217"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="250"/>
         <source>No conversations match</source>
         <extracomment>Searching found nothing</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="221"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="254"/>
         <source>Could not fetch the conversations</source>
         <extracomment>Nothing stored and the server could not be reached</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="224"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="257"/>
         <source>No conversations yet</source>
         <extracomment>The user has no conversations on the server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="243"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="276"/>
         <source>Pull down to try again</source>
         <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="246"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="279"/>
         <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
         <extracomment>Below &quot;No conversations yet&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="227"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="260"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
@@ -1170,19 +1244,25 @@ Section of the conversation list after the favourites</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="230"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="67"/>
+        <source>My Account</source>
+        <extracomment>Pulley menu of the conversations page: status, server, user, log out</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="263"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="233"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="266"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="249"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="282"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>
@@ -1604,35 +1684,35 @@ New conversation page</extracomment>
 <context>
     <name>Notifier</name>
     <message>
-        <location filename="../src/notifier.cpp" line="354"/>
+        <location filename="../src/notifier.cpp" line="347"/>
         <source>Reply</source>
         <extracomment>Notification button: answer the message (in the notification where the phone allows it)</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="400"/>
+        <location filename="../src/notifier.cpp" line="393"/>
         <source>%1 is calling</source>
         <extracomment>Notification of an incoming call. %1 is who calls</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="403"/>
+        <location filename="../src/notifier.cpp" line="396"/>
         <source>Call in FjordMeet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="405"/>
+        <location filename="../src/notifier.cpp" line="398"/>
         <source>Call in %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="416"/>
+        <location filename="../src/notifier.cpp" line="409"/>
         <source>Answer</source>
         <extracomment>Notification button for an incoming call</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/notifier.cpp" line="420"/>
+        <location filename="../src/notifier.cpp" line="413"/>
         <source>Decline</source>
         <extracomment>Notification button for an incoming call</extracomment>
         <translation type="unfinished"></translation>
@@ -2050,6 +2130,100 @@ Settings: notifications for new messages and calls</extracomment>
     </message>
 </context>
 <context>
+    <name>StatusPage</name>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="67"/>
+        <source>Save</source>
+        <extracomment>Status page: accept button</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="69"/>
+        <source>Status</source>
+        <extracomment>Status page title</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="79"/>
+        <source>Shown to others in Talk, as on the web.</source>
+        <extracomment>Status page: below the title</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="89"/>
+        <source>Notifications without sound or banner, also on the phone. The same as Do not disturb in Settings.</source>
+        <extracomment>Status page: below &quot;Do not disturb&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="91"/>
+        <source>Looks offline to others</source>
+        <extracomment>Status page: below &quot;Invisible&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="130"/>
+        <location filename="../qml/pages/StatusPage.qml" line="174"/>
+        <source>Status message</source>
+        <extracomment>Status page section</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="164"/>
+        <source>Emoji</source>
+        <extracomment>Status page: the field for the status message&apos;s emoji</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="173"/>
+        <source>What is your status?</source>
+        <extracomment>Status page: placeholder of the status message</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="228"/>
+        <source>Do not clear</source>
+        <extracomment>Status page: the message stays until it is changed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="230"/>
+        <source>30 minutes</source>
+        <extracomment>Status page: clear the message after</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="232"/>
+        <source>1 hour</source>
+        <extracomment>Status page: clear the message after</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="234"/>
+        <source>4 hours</source>
+        <extracomment>Status page: clear the message after</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="236"/>
+        <source>Today</source>
+        <extracomment>Status page: clear the message at the end of today</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="238"/>
+        <source>This week</source>
+        <extracomment>Status page: clear the message at the end of this week</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StatusPage.qml" line="241"/>
+        <source>Clear after</source>
+        <extracomment>Status page: when the status message goes away</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SyncStatus</name>
     <message>
         <location filename="../qml/pages/SyncStatus.qml" line="32"/>
@@ -2079,6 +2253,15 @@ Settings: notifications for new messages and calls</extracomment>
         <location filename="../qml/pages/SyncStatus.qml" line="62"/>
         <source>Could not update (%1)</source>
         <extracomment>The server answered with an error. %1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TalkFeaturesPage</name>
+    <message>
+        <location filename="../qml/pages/TalkFeaturesPage.qml" line="16"/>
+        <source>Talk features</source>
+        <extracomment>Title of the list of the server&apos;s Talk features</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2133,6 +2316,45 @@ Settings: notifications for new messages and calls</extracomment>
         <location filename="../qml/js/dates.js" line="53"/>
         <source>d MMMM yyyy</source>
         <extracomment>Day separator in a chat for another year, Qt format: 20 January 2025</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>status</name>
+    <message>
+        <location filename="../qml/js/status.js" line="11"/>
+        <source>Online</source>
+        <extracomment>User status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="13"/>
+        <source>Away</source>
+        <extracomment>User status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="15"/>
+        <source>Do not disturb</source>
+        <extracomment>User status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="17"/>
+        <source>Busy</source>
+        <extracomment>User status (Nextcloud 30 and newer: in a meeting or call)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="19"/>
+        <source>Invisible</source>
+        <extracomment>User status: looks offline to others</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="21"/>
+        <source>Offline</source>
+        <extracomment>User status</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

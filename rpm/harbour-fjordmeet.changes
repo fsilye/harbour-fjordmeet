@@ -1,3 +1,18 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.12.4-1
+- My Account, after the new mockups I-K: your picture with your status,
+  name, user and server; the status and status message; the server's
+  versions and how notifications come; the space used and the size of the
+  Talk folder; what the server allows, with all Talk features one tap
+  away; and logging out. Pull down to update or open the account in the
+  browser.
+- Status page: Online, Away, Do not disturb or Invisible, and a status
+  message with an emoji (the emoji picker when emoji are on), the server's
+  ready-made messages, and when it is cleared. The same as Talk on the
+  web. Do not disturb here and in Settings is one choice.
+- The conversation list shows your picture with your status at the top;
+  tap it for My Account. "Account" in the pull-down menu is now
+  "My Account".
+
 * Sun Dec 20 2026 Frank Paul Silye 0.12.3-1
 - The chat's push-up menu comes out at the very bottom of the screen,
   below the text field, instead of above it. The text field now sits

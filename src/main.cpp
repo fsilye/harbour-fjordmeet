@@ -31,6 +31,7 @@
 #include "signaling.h"
 #include "callmeter.h"
 #include "settings.h"
+#include "myaccount.h"
 #include "twemoji.h"
 #include "conversationsmodel.h"
 #include "store.h"
@@ -102,6 +103,8 @@ int main(int argc, char *argv[])
     Files files(&account);
     // Notifications for new messages, also while the window is closed
     Notifier notifier(&account, &settings);
+    // My account: status and status message, space used (0.12.4)
+    MyAccount myAccount(&account, &notifier);
     QObject::connect(&notifier, &Notifier::replyRequested, &outbox, &Outbox::sendText);
     QObject::connect(&service, &AppService::conversationRequested, &notifier, &Notifier::action);
     // Avatars are loaded by QML: with the account's login, only for its server
@@ -135,6 +138,7 @@ int main(int argc, char *argv[])
             context->setContextProperty(QStringLiteral("files"), &files);
             context->setContextProperty(QStringLiteral("settings"), &settings);
             context->setContextProperty(QStringLiteral("twemoji"), &twemoji);
+            context->setContextProperty(QStringLiteral("myAccount"), &myAccount);
             context->setContextProperty(QStringLiteral("notifier"), &notifier);
             context->setContextProperty(QStringLiteral("appService"), &service);
             context->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));

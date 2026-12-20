@@ -48,7 +48,7 @@ Item {
         sourceSize.height: 2 * avatar.size
         // Nextcloud serves square pictures; the login is added by the app's network factory
         source: avatar.uid !== "" && account.server !== ""
-                ? account.server + "/index.php/avatar/" + encodeURIComponent(avatar.uid) + "/64"
+                ? account.server + "/index.php/avatar/" + encodeURIComponent(avatar.uid) + (avatar.size > 64 ? "/256" : "/64")
                 : ""
     }
 

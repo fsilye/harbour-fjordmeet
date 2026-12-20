@@ -33,6 +33,9 @@ Page {
 
     // Unread counts and new conversations while the list is on the screen,
     // every 30 seconds, as Talk on the web does
+    // The own status may have changed on the web
+    onStatusChanged: if (status === PageStatus.Active && account.loggedIn) myAccount.refresh()
+
     Timer {
         interval: 30000
         repeat: true
@@ -60,8 +63,8 @@ Page {
             }
             MenuItem {
                 visible: account.loggedIn
-                //: Pulley menu of the conversations page: server, user, log out
-                text: qsTr("Account")
+                //: Pulley menu of the conversations page: status, server, user, log out
+                text: qsTr("My Account")
                 onClicked: pageStack.push(Qt.resolvedUrl("AccountPage.qml"))
             }
             MenuItem {
@@ -97,13 +100,43 @@ Page {
         header: Column {
             width: list.width
 
-            PageHeader {
-                title: conversations.showArchived
-                       //: The page while it shows the archived conversations
-                       ? qsTr("Archived")
-                       //: The page with the user's Talk conversations
-                       : qsTr("Conversations")
-                description: account.server !== "" ? account.server.replace(/^https?:\/\//, "") : ""
+            Item {
+                width: parent.width
+                height: pageHeader.height
+
+                PageHeader {
+                    id: pageHeader
+                    leftMargin: me.visible ? me.x + me.width + Theme.paddingLarge : Theme.horizontalPageMargin
+                    title: conversations.showArchived
+                           //: The page while it shows the archived conversations
+                           ? qsTr("Archived")
+                           //: The page with the user's Talk conversations
+                           : qsTr("Conversations")
+                    description: account.server !== "" ? account.server.replace(/^https?:\/\//, "") : ""
+                }
+
+                // The user's own picture and status (0.12.4, mockup K): opens My Account
+                BackgroundItem {
+                    id: me
+                    visible: account.loggedIn
+                    x: Theme.horizontalPageMargin - Theme.paddingMedium
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Theme.itemSizeSmall + 2 * Theme.paddingMedium
+                    height: width
+                    onClicked: pageStack.push(Qt.resolvedUrl("AccountPage.qml"))
+                    RoundAvatar {
+                        id: meAvatar
+                        anchors.centerIn: parent
+                        size: Theme.itemSizeExtraSmall
+                        uid: account.userId
+                        name: account.displayName
+                    }
+                    StatusDot {
+                        anchors { right: meAvatar.right; bottom: meAvatar.bottom; margins: -Theme.paddingSmall / 2 }
+                        size: Theme.paddingLarge
+                        status: account.hasUserStatus ? myAccount.status : ""
+                    }
+                }
             }
 
             ErrorText {}

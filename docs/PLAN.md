@@ -292,3 +292,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 4. **Samarbeid med blizzz:** spørre om lisensen og om han vil være med.
 5. **Testserver med HPB:** har jobben eller du en server med
    nextcloud-spreed-signaling, eller skal vi sette opp en i Docker?
+
+## Min konto (0.12.4)
+
+Mockup I–K i [mockups/account.png](mockups/account.png): Min konto, status og veien dit. Bygget i 0.12.4, unntatt linjen om signalserveren (HPB): den er bare kjent per samtale.

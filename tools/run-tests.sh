@@ -8,7 +8,7 @@ set -e
 WORK=${1:?usage: tools/run-tests.sh <empty work dir>}
 . "$(dirname "$0")/../versions.env"
 mkdir -p "$WORK"
-cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp src/signalingformat.h src/signalingformat.cpp src/meterformat.h src/meterformat.cpp src/twemoji.h src/twemoji.cpp tests/*.cpp "$WORK/"
+cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp src/signalingformat.h src/signalingformat.cpp src/meterformat.h src/meterformat.cpp src/twemoji.h src/twemoji.cpp src/statusformat.h src/statusformat.cpp tests/*.cpp "$WORK/"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
 X="sb2 -t SailfishOS-'"$SAILFISH_SDK"'-i486"
@@ -32,5 +32,7 @@ $X ./signalingformat_test || rc=1
 $X /usr/lib/qt5/bin/moc twemoji.h -o moc_twemoji.cpp
 $X g++ $F twemoji.cpp moc_twemoji.cpp twemoji_test.cpp -o twemoji_test $($X pkg-config --cflags --libs Qt5Quick Qt5Network Qt5Concurrent Qt5Core zlib)
 $X ./twemoji_test || rc=1
+$X g++ $F statusformat.cpp statusformat_test.cpp -o statusformat_test $($X pkg-config --cflags --libs Qt5Core)
+$X ./statusformat_test || rc=1
 exit $rc
 '

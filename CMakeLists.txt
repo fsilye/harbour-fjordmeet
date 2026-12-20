@@ -52,6 +52,8 @@ add_executable(harbour-fjordmeet
     src/meterformat.h
     src/messagesearchmodel.cpp
     src/messagesearchmodel.h
+    src/myaccount.cpp
+    src/myaccount.h
     src/openconversationsmodel.cpp
     src/openconversationsmodel.h
     src/participantsmodel.cpp
@@ -73,6 +75,8 @@ add_executable(harbour-fjordmeet
     src/signalingformat.cpp
     src/signalingformat.h
     src/sharedformat.h
+    src/statusformat.cpp
+    src/statusformat.h
     src/shareditemsmodel.cpp
     src/shareditemsmodel.h
     src/room.h
