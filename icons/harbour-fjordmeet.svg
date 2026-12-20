@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>FjordMeet</title>
-  <!-- FjordMeet's icon (A). GPL-3.0-or-later. -->
+  <!-- FjordMeet's icon (D). GPL-3.0-or-later. -->
   <rect x="16" y="16" width="224" height="224" rx="52" fill="#1f5f8b"/>
   <rect x="92" y="52" width="124" height="92" rx="30" fill="#4fbfb0"/>
   <polygon points="180,136 204,136 198,168" fill="#4fbfb0"/>
   <rect x="40" y="92" width="136" height="100" rx="32" fill="#f4f7fa"/>
   <polygon points="64,184 96,184 58,216" fill="#f4f7fa"/>
-  <ellipse cx="78" cy="142" rx="11" ry="11" fill="#1f5f8b"/>
-  <ellipse cx="108" cy="142" rx="11" ry="11" fill="#1f5f8b"/>
-  <ellipse cx="138" cy="142" rx="11" ry="11" fill="#1f5f8b"/>
+  <rect x="64" y="120" width="62" height="44" rx="10" fill="#1f5f8b"/>
+  <polygon points="128,142 154,124 154,160" fill="#1f5f8b"/>
 </svg>

@@ -1,3 +1,7 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.2.1-1
+- New icon: two speech bubbles with a video camera in the front one, for
+  chat and calls (proposal D).
+
 * Sun Dec 20 2026 Frank Paul Silye 0.2-1
 - Log in with the server's own login page in the browser (Login Flow v2).
   FjordMeet gets an app password of its own, kept in Sailfish Secrets.

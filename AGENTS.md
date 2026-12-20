@@ -7,7 +7,7 @@
 - **Clean of AGPL:** talk to the server only through Talk's documented APIs (`docs/` in nextcloud/spreed) and Nextcloud's own APIs. Never copy code, CSS, texts, icons or other artwork from Talk/spreed (AGPL-3.0), Talk Desktop (AGPL-3.0) or Nextcloud, and never bundle Talk's web JavaScript in the app (that would make the app AGPL); showing the server's own pages in a WebView is fine. Nextcloud Talk for Android (GPL-3.0-or-later) may be used; code taken from it is credited in `NOTICE`. Keep blizzz/harbour-nextcloud-talk out until its licence has been checked.
 - **Names:** never "Nextcloud" or "Talk" in the app's name, icon or package. Use them only to say what the app works with, with the line "not made by or affiliated with Nextcloud GmbH".
 - **Look:** as native as possible: Silica components and patterns, the system's icons. No background of our own: the user's Ambience shows.
-- **Icon:** see `docs/design/icon-proposals.png`; the one in use is drawn by `tools/render-icon.py`. Proposal A is used until the user chooses.
+- **Icon:** proposal D (A + B: two speech bubbles, a video camera in the front one), chosen by the user 20 Dec 2026; see `docs/design/icon-proposals-2.png`. Drawn by `tools/render-icon.py` (`CHOSEN = "D"`); change the shapes there, never the PNGs by hand.
 - **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown. No `Text.topPadding`/`bottomPadding`, no `FontMetrics` with `import QtQuick 2.0`.
 - **Check the QML:** the SDK has no qmllint. `tools/check-qml.sh <empty dir>` compiles every QML file against Qt 5.6 and Silica; register new C++ types in `tools/qmlcheck.cpp` too.
 - **Platform:** Sailfish OS 5.0 or newer (`versions.env`), aarch64 and armv7hl.

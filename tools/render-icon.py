@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-CHOSEN = "A"
+CHOSEN = "D"
 
 BLUE = "#1f5f8b"
 WHITE = "#f4f7fa"
