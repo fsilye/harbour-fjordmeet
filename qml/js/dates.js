@@ -25,3 +25,30 @@ function listTime(date) {
     //: Short date in another year in the conversation list, Qt format: 20 Jan 2025
     return Qt.formatDate(date, qsTr("d MMM yyyy"))
 }
+
+// The day above the first message of each day in a chat: "Today",
+// "Yesterday", the weekday this week, else the date.
+function dayLabel(date) {
+    if (!date || isNaN(date.getTime()))
+        return ""
+    var now = new Date()
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    var day = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+    var days = Math.round((today.getTime() - day.getTime()) / 86400000)
+    if (days <= 0) {
+        //: Day separator in a chat
+        return qsTr("Today")
+    }
+    if (days === 1) {
+        //: Day separator in a chat
+        return qsTr("Yesterday")
+    }
+    if (days < 7)
+        return Qt.formatDate(date, "dddd")
+    if (date.getFullYear() === now.getFullYear()) {
+        //: Day separator in a chat, Qt format: Tuesday 20 January
+        return Qt.formatDate(date, qsTr("dddd d MMMM"))
+    }
+    //: Day separator in a chat for another year, Qt format: 20 January 2025
+    return Qt.formatDate(date, qsTr("d MMMM yyyy"))
+}

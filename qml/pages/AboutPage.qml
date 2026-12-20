@@ -17,6 +17,16 @@ Page {
         anchors.fill: parent
         contentHeight: column.height + Theme.paddingLarge
 
+        PullDownMenu {
+            MenuItem {
+                //: A test page: a chat with 5000 made-up messages and a frame meter, to see how smoothly it scrolls
+                text: qsTr("Scroll test: 5000 messages")
+                onClicked: pageStack.push(Qt.resolvedUrl("ChatPage.qml"),
+                                          //: Title of the scroll test page
+                                          { displayName: qsTr("Scroll test"), testMessages: 5000 })
+            }
+        }
+
         Column {
             id: column
             width: parent.width

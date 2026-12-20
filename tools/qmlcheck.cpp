@@ -8,12 +8,15 @@
 
 #include <QGuiApplication>
 #include <QQmlEngine>
+#include <QQmlContext>
 #include <QQmlComponent>
 #include <QtQml>
 #include <QDirIterator>
 #include <cstdio>
 #include "account.h"
 #include "conversationsmodel.h"
+#include "chatmodel.h"
+#include "framemeter.h"
 #include "syncengine.h"
 
 int main(int argc, char **argv) {
@@ -21,7 +24,10 @@ int main(int argc, char **argv) {
     qmlRegisterUncreatableType<Account>("FjordMeet", 1, 0, "Account", QStringLiteral("x"));
     qmlRegisterUncreatableType<SyncEngine>("FjordMeet", 1, 0, "SyncEngine", QStringLiteral("x"));
     qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel", QStringLiteral("x"));
+    qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
     QQmlEngine engine;
+    FrameMeter meter;
+    engine.rootContext()->setContextProperty(QStringLiteral("frameMeter"), &meter);
     int bad = 0;
     QDirIterator it(QString::fromLatin1(argv[1]), QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {

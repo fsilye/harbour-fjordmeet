@@ -23,8 +23,14 @@ add_executable(harbour-fjordmeet
     src/account.h
     src/authnetwork.cpp
     src/authnetwork.h
+    src/chatmodel.cpp
+    src/chatmodel.h
     src/conversationsmodel.cpp
     src/conversationsmodel.h
+    src/framemeter.cpp
+    src/framemeter.h
+    src/messageformat.cpp
+    src/messageformat.h
     src/secretstore.cpp
     src/secretstore.h
     src/store.cpp

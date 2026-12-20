@@ -12,6 +12,8 @@
 
 #include "account.h"
 #include "authnetwork.h"
+#include "chatmodel.h"
+#include "framemeter.h"
 #include "conversationsmodel.h"
 #include "store.h"
 #include "syncengine.h"
@@ -31,6 +33,7 @@ int main(int argc, char *argv[])
                                            QStringLiteral("Use the context property sync"));
     qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel",
                                                    QStringLiteral("Use the context property conversations"));
+    qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
     Account account;
     // The local database and keeping it up to date
     SyncEngine sync(&account);
@@ -40,6 +43,10 @@ int main(int argc, char *argv[])
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
     view->engine()->setNetworkAccessManagerFactory(&networkFactory);
+    // How smoothly the window draws, for the scroll test (stop point 1)
+    FrameMeter frameMeter;
+    frameMeter.setWindow(view.data());
+    view->rootContext()->setContextProperty(QStringLiteral("frameMeter"), &frameMeter);
     view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
     view->rootContext()->setContextProperty(QStringLiteral("sync"), &sync);
     view->rootContext()->setContextProperty(QStringLiteral("conversations"), &conversations);

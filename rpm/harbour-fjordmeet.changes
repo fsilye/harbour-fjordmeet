@@ -1,3 +1,16 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.4-1
+- Read a conversation: the newest messages at the bottom, older ones are
+  fetched while scrolling up, 100 at a time. Stored on the phone, so an
+  opened conversation shows at once, also offline.
+- The day above the first message of each day, system messages, replies
+  with the quoted message, reactions, "edited", deleted messages.
+- Mentions in bold (of you in colour), files and links as links, and
+  Markdown (bold, italic, code, lists, quotes) from Talk 17 and newer.
+- Opening a conversation marks it as read, as in Talk itself.
+- Pulley menu: open the conversation in the browser, update.
+- About page pulley: a scroll test with 5000 made-up messages and a frame
+  meter (stop point 1).
+
 * Sun Dec 20 2026 Frank Paul Silye 0.3-1
 - The conversation list: pictures, the last message, when it came, unread
   messages, @-mentions, favourites first, the other user's status and a call

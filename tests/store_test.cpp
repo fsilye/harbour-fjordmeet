@@ -67,6 +67,33 @@ int main(int argc, char **argv) {
     s.saveConversations(arr(R"([{"token":"bbb","type":1,"displayName":"Ola Berg","lastActivity":1}])"), S("me"));
     CHECK(s.conversations().size() == 1);
 
+    // Messages: stored newest first; hidden system messages update their parent
+    s.saveConversations(arr(R"([{"token":"bbb","type":1,"displayName":"Ola Berg","lastActivity":1}])"), S("me"));
+    s.saveMessages(S("bbb"), arr(R"([
+      {"id":10,"timestamp":100,"message":"første","actorId":"ola"},
+      {"id":12,"timestamp":120,"message":"tredje","actorId":"me"},
+      {"id":11,"timestamp":110,"message":"andre","actorId":"ola"}
+    ])"));
+    QVector<QJsonObject> m = s.messages(S("bbb"));
+    CHECK(m.size() == 3 && m[0].value(S("id")).toInt() == 12 && m[2].value(S("id")).toInt() == 10);
+    CHECK(s.newestMessageId(S("bbb")) == 12 && s.oldestMessageId(S("bbb")) == 10);
+    s.saveMessages(S("bbb"), arr(R"([
+      {"id":13,"timestamp":130,"message":"{actor} reacted","systemMessage":"reaction",
+       "parent":{"id":11,"timestamp":110,"message":"andre","actorId":"ola","reactions":{"👍":1}}},
+      {"id":14,"timestamp":140,"message":"deleted","systemMessage":"message_deleted",
+       "parent":{"id":99,"message":"not stored"}}
+    ])"));
+    m = s.messages(S("bbb"));
+    CHECK(m.size() == 3);
+    CHECK(m[1].value(S("reactions")).toObject().value(S("👍")).toInt() == 1);
+    CHECK(Store::isHiddenSystemMessage(obj(R"({"systemMessage":"message_edited"})")) && !Store::isHiddenSystemMessage(obj(R"({"systemMessage":"user_added"})")));
+    // Leaving the conversation removes its messages
+    s.saveConversations(arr("[]"), S("me"));
+    CHECK(s.messages(S("bbb")).isEmpty());
+    s.saveMessages(S("bbb"), arr(R"([{"id":1,"timestamp":1,"message":"x"}])"));
+    s.removeMessages(S("bbb"));
+    CHECK(s.messages(S("bbb")).isEmpty());
+
     // Another account: starts afresh
     s.setMeta(S("lastSync"), S("x"));
     CHECK(s.open(S("https://other"), S("me")));

@@ -10,8 +10,8 @@
 #include <QVector>
 
 // The local database (SQLite): the conversations as the server last sent
-// them, so the list shows at once when the app starts, also offline.
-// Messages come here in later versions. One database per account; it is
+// them, and the messages of the conversations that have been opened, so
+// both show at once, also offline. One database per account; it is
 // deleted on logout.
 class Store
 {
@@ -63,6 +63,18 @@ public:
     QVector<Conversation> conversations() const;
     // Replaces the conversations with what the server sent (GET v4/room)
     void saveConversations(const QJsonArray &rooms, const QString &me);
+
+    // A conversation's stored messages as the server sent them, newest first
+    QVector<QJsonObject> messages(const QString &token) const;
+    // Adds or updates messages (GET v1/chat). System messages that only
+    // report a change (a reaction, an edit, a deletion) are not kept; the
+    // changed message they carry as "parent" replaces the stored one.
+    void saveMessages(const QString &token, const QJsonArray &messages);
+    void removeMessages(const QString &token);
+    qint64 newestMessageId(const QString &token) const;
+    qint64 oldestMessageId(const QString &token) const;
+    // Whether a system message is one that Talk itself does not show
+    static bool isHiddenSystemMessage(const QJsonObject &message);
 
     // A message as one line of plain text: {placeholders} replaced by the
     // names in messageParameters, line breaks as spaces. Public for tests.

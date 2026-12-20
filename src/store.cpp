@@ -6,19 +6,21 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
 #include <QLoggingCategory>
 #include <QRegularExpression>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
+#include <QStringList>
 #include <QVariant>
 
 Q_LOGGING_CATEGORY(lcStore, "fjordmeet.store", QtInfoMsg)
 
 namespace {
 const QString Connection = QStringLiteral("fjordmeet");
-const int SchemaVersion = 1;
+const int SchemaVersion = 2;   // 1: conversations; 2: messages
 
 QSqlDatabase db()
 {
@@ -141,6 +143,7 @@ bool Store::migrate()
         return true;
     if (version > SchemaVersion) {
         // Made by a newer FjordMeet: start afresh rather than guess
+        exec(QStringLiteral("DROP TABLE IF EXISTS messages"));
         exec(QStringLiteral("DROP TABLE IF EXISTS conversations"));
         exec(QStringLiteral("DROP TABLE IF EXISTS meta"));
     }
@@ -155,6 +158,9 @@ bool Store::migrate()
             " has_call INTEGER, archived INTEGER, read_only INTEGER, last_activity INTEGER,"
             " last_actor TEXT, last_actor_me INTEGER, last_text TEXT, last_deleted INTEGER,"
             " avatar_version TEXT, status TEXT)"))
+        && exec(QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS messages ("
+            " token TEXT, id INTEGER, timestamp INTEGER, json TEXT, PRIMARY KEY (token, id))"))
         && exec(QStringLiteral("PRAGMA user_version = %1").arg(SchemaVersion));
     if (ok)
         database.commit();
@@ -255,6 +261,8 @@ void Store::saveConversations(const QJsonArray &rooms, const QString &me)
         query.addBindValue(str(room, "status"));
         exec(query);
     }
+    // The messages of conversations the user has left
+    exec(QStringLiteral("DELETE FROM messages WHERE token NOT IN (SELECT token FROM conversations)"));
     database.commit();
 }
 
@@ -294,4 +302,93 @@ QVector<Store::Conversation> Store::conversations() const
         result << c;
     }
     return result;
+}
+
+bool Store::isHiddenSystemMessage(const QJsonObject &message)
+{
+    static const QStringList hidden = {
+        QStringLiteral("reaction"), QStringLiteral("reaction_deleted"), QStringLiteral("reaction_revoked"),
+        QStringLiteral("message_deleted"), QStringLiteral("message_edited"), QStringLiteral("poll_voted"),
+    };
+    return hidden.contains(str(message, "systemMessage"));
+}
+
+void Store::saveMessages(const QString &token, const QJsonArray &messages)
+{
+    if (!isOpen())
+        return;
+    QSqlDatabase database = db();
+    database.transaction();
+    QSqlQuery insert(database);
+    insert.prepare(QStringLiteral(
+        "INSERT OR REPLACE INTO messages (token, id, timestamp, json) VALUES (?, ?, ?, ?)"));
+    QSqlQuery update(database);
+    update.prepare(QStringLiteral("UPDATE messages SET json = ? WHERE token = ? AND id = ?"));
+    auto json = [](const QJsonObject &object) {
+        return QString::fromUtf8(QJsonDocument(object).toJson(QJsonDocument::Compact));
+    };
+    for (const QJsonValue &value : messages) {
+        const QJsonObject message = value.toObject();
+        const qint64 id = number(message, "id");
+        if (id <= 0)
+            continue;
+        if (isHiddenSystemMessage(message)) {
+            // The message that was changed, as it is now; only if we have it
+            const QJsonObject parent = message.value(QStringLiteral("parent")).toObject();
+            const qint64 parentId = number(parent, "id");
+            if (parentId > 0) {
+                update.addBindValue(json(parent));
+                update.addBindValue(token);
+                update.addBindValue(parentId);
+                exec(update);
+            }
+            continue;
+        }
+        insert.addBindValue(token);
+        insert.addBindValue(id);
+        insert.addBindValue(number(message, "timestamp"));
+        insert.addBindValue(json(message));
+        exec(insert);
+    }
+    database.commit();
+}
+
+QVector<QJsonObject> Store::messages(const QString &token) const
+{
+    QVector<QJsonObject> result;
+    if (!isOpen())
+        return result;
+    QSqlQuery query(db());
+    query.setForwardOnly(true);
+    query.prepare(QStringLiteral("SELECT json FROM messages WHERE token = ? ORDER BY id DESC"));
+    query.addBindValue(token);
+    if (!exec(query))
+        return result;
+    while (query.next())
+        result << QJsonDocument::fromJson(query.value(0).toString().toUtf8()).object();
+    return result;
+}
+
+void Store::removeMessages(const QString &token)
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral("DELETE FROM messages WHERE token = ?"));
+    query.addBindValue(token);
+    exec(query);
+}
+
+qint64 Store::newestMessageId(const QString &token) const
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral("SELECT MAX(id) FROM messages WHERE token = ?"));
+    query.addBindValue(token);
+    return exec(query) && query.next() ? query.value(0).toLongLong() : 0;
+}
+
+qint64 Store::oldestMessageId(const QString &token) const
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral("SELECT MIN(id) FROM messages WHERE token = ?"));
+    query.addBindValue(token);
+    return exec(query) && query.next() ? query.value(0).toLongLong() : 0;
 }

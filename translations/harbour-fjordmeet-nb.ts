@@ -4,57 +4,69 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="27"/>
+        <location filename="../qml/pages/AboutPage.qml" line="23"/>
+        <source>Scroll test: 5000 messages</source>
+        <extracomment>A test page: a chat with 5000 made-up messages and a frame meter, to see how smoothly it scrolls</extracomment>
+        <translation>Rulletest: 5000 meldinger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AboutPage.qml" line="26"/>
+        <source>Scroll test</source>
+        <extracomment>Title of the scroll test page</extracomment>
+        <translation>Rulletest</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AboutPage.qml" line="37"/>
         <source>About</source>
         <extracomment>Header of the About page</extracomment>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="49"/>
+        <location filename="../qml/pages/AboutPage.qml" line="59"/>
         <source>Version %1</source>
         <extracomment>%1 is the version number</extracomment>
         <translation>Versjon %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="59"/>
+        <location filename="../qml/pages/AboutPage.qml" line="69"/>
         <source>A client for the Talk app on Nextcloud servers: conversations, chat, files, notifications, and audio and video calls.</source>
         <extracomment>What the app is</extracomment>
         <translation>En klient for Talk-appen på Nextcloud-servere: samtaler, chat, filer, varsler og lyd- og videosamtaler.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="69"/>
+        <location filename="../qml/pages/AboutPage.qml" line="79"/>
         <source>FjordMeet is not made by or affiliated with Nextcloud GmbH. Nextcloud and Nextcloud Talk are trademarks of Nextcloud GmbH.</source>
         <extracomment>The app is not official</extracomment>
         <translation>FjordMeet er ikke laget av eller tilknyttet Nextcloud GmbH. Nextcloud og Nextcloud Talk er varemerker for Nextcloud GmbH.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="74"/>
-        <location filename="../qml/pages/AboutPage.qml" line="92"/>
+        <location filename="../qml/pages/AboutPage.qml" line="84"/>
+        <location filename="../qml/pages/AboutPage.qml" line="102"/>
         <source>Licence</source>
         <extracomment>Heading on the About page</extracomment>
         <translation>Lisens</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="83"/>
+        <location filename="../qml/pages/AboutPage.qml" line="93"/>
         <source>FjordMeet is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3 or any later version. It comes with no warranty.</source>
         <extracomment>The app&apos;s licence</extracomment>
         <translation>FjordMeet er fri programvare: du kan dele den videre og endre den på vilkårene i GNU General Public License, versjon 3 eller en senere versjon. Den kommer uten garanti.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="90"/>
+        <location filename="../qml/pages/AboutPage.qml" line="100"/>
         <source>GNU General Public License</source>
         <extracomment>Opens the full licence text</extracomment>
         <translation>GNU General Public License</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="101"/>
-        <location filename="../qml/pages/AboutPage.qml" line="103"/>
+        <location filename="../qml/pages/AboutPage.qml" line="111"/>
+        <location filename="../qml/pages/AboutPage.qml" line="113"/>
         <source>Notices</source>
         <extracomment>Opens the notices for the app and the code it uses</extracomment>
         <translation>Merknader</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="110"/>
+        <location filename="../qml/pages/AboutPage.qml" line="120"/>
         <source>Source code</source>
         <extracomment>Heading on the About page</extracomment>
         <translation>Kildekode</translation>
@@ -171,10 +183,64 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="27"/>
-        <source>The chat comes in the next version</source>
-        <extracomment>Version 0.3 shows the conversations; reading the chat comes in 0.4</extracomment>
-        <translation>Chatten kommer i neste versjon</translation>
+        <location filename="../qml/pages/ChatPage.qml" line="43"/>
+        <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
+        <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
+        <translation>%1 meldinger · %2 b/s · tregeste %3 ms · %4 trege</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="48"/>
+        <source>Updating…</source>
+        <extracomment>Fetching the newest messages</extracomment>
+        <translation>Oppdaterer …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="52"/>
+        <source>Offline</source>
+        <extracomment>The newest messages could not be fetched; showing the stored ones</extracomment>
+        <translation>Uten nett</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="56"/>
+        <source>Could not update (%1)</source>
+        <extracomment>%1 is the HTTP status</extracomment>
+        <translation>Fikk ikke oppdatert (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="80"/>
+        <source>Reset the measurement</source>
+        <extracomment>Scroll test: start measuring again</extracomment>
+        <translation>Start målingen på nytt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="86"/>
+        <source>Open in the browser</source>
+        <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
+        <translation>Åpne i nettleseren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="92"/>
+        <source>Update</source>
+        <extracomment>Fetch the newest messages again</extracomment>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="110"/>
+        <source>The start of the conversation</source>
+        <extracomment>Above the first message of a conversation</extracomment>
+        <translation>Starten på samtalen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="120"/>
+        <source>Could not fetch the messages</source>
+        <extracomment>Nothing stored and the messages could not be fetched</extracomment>
+        <translation>Fikk ikke hentet meldingene</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="122"/>
+        <source>No messages yet</source>
+        <extracomment>A conversation without messages</extracomment>
+        <translation>Ingen meldinger ennå</translation>
     </message>
 </context>
 <context>
@@ -421,6 +487,24 @@ Section of the conversation list after the favourites</extracomment>
     </message>
 </context>
 <context>
+    <name>MessageItem</name>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="139"/>
+        <location filename="../qml/pages/MessageItem.qml" line="158"/>
+        <source>Message deleted</source>
+        <extracomment>A reply to a message that has been deleted
+----------
+A message that has been deleted</extracomment>
+        <translation>Meldingen er slettet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="172"/>
+        <source>edited</source>
+        <extracomment>After the time of a message that has been changed</extracomment>
+        <translation>redigert</translation>
+    </message>
+</context>
+<context>
     <name>SyncStatus</name>
     <message>
         <location filename="../qml/pages/SyncStatus.qml" line="32"/>
@@ -472,6 +556,30 @@ Section of the conversation list after the favourites</extracomment>
         <source>d MMM yyyy</source>
         <extracomment>Short date in another year in the conversation list, Qt format: 20 Jan 2025</extracomment>
         <translation>d. MMM yyyy</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="40"/>
+        <source>Today</source>
+        <extracomment>Day separator in a chat</extracomment>
+        <translation>I dag</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="44"/>
+        <source>Yesterday</source>
+        <extracomment>Day separator in a chat</extracomment>
+        <translation>I går</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="50"/>
+        <source>dddd d MMMM</source>
+        <extracomment>Day separator in a chat, Qt format: Tuesday 20 January</extracomment>
+        <translation>dddd d. MMMM</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="53"/>
+        <source>d MMMM yyyy</source>
+        <extracomment>Day separator in a chat for another year, Qt format: 20 January 2025</extracomment>
+        <translation>d. MMMM yyyy</translation>
     </message>
 </context>
 </TS>
