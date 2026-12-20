@@ -3,6 +3,7 @@
 
 #include "account.h"
 #include "secretstore.h"
+#include "authnetwork.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -187,6 +188,7 @@ void Account::restore()
             return;
         }
         m_password = QString::fromUtf8(data);
+        AuthNetworkFactory::setCredentials(m_server, m_loginName, m_password);
         setState(LoggedIn);
         // Refresh what Talk can do quietly; no network is fine
         check(m_server, m_loginName, m_password, false);
@@ -357,6 +359,7 @@ void Account::check(const QString &server, const QString &loginName, const QStri
         m_server = server;
         m_loginName = loginName;
         m_password = password;
+        AuthNetworkFactory::setCredentials(m_server, m_loginName, m_password);
         // Not in Talk's capability docs, but newer servers send it; empty shows "–"
         m_talkVersion = spreed.value(QStringLiteral("version")).toString();
         m_talkFeatures = features;
@@ -460,6 +463,7 @@ void Account::forget()
     m_server.clear();
     m_loginName.clear();
     m_password.clear();
+    AuthNetworkFactory::setCredentials(QString(), QString(), QString());
     m_userId.clear();
     m_displayName.clear();
     m_serverVersion.clear();

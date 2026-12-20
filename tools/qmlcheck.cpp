@@ -13,10 +13,14 @@
 #include <QDirIterator>
 #include <cstdio>
 #include "account.h"
+#include "conversationsmodel.h"
+#include "syncengine.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
     qmlRegisterUncreatableType<Account>("FjordMeet", 1, 0, "Account", QStringLiteral("x"));
+    qmlRegisterUncreatableType<SyncEngine>("FjordMeet", 1, 0, "SyncEngine", QStringLiteral("x"));
+    qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel", QStringLiteral("x"));
     QQmlEngine engine;
     int bad = 0;
     QDirIterator it(QString::fromLatin1(argv[1]), QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);

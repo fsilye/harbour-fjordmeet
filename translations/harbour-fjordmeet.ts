@@ -169,63 +169,138 @@
     </message>
 </context>
 <context>
+    <name>ChatPage</name>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="27"/>
+        <source>The chat comes in the next version</source>
+        <extracomment>Version 0.3 shows the conversations; reading the chat comes in 0.4</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ConversationItem</name>
+    <message>
+        <location filename="../qml/pages/ConversationItem.qml" line="21"/>
+        <source>Call in progress</source>
+        <extracomment>In the conversation list: there is a call in this conversation now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationItem.qml" line="25"/>
+        <source>Message deleted</source>
+        <extracomment>In the conversation list: the last message was deleted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationItem.qml" line="31"/>
+        <source>You: %1</source>
+        <extracomment>In the conversation list: a message the user wrote. %1 is the message</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationItem.qml" line="35"/>
+        <source>%1: %2</source>
+        <extracomment>In the conversation list: who wrote the last message (%1) and the message (%2)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConversationsPage</name>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="22"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="27"/>
         <source>About FjordMeet</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="28"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="33"/>
         <source>Account</source>
         <extracomment>Pulley menu of the conversations page: server, user, log out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="35"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="40"/>
         <source>Log in</source>
         <extracomment>Pulley menu of the conversations page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/ConversationsPage.qml" line="46"/>
+        <source>Update</source>
+        <extracomment>Pulley menu of the conversations page: fetch the conversations again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="56"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="88"/>
         <source>Conversations</source>
-        <extracomment>The page with the user&apos;s Talk conversations</extracomment>
+        <extracomment>The page with the user&apos;s Talk conversations
+----------
+Section of the conversation list after the favourites</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="59"/>
-        <source>Logged in as %1</source>
-        <extracomment>%1 is the user&apos;s name on the server</extracomment>
+        <location filename="../qml/pages/ConversationsPage.qml" line="69"/>
+        <source>Search</source>
+        <extracomment>Search field above the conversations: filters them by name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="62"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="86"/>
+        <source>Favorites</source>
+        <extracomment>Section of the conversation list: the user&apos;s favourite conversations</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="104"/>
+        <source>No conversations match</source>
+        <extracomment>Searching found nothing</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="108"/>
+        <source>Could not fetch the conversations</source>
+        <extracomment>Nothing stored and the server could not be reached</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="111"/>
+        <source>No conversations yet</source>
+        <extracomment>The user has no conversations on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="130"/>
+        <source>Pull down to try again</source>
+        <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="133"/>
+        <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
+        <extracomment>Below &quot;No conversations yet&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationsPage.qml" line="114"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="65"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="117"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="68"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="120"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="75"/>
-        <source>The conversations come in the next version</source>
-        <extracomment>Version 0.2 logs in, the conversations come in 0.3</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="78"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="136"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>
@@ -342,6 +417,60 @@
         <location filename="../qml/pages/LoginPage.qml" line="114"/>
         <source>Cancel</source>
         <extracomment>Stops logging in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SyncStatus</name>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="32"/>
+        <source>Updated %1</source>
+        <extracomment>When the conversations were last fetched from the server. %1 is e.g. &quot;5 minutes ago&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="52"/>
+        <source>Offline · %1</source>
+        <extracomment>No network: what is shown is what was stored. %1 is &quot;Updated 5 minutes ago&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="54"/>
+        <source>Offline</source>
+        <extracomment>No network, nothing stored yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="58"/>
+        <source>Updating…</source>
+        <extracomment>Fetching changes from the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="62"/>
+        <source>Could not update (%1)</source>
+        <extracomment>The server answered with an error. %1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>dates</name>
+    <message>
+        <location filename="../qml/js/dates.js" line="17"/>
+        <source>yesterday</source>
+        <extracomment>In the conversation list: the last message came yesterday</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="23"/>
+        <source>d MMM</source>
+        <extracomment>Short date in the conversation list, Qt format: 20 Jan</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="26"/>
+        <source>d MMM yyyy</source>
+        <extracomment>Short date in another year in the conversation list, Qt format: 20 Jan 2025</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

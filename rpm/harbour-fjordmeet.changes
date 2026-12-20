@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.3-1
+- The conversation list: pictures, the last message, when it came, unread
+  messages, @-mentions, favourites first, the other user's status and a call
+  in progress. Archived conversations are left out.
+- Search the conversations by name.
+- A local database: the list shows at once when the app starts, also
+  offline. Updated at start, when the app comes back after a minute, when
+  the network returns and from the pulley menu.
+- Tapping a conversation opens an empty chat page; the chat comes in 0.4.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.2.1-1
 - New icon: two speech bubbles with a video camera in the front one, for
   chat and calls (proposal D).

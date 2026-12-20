@@ -11,6 +11,10 @@
 #include <sailfishapp.h>
 
 #include "account.h"
+#include "authnetwork.h"
+#include "conversationsmodel.h"
+#include "store.h"
+#include "syncengine.h"
 
 int main(int argc, char *argv[])
 {
@@ -23,12 +27,26 @@ int main(int argc, char *argv[])
     // Account.LoggedIn etc. in QML; the one account is the context property "account"
     qmlRegisterUncreatableType<Account>("FjordMeet", 1, 0, "Account",
                                         QStringLiteral("Use the context property account"));
+    qmlRegisterUncreatableType<SyncEngine>("FjordMeet", 1, 0, "SyncEngine",
+                                           QStringLiteral("Use the context property sync"));
+    qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel",
+                                                   QStringLiteral("Use the context property conversations"));
     Account account;
+    // The local database and keeping it up to date
+    SyncEngine sync(&account);
+    ConversationsModel conversations(&sync);
+    // Avatars are loaded by QML: with the account's login, only for its server
+    AuthNetworkFactory networkFactory;
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
+    view->engine()->setNetworkAccessManagerFactory(&networkFactory);
     view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
+    view->rootContext()->setContextProperty(QStringLiteral("sync"), &sync);
+    view->rootContext()->setContextProperty(QStringLiteral("conversations"), &conversations);
     view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
-    return app->exec();
+    const int result = app->exec();
+    Store::instance().close();
+    return result;
 }
