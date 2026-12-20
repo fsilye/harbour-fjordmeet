@@ -1,0 +1,6 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.1-1
+- The app's frame: the conversations page (empty until logging in comes in
+  0.2), an About page with the licence, the notices and the source, and a
+  cover.
+- Built by GitHub Actions for 64-bit and 32-bit ARM phones with Sailfish OS
+  5.0 or newer.

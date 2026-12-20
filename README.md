@@ -1,0 +1,33 @@
+# FjordMeet
+
+FjordMeet is a client for [Nextcloud Talk](https://github.com/nextcloud/spreed)
+for Sailfish OS: conversations, chat, files, notifications, and audio and video
+calls with the people on your own Nextcloud server. It is a native Silica app
+that talks to the server through Talk's documented APIs.
+
+**Early work.** Version 0.1 is the app's frame and cannot log in yet. The plan
+(in Norwegian) is in [docs/PLAN.md](docs/PLAN.md), and the mockups are in
+[docs/mockups](docs/mockups).
+
+FjordMeet is not made by or affiliated with Nextcloud GmbH. Nextcloud and
+Nextcloud Talk are trademarks of Nextcloud GmbH.
+
+## Requirements
+
+Sailfish OS 5.0 or newer, and a Nextcloud server with the Talk app.
+
+## Building
+
+GitHub Actions builds the RPMs (aarch64 and armv7hl) on every push to `master`;
+they are in the run's artifacts. Pushing a tag `vX.Y` also publishes them as a
+release. The tag must match `Version` in `rpm/harbour-fjordmeet.spec`.
+
+Locally, with the Sailfish SDK:
+
+```
+mb2 -t SailfishOS-5.0.0.43-aarch64 build
+```
+
+## Licence
+
+GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

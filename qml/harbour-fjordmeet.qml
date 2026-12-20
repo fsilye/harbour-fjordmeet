@@ -1,0 +1,12 @@
+// Copyright (c) 2026 Frank Paul Silye
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import QtQuick 2.0
+import Sailfish.Silica 1.0
+import "pages"
+
+ApplicationWindow {
+    initialPage: Component { ConversationsPage {} }
+    cover: Qt.resolvedUrl("cover/CoverPage.qml")
+    allowedOrientations: defaultAllowedOrientations
+}

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Frank Paul Silye
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-fjordmeet
+Exec=harbour-fjordmeet
+Name=FjordMeet
+Comment=Chat and calls with Talk on your Nextcloud server
+Comment[nb]=Chat og samtaler med Talk på Nextcloud-serveren din
+
+[X-Sailjail]
+OrganizationName=io.github.fsilye
+ApplicationName=harbour-fjordmeet

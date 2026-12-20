@@ -1,0 +1,27 @@
+# Rules for this project
+
+## Facts
+
+- **What:** FjordMeet (`harbour-fjordmeet`), a native Sailfish OS client for Nextcloud Talk (the spreed app on Nextcloud servers): conversations, chat, files, notifications, audio and video calls. Plan: `docs/PLAN.md` (Norwegian), mockups in `docs/mockups/`. Built like FjordBoard (`~/Github/harbour-fjordboard`): reuse its account, database and Markdown code.
+- **Licence:** GPL-3.0-or-later. Every source file starts with the copyright line and the SPDX line. Keep `NOTICE` and the About page complete; every third-party library goes into `NOTICE` with its licence.
+- **Clean of AGPL:** talk to the server only through Talk's documented APIs (`docs/` in nextcloud/spreed) and Nextcloud's own APIs. Never copy code, CSS, texts, icons or other artwork from Talk/spreed (AGPL-3.0), Talk Desktop (AGPL-3.0) or Nextcloud, and never bundle Talk's web JavaScript in the app (that would make the app AGPL); showing the server's own pages in a WebView is fine. Nextcloud Talk for Android (GPL-3.0-or-later) may be used; code taken from it is credited in `NOTICE`. Keep blizzz/harbour-nextcloud-talk out until its licence has been checked.
+- **Names:** never "Nextcloud" or "Talk" in the app's name, icon or package. Use them only to say what the app works with, with the line "not made by or affiliated with Nextcloud GmbH".
+- **Look:** as native as possible: Silica components and patterns, the system's icons. No background of our own: the user's Ambience shows.
+- **Icon:** see `docs/design/icon-proposals.png`; the one in use is drawn by `tools/render-icon.py`. Proposal A is used until the user chooses.
+- **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown. No `Text.topPadding`/`bottomPadding`, no `FontMetrics` with `import QtQuick 2.0`.
+- **Check the QML:** the SDK has no qmllint. `tools/check-qml.sh <empty dir>` compiles every QML file against Qt 5.6 and Silica; register new C++ types in `tools/qmlcheck.cpp` too.
+- **Platform:** Sailfish OS 5.0 or newer (`versions.env`), aarch64 and armv7hl.
+- **Versions:** plan stage N is version 0.N, fixes are 0.N.1, 0.N.2. Each updates `Version:` in `rpm/harbour-fjordmeet.spec` and adds an entry at the top of `rpm/harbour-fjordmeet.changes`.
+- **Texts:** English with `qsTr()` and a `//:` comment for translators; Norwegian Bokmål now, Finnish, Swedish and German later (stage 17). Files in `translations/`, and a `Comment[xx]` line for each language in the `.desktop` file.
+- **Sailjail:** ask only for permissions that are used. The app writes only to its own folders (`io.github.fsilye/harbour-fjordmeet`).
+- **Git:** commit locally; the user pushes (GitHub Desktop). GitHub Actions builds the RPMs.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | The app's C++ |
+| `qml/` | `pages/`, `cover/` |
+| `icons/` | `harbour-fjordmeet.svg` and the PNGs drawn from it by `tools/render-icon.py` |
+| `docs/` | Plan, mockups and icon proposals |
+| `tools/` | `render-icon.py`, `check-qml.sh` |

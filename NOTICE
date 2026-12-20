@@ -1,0 +1,23 @@
+FjordMeet
+Copyright (c) 2026 Frank Paul Silye
+
+FjordMeet is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE.
+
+FjordMeet is a client for the Talk app on Nextcloud servers. It talks to the
+server only through Talk's documented APIs and Nextcloud's own APIs. It
+contains no code, text, icons or other artwork from Talk (spreed), Nextcloud
+or their web clients.
+
+FjordMeet is not made by or affiliated with Nextcloud GmbH. "Nextcloud" and
+"Nextcloud Talk" are trademarks of Nextcloud GmbH. "Talk" is used only to say
+which app on the server FjordMeet works with.
+
+Third-party code
+----------------
+
+None yet. Each library added to FjordMeet is listed here with its licence.
+Code taken from Nextcloud Talk for Android (GPL-3.0-or-later) will be listed
+here with the file it came from.
