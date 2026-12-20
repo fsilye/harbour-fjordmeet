@@ -42,6 +42,8 @@ int main(int argc, char *argv[])
     app->setOrganizationName(QStringLiteral("io.github.fsilye"));
     app->setApplicationName(QStringLiteral("harbour-fjordmeet"));
     app->setApplicationVersion(QStringLiteral(APP_VERSION));
+    // Before any QSettings: in the folder Sailjail lets the app keep
+    Settings::placeInAppFolder();
 
     // Account.LoggedIn etc. in QML; the one account is the context property "account"
     qmlRegisterUncreatableType<Account>("FjordMeet", 1, 0, "Account",

@@ -27,6 +27,14 @@ class Settings : public QObject
 public:
     explicit Settings(QObject *parent = nullptr);
 
+    // Puts every QSettings of the app in ~/.config/<org>/<app>/, the only
+    // config folder Sailjail lets the app write (0.11.1). Qt's default,
+    // ~/.config/<org>/<app>.conf, is outside it: under Sailjail what was
+    // written there was gone when the app ended, the login with it. Call
+    // after setting the organization and application names, before any
+    // QSettings. Moves a settings file from the old place if one is seen.
+    static void placeInAppFolder();
+
     bool richTextEditor() const { return m_richTextEditor; }
     void setRichTextEditor(bool on);
     bool notifications() const { return m_notifications; }

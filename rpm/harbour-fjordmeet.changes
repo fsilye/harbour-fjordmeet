@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.11.1-1
+- The login is kept, really this time: the app's settings (server, login
+  name, the last server typed, notification choices) were written next to
+  the app's config folder, where Sailjail does not let the app keep
+  anything, so they were gone each time the app ended. They are now in
+  ~/.config/io.github.fsilye/harbour-fjordmeet/. Log in once more after
+  updating; after that the server and login are remembered.
+- Notifications already seen are no longer shown again after a restart
+  (the same cause).
+
 * Sun Dec 20 2026 Frank Paul Silye 0.11-1
 - "Kari is typing …" above the text field, over the server's signaling
   server (HPB) when it has one. Sent and shown only when typing is not

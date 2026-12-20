@@ -3,12 +3,39 @@
 
 #include "settings.h"
 
+#include <QCoreApplication>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QLoggingCategory>
+#include <QStandardPaths>
+
 namespace {
 const QString RichTextEditorKey = QStringLiteral("settings/richTextEditor");
 const QString NotificationsKey = QStringLiteral("settings/notifications");
 const QString KeepRunningKey = QStringLiteral("settings/keepRunning");
 const QString CheckMinutesKey = QStringLiteral("settings/checkMinutes");
 const QString DoNotDisturbKey = QStringLiteral("settings/doNotDisturb");
+}
+
+void Settings::placeInAppFolder()
+{
+    // ~/.config/io.github.fsilye/harbour-fjordmeet
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
+    QDir().mkpath(folder);
+    QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, folder);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, folder);
+    const QString file = QSettings().fileName();
+    QDir().mkpath(QFileInfo(file).absolutePath());
+    // Seen only when the app runs without Sailjail (e.g. from the terminal)
+    const QString old = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+            + QLatin1Char('/') + QCoreApplication::organizationName()
+            + QLatin1Char('/') + QCoreApplication::applicationName() + QStringLiteral(".conf");
+    if (!QFileInfo::exists(file) && QFileInfo::exists(old)) {
+        const bool moved = QFile::copy(old, file);
+        qInfo() << "settings: moved from" << old << (moved ? "ok" : "failed");
+    }
+    qInfo() << "settings:" << file << (QFileInfo::exists(file) ? "exists" : "new");
 }
 
 Settings::Settings(QObject *parent)
