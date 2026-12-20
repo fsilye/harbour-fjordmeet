@@ -66,7 +66,25 @@
         <translation>Merknader</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AboutPage.qml" line="120"/>
+        <location filename="../qml/pages/AboutPage.qml" line="123"/>
+        <source>Emoji</source>
+        <extracomment>Heading on the About page</extracomment>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AboutPage.qml" line="133"/>
+        <source>Emoji are shown with Twemoji, downloaded to the phone when you turned them on in Settings. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0. The emoji picker&apos;s names and search words are Unicode data (emoji-test.txt and CLDR), © Unicode, Inc., under the Unicode License v3. None of this is part of FjordMeet itself.</source>
+        <extracomment>About page, when emoji are on: credit for the downloaded emoji pictures and names</extracomment>
+        <translation>Emoji vises med Twemoji, som ble lastet ned til telefonen da du slo dem på i Innstillinger. Grafikken er laget av Twitter, Inc og andre bidragsytere, vedlikeholdes av prosjektet jdecked/twemoji og er lisensiert under CC-BY 4.0. Navnene og søkeordene i emojivelgeren er Unicode-data (emoji-test.txt og CLDR), © Unicode, Inc., under Unicode License v3. Ingenting av dette er en del av selve FjordMeet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AboutPage.qml" line="149"/>
+        <source>Unicode License</source>
+        <extracomment>About page: opens the Unicode licence on the web</extracomment>
+        <translation>Unicode-lisensen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AboutPage.qml" line="155"/>
         <source>Source code</source>
         <extracomment>Heading on the About page</extracomment>
         <translation>Kildekode</translation>
@@ -978,25 +996,25 @@
 <context>
     <name>ConversationItem</name>
     <message>
-        <location filename="../qml/pages/ConversationItem.qml" line="21"/>
+        <location filename="../qml/pages/ConversationItem.qml" line="22"/>
         <source>Call in progress</source>
         <extracomment>In the conversation list: there is a call in this conversation now</extracomment>
         <translation>Samtale pågår</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationItem.qml" line="25"/>
+        <location filename="../qml/pages/ConversationItem.qml" line="26"/>
         <source>Message deleted</source>
         <extracomment>In the conversation list: the last message was deleted</extracomment>
         <translation>Meldingen er slettet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationItem.qml" line="31"/>
+        <location filename="../qml/pages/ConversationItem.qml" line="32"/>
         <source>You: %1</source>
         <extracomment>In the conversation list: a message the user wrote. %1 is the message</extracomment>
         <translation>Du: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationItem.qml" line="35"/>
+        <location filename="../qml/pages/ConversationItem.qml" line="36"/>
         <source>%1: %2</source>
         <extracomment>In the conversation list: who wrote the last message (%1) and the message (%2)</extracomment>
         <translation>%1: %2</translation>
@@ -1195,6 +1213,105 @@ Section of the conversation list after the favourites</extracomment>
     </message>
 </context>
 <context>
+    <name>EmojiPicker</name>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="28"/>
+        <source>Smileys &amp; Emotion</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Smilefjes og følelser</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="30"/>
+        <source>People &amp; Body</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Mennesker og kropp</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="32"/>
+        <source>Animals &amp; Nature</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Dyr og natur</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="34"/>
+        <source>Food &amp; Drink</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Mat og drikke</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="36"/>
+        <source>Travel &amp; Places</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Reise og steder</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="38"/>
+        <source>Activities</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Aktiviteter</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="40"/>
+        <source>Objects</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Gjenstander</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="42"/>
+        <source>Symbols</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Symboler</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="44"/>
+        <source>Flags</source>
+        <extracomment>Emoji picker group</extracomment>
+        <translation>Flagg</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="86"/>
+        <source>Results</source>
+        <extracomment>Emoji picker: section with the search results</extracomment>
+        <translation>Treff</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="93"/>
+        <source>Recently used</source>
+        <extracomment>Emoji picker: section with the emoji used last</extracomment>
+        <translation>Nylig brukt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="139"/>
+        <source>Emoji</source>
+        <extracomment>Title of the emoji picker</extracomment>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="141"/>
+        <source>Tap to insert</source>
+        <extracomment>Below the title of the emoji picker</extracomment>
+        <translation>Trykk for å sette inn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="147"/>
+        <source>Search for emoji</source>
+        <extracomment>Emoji picker: placeholder of the search field</extracomment>
+        <translation>Søk etter emoji</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="205"/>
+        <source>No emoji found</source>
+        <extracomment>Emoji picker: nothing matches the search</extracomment>
+        <translation>Fant ingen emoji</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EmojiPicker.qml" line="207"/>
+        <source>Turn on emoji in Settings</source>
+        <extracomment>Emoji picker: the emoji list is missing (emoji turned off in Settings)</extracomment>
+        <translation>Slå på emoji i Innstillinger</translation>
+    </message>
+</context>
+<context>
     <name>ErrorText</name>
     <message>
         <location filename="../qml/pages/ErrorText.qml" line="20"/>
@@ -1343,8 +1460,8 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>MessageItem</name>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="190"/>
-        <location filename="../qml/pages/MessageItem.qml" line="328"/>
+        <location filename="../qml/pages/MessageItem.qml" line="192"/>
+        <location filename="../qml/pages/MessageItem.qml" line="332"/>
         <source>Message deleted</source>
         <extracomment>A reply to a message that has been deleted
 ----------
@@ -1352,85 +1469,85 @@ A message that has been deleted</extracomment>
         <translation>Meldingen er slettet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="256"/>
+        <location filename="../qml/pages/MessageItem.qml" line="260"/>
         <source>Downloading %1 %</source>
         <extracomment>While a file downloads. %1 is the per cent done</extracomment>
         <translation>Laster ned %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="286"/>
+        <location filename="../qml/pages/MessageItem.qml" line="290"/>
         <source>Poll · tap to vote or see the results</source>
         <extracomment>Under a poll in the chat</extracomment>
         <translation>Avstemning · trykk for å stemme eller se resultatet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="343"/>
+        <location filename="../qml/pages/MessageItem.qml" line="349"/>
         <source>edited</source>
         <extracomment>After the time of a message that has been changed</extracomment>
         <translation>redigert</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="347"/>
+        <location filename="../qml/pages/MessageItem.qml" line="353"/>
         <source>Not sent</source>
         <extracomment>A message the server refused; long press to try again</extracomment>
         <translation>Ikke sendt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="421"/>
+        <location filename="../qml/pages/MessageItem.qml" line="437"/>
         <source>Reply</source>
         <extracomment>Message menu: answer this message with a quote</extracomment>
         <translation>Svar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="427"/>
+        <location filename="../qml/pages/MessageItem.qml" line="443"/>
         <source>Copy</source>
         <extracomment>Message menu: copy the text</extracomment>
         <translation>Kopier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="434"/>
+        <location filename="../qml/pages/MessageItem.qml" line="450"/>
         <source>Forward</source>
         <extracomment>Message menu: send this message or file on to another conversation</extracomment>
         <translation>Videresend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="440"/>
+        <location filename="../qml/pages/MessageItem.qml" line="456"/>
         <source>Save the file</source>
         <extracomment>Message menu: download the shared file to Downloads/FjordMeet</extracomment>
         <translation>Lagre filen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="447"/>
+        <location filename="../qml/pages/MessageItem.qml" line="463"/>
         <source>Edit</source>
         <extracomment>Message menu: change your own message</extracomment>
         <translation>Rediger</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="453"/>
+        <location filename="../qml/pages/MessageItem.qml" line="469"/>
         <source>Mark as unread</source>
         <extracomment>Message menu: mark this message and the ones after it as unread, and go back to the list</extracomment>
         <translation>Marker som ulest</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="459"/>
+        <location filename="../qml/pages/MessageItem.qml" line="475"/>
         <source>Try again</source>
         <extracomment>Message menu: send a refused message again</extracomment>
         <translation>Prøv igjen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="465"/>
+        <location filename="../qml/pages/MessageItem.qml" line="481"/>
         <source>Do not send</source>
         <extracomment>Message menu: take a message out of the outbox</extracomment>
         <translation>Ikke send</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="471"/>
+        <location filename="../qml/pages/MessageItem.qml" line="487"/>
         <source>Delete</source>
         <extracomment>Message menu: delete your own message</extracomment>
         <translation>Slett</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="476"/>
+        <location filename="../qml/pages/MessageItem.qml" line="492"/>
         <source>Deleting</source>
         <extracomment>Remorse before deleting a message</extracomment>
         <translation>Sletter</translation>
@@ -1832,6 +1949,48 @@ Settings: notifications for new messages and calls</extracomment>
         <extracomment>Settings: below &quot;Rich text editor&quot;</extracomment>
         <translation>Knapper for overskrifter, fet, kursiv, lenker og lister; meldingen sendes som Markdown.</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="141"/>
+        <source>Emoji</source>
+        <extracomment>Settings section</extracomment>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="148"/>
+        <source>Emoji pictures</source>
+        <extracomment>Settings: show emoji as pictures and get an emoji button in the text editor</extracomment>
+        <translation>Emoji-bilder</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="150"/>
+        <source>Downloads the Twemoji pictures (about 6 MB) and the emoji names, and shows emoji with them. Adds an emoji button to the text editor. Turn off to delete them.</source>
+        <extracomment>Settings: below &quot;Emoji pictures&quot;</extracomment>
+        <translation>Laster ned Twemoji-bildene (rundt 6 MB) og emojinavnene, og viser emoji med dem. Legger til en emoji-knapp i teksteditoren. Slå av for å slette dem.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="169"/>
+        <source>Downloading … %1 %</source>
+        <extracomment>Settings, emoji: %1 is a percentage</extracomment>
+        <translation>Laster ned … %1 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="181"/>
+        <source>Installed · %1 · %2 MB</source>
+        <extracomment>Settings, emoji: %1 the versions, %2 the size in MB</extracomment>
+        <translation>Installert · %1 · %2 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="185"/>
+        <source>Could not download the emoji: %1</source>
+        <extracomment>Settings, emoji: %1 is what went wrong</extracomment>
+        <translation>Kunne ikke laste ned emojiene: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <source>Try again</source>
+        <extracomment>Settings, emoji: download again after it failed</extracomment>
+        <translation>Prøv igjen</translation>
+    </message>
 </context>
 <context>
     <name>SharePage</name>
@@ -1933,6 +2092,15 @@ Settings: notifications for new messages and calls</extracomment>
         <source>Could not update (%1)</source>
         <extracomment>The server answered with an error. %1 is the HTTP status</extracomment>
         <translation>Fikk ikke oppdatert (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>TwemojiManager</name>
+    <message>
+        <location filename="../src/twemoji.cpp" line="421"/>
+        <source>The download was not the expected file (%1)</source>
+        <extracomment>Settings, emoji: a download was not the file FjordMeet expects</extracomment>
+        <translation>Nedlastingen var ikke den forventede filen (%1)</translation>
     </message>
 </context>
 <context>

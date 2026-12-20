@@ -16,6 +16,7 @@ const QString NotificationsKey = QStringLiteral("settings/notifications");
 const QString KeepRunningKey = QStringLiteral("settings/keepRunning");
 const QString CheckMinutesKey = QStringLiteral("settings/checkMinutes");
 const QString DoNotDisturbKey = QStringLiteral("settings/doNotDisturb");
+const QString RecentEmojiKey = QStringLiteral("settings/recentEmoji");
 }
 
 void Settings::placeInAppFolder()
@@ -45,7 +46,21 @@ Settings::Settings(QObject *parent)
     , m_keepRunning(m_settings.value(KeepRunningKey, true).toBool())
     , m_checkMinutes(qBound(2, m_settings.value(CheckMinutesKey, 5).toInt(), 60))
     , m_doNotDisturb(m_settings.value(DoNotDisturbKey, false).toBool())
+    , m_recentEmoji(m_settings.value(RecentEmojiKey).toStringList())
 {
+}
+
+void Settings::useEmoji(const QString &glyph)
+{
+    if (glyph.isEmpty())
+        return;
+    m_recentEmoji.removeAll(glyph);
+    m_recentEmoji.prepend(glyph);
+    while (m_recentEmoji.size() > 20)
+        m_recentEmoji.removeLast();
+    m_settings.setValue(RecentEmojiKey, m_recentEmoji);
+    m_settings.sync();
+    emit recentEmojiChanged();
 }
 
 void Settings::store(const QString &key, const QVariant &value)

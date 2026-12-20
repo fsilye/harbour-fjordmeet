@@ -4,6 +4,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../js/dates.js" as Dates
+import "../js/twemoji.js" as Twemoji
 
 // One conversation in the list (mockup A): picture, name, the last message,
 // when it came, and how many are unread. Bold name while unread.
@@ -62,7 +63,9 @@ ListItem {
 
         Label {
             width: parent.width
-            text: model.displayName
+            textFormat: twemoji.installed ? Text.StyledText : Text.PlainText
+            text: twemoji.installed ? Twemoji.emojifyText(model.displayName, Math.round(font.pixelSize * 1.1), twemoji)
+                                    : model.displayName
             truncationMode: TruncationMode.Fade
             font.bold: item.unreadMessages
             color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
@@ -71,7 +74,9 @@ ListItem {
         Label {
             width: parent.width
             visible: text !== ""
-            text: item.preview()
+            textFormat: twemoji.installed ? Text.StyledText : Text.AutoText
+            text: twemoji.installed ? Twemoji.emojifyText(item.preview(), Math.round(font.pixelSize * 1.1), twemoji)
+                                    : item.preview()
             truncationMode: TruncationMode.Fade
             font.pixelSize: Theme.fontSizeSmall
             font.italic: model.lastDeleted && !model.hasCall

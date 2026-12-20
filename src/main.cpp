@@ -31,6 +31,7 @@
 #include "signaling.h"
 #include "callmeter.h"
 #include "settings.h"
+#include "twemoji.h"
 #include "conversationsmodel.h"
 #include "store.h"
 #include "syncengine.h"
@@ -116,11 +117,14 @@ int main(int argc, char *argv[])
 
     // The QML is loaded also in the background, so sharing to the app works
     // (its ShareProvider is in QML); the window shows when the user opens it
+    // Emoji pictures, when the user has turned them on in Settings (0.12.1)
+    TwemojiManager twemoji;
     QScopedPointer<QQuickView> view;
     auto loadQml = [&]() {
         if (!view) {
             view.reset(SailfishApp::createView());
             view->engine()->setNetworkAccessManagerFactory(&networkFactory);
+            view->engine()->addImageProvider(QStringLiteral("twemoji"), new TwemojiProvider(&twemoji));
             frameMeter.setWindow(view.data());
             QQmlContext *context = view->rootContext();
             context->setContextProperty(QStringLiteral("frameMeter"), &frameMeter);
@@ -130,6 +134,7 @@ int main(int argc, char *argv[])
             context->setContextProperty(QStringLiteral("outbox"), &outbox);
             context->setContextProperty(QStringLiteral("files"), &files);
             context->setContextProperty(QStringLiteral("settings"), &settings);
+            context->setContextProperty(QStringLiteral("twemoji"), &twemoji);
             context->setContextProperty(QStringLiteral("notifier"), &notifier);
             context->setContextProperty(QStringLiteral("appService"), &service);
             context->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));

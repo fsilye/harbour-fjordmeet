@@ -918,6 +918,12 @@ Page {
                 var dialog = pageStack.push(Qt.resolvedUrl("LinkDialog.qml"))
                 dialog.accepted.connect(function() { input.insertLink(dialog.url, dialog.linkText) })
             }
+            // Emoji on in Settings (0.12.1): the emoji button in the toolbar
+            canEmoji: twemoji.installed
+            onEmojiRequested: {
+                var picker = pageStack.push(Qt.resolvedUrl("EmojiPicker.qml"))
+                picker.chosen.connect(function(glyph) { input.insertEmoji(glyph) })
+            }
             Component.onCompleted: setRich(settings.richTextEditor)
             Connections {
                 target: settings

@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.12
+Version:    0.12.1
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -41,6 +41,8 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Sql)
 BuildRequires:  pkgconfig(Qt5Multimedia)
 BuildRequires:  pkgconfig(Qt5WebSockets)
+BuildRequires:  pkgconfig(Qt5Concurrent)
+BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(keepalive)
 BuildRequires:  pkgconfig(nemonotifications-qt5)
 BuildRequires:  pkgconfig(sailfishsecrets)

@@ -19,6 +19,25 @@ The rich text editor (src/richtexthelper.*, qml/pages/ChatInput.qml,
 FormatButton.qml and LinkDialog.qml) was first written by the same author
 for FjordTalk and is licensed here under GPL-3.0-or-later.
 
+The emoji code (src/twemoji.*, qml/js/twemoji.js, qml/pages/EmojiCell.qml
+and EmojiPicker.qml) was first written by the same author for his versions of
+Tooter and PixelFish (GPL-3.0-or-later) and is licensed here under
+GPL-3.0-or-later.
+
+Emoji pictures and names (downloaded, not included)
+----------------------------------------------------
+
+FjordMeet contains no emoji pictures or emoji data. Only when the user turns
+on "Emoji pictures" in Settings does it download, to the phone:
+- Twemoji 17.0.3 (https://github.com/jdecked/twemoji): graphics by Twitter,
+  Inc and other contributors, licensed under CC-BY 4.0. Its LICENSE-GRAPHICS
+  is kept next to the pictures. Credit is shown on the About page.
+- Unicode emoji-test.txt 17.0 and the CLDR 48 annotations (Norwegian and
+  English), (c) Unicode, Inc., under the Unicode License v3
+  (https://www.unicode.org/license.txt): the emoji picker's groups, names
+  and search words are made from them.
+Turning the setting off deletes them again.
+
 Third-party code
 ----------------
 

@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QSettings>
+#include <QStringList>
 
 // The user's choices in the app, kept with QSettings in the app's own
 // config folder (Sailjail allows it). Context property "settings".
@@ -23,6 +24,8 @@ class Settings : public QObject
     Q_PROPERTY(int checkMinutes READ checkMinutes WRITE setCheckMinutes NOTIFY changed)
     // Notifications without sound and banner
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY changed)
+    // The emoji chosen last in the emoji picker, newest first (0.12.1)
+    Q_PROPERTY(QStringList recentEmoji READ recentEmoji NOTIFY recentEmojiChanged)
 
 public:
     explicit Settings(QObject *parent = nullptr);
@@ -45,12 +48,16 @@ public:
     void setCheckMinutes(int minutes);
     bool doNotDisturb() const { return m_doNotDisturb; }
     void setDoNotDisturb(bool on);
+    QStringList recentEmoji() const { return m_recentEmoji; }
+    // Puts an emoji first in recentEmoji (at most 20 are kept)
+    Q_INVOKABLE void useEmoji(const QString &glyph);
 
     // Running in the background is wanted: notifications on and keepRunning
     bool background() const { return m_notifications && m_keepRunning; }
 
 signals:
     void changed();
+    void recentEmojiChanged();
 
 private:
     void store(const QString &key, const QVariant &value);
@@ -61,6 +68,7 @@ private:
     bool m_keepRunning = true;
     int m_checkMinutes = 5;
     bool m_doNotDisturb = false;
+    QStringList m_recentEmoji;
 };
 
 #endif

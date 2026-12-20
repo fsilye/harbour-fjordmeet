@@ -115,6 +115,41 @@ Page {
                                           })
             }
 
+            // Credit for what was downloaded when emoji were turned on (0.12.1):
+            // CC-BY 4.0 asks for it
+            SectionHeader {
+                visible: twemoji.installed
+                //: Heading on the About page
+                text: qsTr("Emoji")
+            }
+
+            Label {
+                visible: twemoji.installed
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                //: About page, when emoji are on: credit for the downloaded emoji pictures and names
+                text: qsTr("Emoji are shown with Twemoji, downloaded to the phone when you turned them on in Settings. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0. The emoji picker's names and search words are Unicode data (emoji-test.txt and CLDR), © Unicode, Inc., under the Unicode License v3. None of this is part of FjordMeet itself.")
+            }
+
+            Button {
+                visible: twemoji.installed
+                anchors.horizontalCenter: parent.horizontalCenter
+                preferredWidth: Theme.buttonWidthLarge
+                text: "Twemoji"
+                onClicked: Qt.openUrlExternally("https://github.com/jdecked/twemoji")
+            }
+
+            Button {
+                visible: twemoji.installed
+                anchors.horizontalCenter: parent.horizontalCenter
+                preferredWidth: Theme.buttonWidthLarge
+                //: About page: opens the Unicode licence on the web
+                text: qsTr("Unicode License")
+                onClicked: Qt.openUrlExternally("https://www.unicode.org/license.txt")
+            }
+
             SectionHeader {
                 //: Heading on the About page
                 text: qsTr("Source code")

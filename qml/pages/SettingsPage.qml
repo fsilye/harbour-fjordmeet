@@ -5,7 +5,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 
 // Notifications (0.8): on or off, running in the background, how often to
-// ask the server, do not disturb; and the text editor.
+// ask the server, do not disturb; the text editor; and emoji (0.12.1).
 Page {
     id: page
 
@@ -134,6 +134,64 @@ Page {
                 checked: settings.richTextEditor
                 automaticCheck: false
                 onClicked: settings.richTextEditor = !settings.richTextEditor
+            }
+
+            SectionHeader {
+                //: Settings section
+                text: qsTr("Emoji")
+            }
+
+            // Nothing of Twemoji is in the package: turning this on downloads
+            // it (src/twemoji.cpp), turning it off deletes it
+            TextSwitch {
+                //: Settings: show emoji as pictures and get an emoji button in the text editor
+                text: qsTr("Emoji pictures")
+                //: Settings: below "Emoji pictures"
+                description: qsTr("Downloads the Twemoji pictures (about 6 MB) and the emoji names, and shows emoji with them. Adds an emoji button to the text editor. Turn off to delete them.")
+                checked: twemoji.installed || twemoji.busy
+                busy: twemoji.busy
+                automaticCheck: false
+                onClicked: {
+                    if (twemoji.installed || twemoji.busy)
+                        twemoji.remove()
+                    else
+                        twemoji.install()
+                }
+            }
+
+            ProgressBar {
+                visible: twemoji.busy
+                width: parent.width
+                minimumValue: 0
+                maximumValue: 1
+                value: twemoji.progress
+                //: Settings, emoji: %1 is a percentage
+                label: qsTr("Downloading … %1 %").arg(Math.round(twemoji.progress * 100))
+            }
+
+            Label {
+                visible: !twemoji.busy && text !== ""
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: twemoji.error !== "" ? Theme.errorColor : Theme.secondaryHighlightColor
+                text: twemoji.installed
+                      //: Settings, emoji: %1 the versions, %2 the size in MB
+                      ? qsTr("Installed · %1 · %2 MB").arg(twemoji.version)
+                            .arg(Math.max(1, Math.round(twemoji.size / 1048576)))
+                      : twemoji.error !== ""
+                        //: Settings, emoji: %1 is what went wrong
+                        ? qsTr("Could not download the emoji: %1").arg(twemoji.error)
+                        : ""
+            }
+
+            Button {
+                visible: !twemoji.busy && !twemoji.installed && twemoji.error !== ""
+                anchors.horizontalCenter: parent.horizontalCenter
+                //: Settings, emoji: download again after it failed
+                text: qsTr("Try again")
+                onClicked: twemoji.install()
             }
         }
 

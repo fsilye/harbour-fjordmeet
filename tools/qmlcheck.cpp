@@ -30,6 +30,7 @@
 #include "messagesearchmodel.h"
 #include "signaling.h"
 #include "callmeter.h"
+#include "twemoji.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
@@ -52,6 +53,9 @@ int main(int argc, char **argv) {
     QQmlEngine engine;
     FrameMeter meter;
     engine.rootContext()->setContextProperty(QStringLiteral("frameMeter"), &meter);
+    TwemojiManager twemoji;
+    engine.addImageProvider(QStringLiteral("twemoji"), new TwemojiProvider(&twemoji));
+    engine.rootContext()->setContextProperty(QStringLiteral("twemoji"), &twemoji);
     int bad = 0;
     QDirIterator it(QString::fromLatin1(argv[1]), QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {

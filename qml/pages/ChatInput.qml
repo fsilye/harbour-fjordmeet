@@ -3,8 +3,8 @@
 // First written by the same author for FjordTalk; licensed for FjordMeet
 // under GPL-3.0-or-later by its copyright holder.
 // Changed for FjordMeet: the attach button on the left, the microphone for
-// voice messages, the length limit, @ suggestions by the chat page, and no
-// emoji button.
+// voice messages, the length limit, @ suggestions by the chat page, and the
+// emoji button only when emoji are on in Settings (0.12.1).
 
 /*!
     ChatInput - where a chat message is written: a text box three lines
@@ -13,7 +13,8 @@
     mode (setRich(true)) it is a what-you-see-is-what-you-get editor, and a
     row of buttons sits right above the text box: H (heading 1, 2, 3), B, I,
     link, bulleted list and numbered list. The message is sent as Markdown.
-    In simple mode the text is sent as typed.
+    In simple mode the text is sent as typed. With canEmoji the row has an
+    emoji button at its end, also in simple mode (then alone).
 
     Properties:
         rich (bool, read-only)    - the rich text editor is on.
@@ -23,13 +24,14 @@
         canAttach, canRecord (bool) - show the clip, and the microphone
                                     when the box is empty.
         canSend (bool)            - e.g. false when the text is too long.
+        canEmoji (bool)           - show the emoji button.
         hasAttachment (bool)      - something waits to be sent with the text:
                                     send works also with an empty box.
         placeholderText, label (string) - label: shown below, e.g. "Too long".
 
     Signals:
         sendRequested(string text) - Markdown in rich mode.
-        attachRequested(), micRequested(), linkRequested()
+        attachRequested(), micRequested(), linkRequested(), emojiRequested()
         changed()                  - the text, the cursor or the focus moved
                                      (for @ suggestions).
 
@@ -40,6 +42,7 @@
         plainText()          - the text without formatting.
         setText(text), clear(), focusEditor()
         insertLink(url, text) - at the cursor, remembered by requestLink().
+        insertEmoji(glyph)   - at the cursor, remembered by requestEmoji().
         replaceBefore(count, text) - replaces the count characters before
                                the cursor (the "@na" being completed).
 */
@@ -58,6 +61,7 @@ Column {
     property bool canAttach
     property bool canRecord
     property bool canSend: true
+    property bool canEmoji
     property bool hasAttachment: false
     readonly property bool sendable: (hasText || hasAttachment) && canSend
     property string placeholderText
@@ -67,6 +71,7 @@ Column {
     signal attachRequested()
     signal micRequested()
     signal linkRequested()
+    signal emojiRequested()
     signal changed()
 
     function plainText() {
@@ -127,6 +132,19 @@ Column {
         editor.forceActiveFocus()
     }
 
+    function requestEmoji() {
+        commit()
+        editorState.emojiPosition = editor.cursorPosition
+        emojiRequested()
+    }
+
+    function insertEmoji(glyph) {
+        var at = Math.min(editorState.emojiPosition, editor.length)
+        insertPlain(at, glyph)
+        editor.cursorPosition = at + glyph.length
+        editor.forceActiveFocus()
+    }
+
     // Plain text to put in, escaped for the rich editor, which reads HTML
     function insertPlain(position, text) {
         editor.insert(position, rich ? text.replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -156,6 +174,7 @@ Column {
 
         property bool rich
         property int linkPosition
+        property int emojiPosition
         property int textLength
     }
 
@@ -171,18 +190,20 @@ Column {
     }
 
     // The formatting buttons, one after the other right above the text box;
-    // they shrink to fit a narrow screen.
+    // they shrink to fit a narrow screen. The emoji button comes last, and
+    // is alone in simple mode.
     Row {
         id: toolbar
 
-        readonly property real buttonSize: Math.min(Theme.itemSizeSmall, width / 6)
+        readonly property real buttonSize: Math.min(Theme.itemSizeSmall, width / (root.canEmoji ? 7 : 6))
 
         x: Theme.horizontalPageMargin - Theme.paddingSmall
         width: parent.width - 2 * x
-        height: editorState.rich ? buttonSize : 0
-        visible: editorState.rich
+        height: visible ? buttonSize : 0
+        visible: editorState.rich || root.canEmoji
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             text: helper.heading > 0 ? "H" + helper.heading : "H"
             bold: true
@@ -191,6 +212,7 @@ Column {
         }
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             text: "B"
             bold: true
@@ -199,6 +221,7 @@ Column {
         }
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             text: "I"
             italic: true
@@ -207,12 +230,14 @@ Column {
         }
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             iconSource: "image://theme/icon-m-link"
             onClicked: root.requestLink()
         }
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             text: "•"
             bold: true
@@ -221,10 +246,17 @@ Column {
         }
 
         FormatButton {
+            visible: editorState.rich
             width: toolbar.buttonSize
             text: "1."
             checked: helper.numberedList
             onClicked: helper.toggleNumberedList()
+        }
+        FormatButton {
+            visible: root.canEmoji
+            width: toolbar.buttonSize
+            emoji: "😀"
+            onClicked: root.requestEmoji()
         }
     }
 

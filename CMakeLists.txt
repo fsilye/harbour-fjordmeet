@@ -12,12 +12,13 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Passed by the RPM spec (-DAPP_VERSION=%{version})
 set(APP_VERSION "dev" CACHE STRING "Application version shown in the app")
 
-find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql Multimedia WebSockets LinguistTools REQUIRED)
+find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql Multimedia WebSockets Concurrent LinguistTools REQUIRED)
 include(FindPkgConfig)
 pkg_search_module(SAILFISH sailfishapp REQUIRED)
 pkg_search_module(SECRETS sailfishsecrets REQUIRED)
 pkg_search_module(KEEPALIVE keepalive REQUIRED)
 pkg_search_module(NOTIFICATIONS nemonotifications-qt5 REQUIRED)
+pkg_search_module(ZLIB zlib REQUIRED)
 
 add_executable(harbour-fjordmeet
     src/main.cpp
@@ -84,6 +85,8 @@ add_executable(harbour-fjordmeet
     src/store.h
     src/syncengine.cpp
     src/syncengine.h
+    src/twemoji.cpp
+    src/twemoji.h
     src/voicerecorder.cpp
     src/voicerecorder.h
 )
@@ -93,13 +96,14 @@ target_include_directories(harbour-fjordmeet PRIVATE
     ${SECRETS_INCLUDE_DIRS}
     ${KEEPALIVE_INCLUDE_DIRS}
     ${NOTIFICATIONS_INCLUDE_DIRS}
+    ${ZLIB_INCLUDE_DIRS}
 )
 target_compile_definitions(harbour-fjordmeet PRIVATE
     APP_VERSION="${APP_VERSION}"
     QT_NO_CAST_FROM_ASCII
 )
-target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql Qt5::Multimedia Qt5::WebSockets
-    ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS} ${KEEPALIVE_LDFLAGS} ${NOTIFICATIONS_LDFLAGS})
+target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql Qt5::Multimedia Qt5::WebSockets Qt5::Concurrent
+    ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS} ${KEEPALIVE_LDFLAGS} ${NOTIFICATIONS_LDFLAGS} ${ZLIB_LDFLAGS})
 
 # Translations: translations/harbour-fjordmeet-<lang>.ts -> .qm
 file(GLOB TsFiles "translations/*.ts")

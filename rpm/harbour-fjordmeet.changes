@@ -1,3 +1,16 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.12.1-1
+- Emoji as pictures, as in PixelFish: turn on "Emoji pictures" in
+  Settings and FjordMeet downloads the Twemoji pictures (about 6 MB) and the
+  emoji names, and shows emoji in messages, quotes, reactions and the
+  conversation list with them. Turning it off deletes them again. Nothing
+  of Twemoji is in the package.
+- While emoji are on, the text editor's toolbar has an emoji button (also
+  with the simple editor, then alone): it opens an emoji picker with
+  search in Norwegian and English, the recently used ones, and all emoji by
+  group.
+- About shows the credit for Twemoji (CC-BY 4.0) and the Unicode data when
+  they are downloaded.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.12-1
 - Incoming calls ring: the phone's VoIP ringtone and vibration (the
   profile's volume; silent and meeting respected) and a notification

@@ -4,6 +4,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../js/dates.js" as Dates
+import "../js/twemoji.js" as Twemoji
 
 // One message in a chat (mockup B): the day above the first message of a
 // day, system messages in the middle, the user's own messages on the right,
@@ -185,10 +186,13 @@ ListItem {
                             Label {
                                 id: quoteText
                                 width: parent.width
+                                textFormat: twemoji.installed && !model.parentDeleted ? Text.StyledText : Text.AutoText
                                 text: model.parentDeleted
                                       //: A reply to a message that has been deleted
                                       ? qsTr("Message deleted")
-                                      : model.parentText
+                                      : twemoji.installed
+                                        ? Twemoji.emojifyText(model.parentText, Math.round(font.pixelSize * 1.2), twemoji)
+                                        : model.parentText
                                 maximumLineCount: 2
                                 wrapMode: Text.Wrap
                                 elide: Text.ElideRight
@@ -326,7 +330,9 @@ ListItem {
                         text: model.deleted
                               //: A message that has been deleted
                               ? qsTr("Message deleted")
-                              : (model.system ? "" : model.text)
+                              : (model.system ? ""
+                                 : twemoji.installed ? Twemoji.emojify(model.text, Math.round(font.pixelSize * 1.2), twemoji)
+                                 : model.text)
                         font.italic: model.deleted
                         color: model.deleted ? Theme.secondaryColor : Theme.primaryColor
                         linkColor: Theme.highlightColor
@@ -367,7 +373,7 @@ ListItem {
             Repeater {
                 model: item.reactions
                 delegate: BackgroundItem {
-                    width: reaction.implicitWidth + 2 * Theme.paddingMedium
+                    width: reactionRow.width + 2 * Theme.paddingMedium
                     height: reaction.implicitHeight + Theme.paddingSmall
                     enabled: item.canWrite && item.feature("reactions")
                     // Tap a reaction to give it too, or take yours back
@@ -379,12 +385,22 @@ ListItem {
                         border.width: modelData.self ? 2 : 0
                         border.color: Theme.highlightColor
                     }
-                    Label {
-                        id: reaction
+                    Row {
+                        id: reactionRow
                         anchors.centerIn: parent
-                        text: modelData.emoji + " " + modelData.count
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                        color: modelData.self ? Theme.highlightColor : Theme.primaryColor
+                        spacing: Theme.paddingSmall
+                        EmojiCell {
+                            anchors.verticalCenter: parent.verticalCenter
+                            glyph: modelData.emoji
+                            size: Math.round(reaction.implicitHeight * 1.1)
+                        }
+                        Label {
+                            id: reaction
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.count
+                            font.pixelSize: Theme.fontSizeExtraSmall
+                            color: modelData.self ? Theme.highlightColor : Theme.primaryColor
+                        }
                     }
                 }
             }
@@ -407,10 +423,10 @@ ListItem {
                             item.chat.toggleReaction(item.messageId, modelData)
                             item.closeMenu()
                         }
-                        Label {
+                        EmojiCell {
                             anchors.centerIn: parent
-                            text: modelData
-                            font.pixelSize: Theme.fontSizeLarge
+                            glyph: modelData
+                            size: Theme.iconSizeMedium
                         }
                     }
                 }
