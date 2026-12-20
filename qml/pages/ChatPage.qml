@@ -15,6 +15,8 @@ Page {
 
     property string token
     property string displayName
+    // Found by shared items and search (0.10)
+    readonly property bool isChatPage: true
     property int testMessages: 0
     property bool readOnly: false
     // Opened by "Reply" in a notification: the keyboard comes up
@@ -239,6 +241,15 @@ Page {
         }
         // Marked unread: back to the list, so new messages do not mark it read again
         onMarkedUnread: pageStack.pop()
+        onMessageShown: {
+            page.actionError = ""
+            page.actionInfo = false
+            list.positionViewAtIndex(row, ListView.Center)
+            page.highlightId = page.seekId
+            highlightTimer.restart()
+        }
+        //: The message from search or shared items is not in the chat (deleted, expired or too old)
+        onMessageNotFound: page.showInfo(qsTr("Could not find the message in the chat"))
         onNewestArriving: page.wasAtNewest = page.atNewest()
         onNewestArrived: {
             if (count <= 0)
@@ -267,6 +278,52 @@ Page {
         enabled: page.testMessages === 0
         onClicked: page.openInfo()
     }
+    // 0.10: polls, search, forwarding and jumping to a message
+    property var highlightId: 0
+    property var seekId: 0
+    property bool moderator: false
+    function openPoll(pollId) {
+        pageStack.push(Qt.resolvedUrl("PollPage.qml"),
+                       { token: page.token, pollId: pollId, moderator: page.moderator, canVote: page.canWrite })
+    }
+    function openSearch() {
+        var search = pageStack.push(Qt.resolvedUrl("SearchPage.qml"),
+                                    { token: page.token, displayName: page.displayName })
+        search.chosen.connect(function(messageId) { page.showMessage(messageId) })
+    }
+    function showMessage(messageId) {
+        //: While the chat fetches older messages to show one from search or shared items
+        page.showInfo(qsTr("Finding the message…"))
+        page.seekId = messageId
+        chat.showMessage(messageId)
+    }
+    function forward(id) {
+        var path = chat.filePath(id)
+        var fileName = path !== "" ? path.split("/").pop() : ""
+        var forwardPage = pageStack.push(Qt.resolvedUrl("ForwardPage.qml"),
+                                         { text: chat.forwardText(id), filePath: path, fileName: fileName })
+        forwardPage.forwarded.connect(function(name) {
+            //: After forwarding; %1 is the conversation
+            page.showInfo(qsTr("Forwarded to %1").arg(name))
+        })
+    }
+    Timer {
+        id: highlightTimer
+        interval: 3000
+        onTriggered: page.highlightId = 0
+    }
+    Room {
+        // Only to know whether the user moderates (closing polls)
+        id: room
+        token: page.testMessages > 0 ? "" : page.token
+        onDataChanged: page.moderator = room.canModerate
+    }
+    Connections {
+        target: files
+        //: %1 is the HTTP status or the server's error
+        onForwardFailed: page.actionError = qsTr("Could not forward the file (%1)").arg(detail)
+    }
+
     function openInfo() {
         var info = pageStack.push(Qt.resolvedUrl("ConversationInfoPage.qml"),
                                   { token: page.token, displayName: page.displayName })
@@ -314,6 +371,9 @@ Page {
             onReplyRequested: page.reply(id)
             onEditRequested: page.edit(id)
             onPlayRequested: page.playVoice(file)
+            onPollRequested: page.openPoll(pollId)
+            onForwardRequested: page.forward(id)
+            marked: page.highlightId !== 0 && page.highlightId === model.messageId
             playingId: page.playingId
             playPosition: player.duration > 0 ? player.position / player.duration : 0
         }
@@ -330,6 +390,12 @@ Page {
                 //: Chat pulley: settings and participants of the conversation
                 text: qsTr("About the conversation")
                 onClicked: page.openInfo()
+            }
+            MenuItem {
+                visible: page.testMessages === 0
+                //: Chat pulley: search the messages of this conversation
+                text: qsTr("Search messages")
+                onClicked: page.openSearch()
             }
             MenuItem {
                 visible: page.testMessages === 0

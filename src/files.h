@@ -51,6 +51,9 @@ public:
     // localPath: a file on the phone (a path or a file:// URL)
     Q_INVOKABLE void upload(const QString &token, const QString &localPath,
                             const QString &caption = QString(), bool voiceMessage = false);
+    // Forwarding (0.10): shares a file the user can already reach (path in
+    // the user's files, as the message gives it) to another conversation
+    Q_INVOKABLE void forwardFile(const QString &token, const QString &path, const QString &caption = QString());
     Q_INVOKABLE void retryUpload();
     Q_INVOKABLE void dismissFailed();
 
@@ -65,6 +68,8 @@ signals:
     void saved(const QString &fileId, const QString &localPath);
     void uploadChanged();
     void uploaded(const QString &token);
+    void forwarded(const QString &token);
+    void forwardFailed(const QString &detail);
 
 private:
     enum Purpose { Open, Save, Fetch };

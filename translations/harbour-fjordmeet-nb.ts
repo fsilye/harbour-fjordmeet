@@ -216,133 +216,163 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="47"/>
+        <location filename="../qml/pages/ChatPage.qml" line="49"/>
         <source>Send a file</source>
         <extracomment>Title of the picker for a file to send</extracomment>
         <translation>Send en fil</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="99"/>
+        <location filename="../qml/pages/ChatPage.qml" line="101"/>
         <source>Could not download the file (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Kunne ikke laste ned filen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="104"/>
+        <location filename="../qml/pages/ChatPage.qml" line="106"/>
         <source>Saved in %1</source>
         <extracomment>After &quot;Save the file&quot;. %1 is the folder</extracomment>
         <translation>Lagret i %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="113"/>
+        <location filename="../qml/pages/ChatPage.qml" line="115"/>
         <source>Could not record (%1)</source>
         <extracomment>%1 is the recorder&apos;s error</extracomment>
         <translation>Kunne ikke ta opp (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="230"/>
+        <location filename="../qml/pages/ChatPage.qml" line="232"/>
         <source>Could not change the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke endret meldingen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="232"/>
+        <location filename="../qml/pages/ChatPage.qml" line="234"/>
         <source>Could not delete the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke slettet meldingen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="234"/>
+        <location filename="../qml/pages/ChatPage.qml" line="236"/>
         <source>Could not react (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke reagert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="236"/>
+        <location filename="../qml/pages/ChatPage.qml" line="238"/>
         <source>Could not mark as unread (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke markert som ulest (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="281"/>
+        <location filename="../qml/pages/ChatPage.qml" line="252"/>
+        <source>Could not find the message in the chat</source>
+        <extracomment>The message from search or shared items is not in the chat (deleted, expired or too old)</extracomment>
+        <translation>Fant ikke meldingen i chatten</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="296"/>
+        <source>Finding the message…</source>
+        <extracomment>While the chat fetches older messages to show one from search or shared items</extracomment>
+        <translation>Finner meldingen …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="307"/>
+        <source>Forwarded to %1</source>
+        <extracomment>After forwarding; %1 is the conversation</extracomment>
+        <translation>Videresendt til %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="324"/>
+        <source>Could not forward the file (%1)</source>
+        <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation>Kunne ikke videresende filen (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="338"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation>%1 meldinger · %2 b/s · tregeste %3 ms · %4 trege</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="286"/>
+        <location filename="../qml/pages/ChatPage.qml" line="343"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation>Uten nett · nye meldinger kommer når nettet er tilbake</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="290"/>
+        <location filename="../qml/pages/ChatPage.qml" line="347"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation>Oppdaterer …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="294"/>
+        <location filename="../qml/pages/ChatPage.qml" line="351"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation>Fikk ikke oppdatert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="325"/>
+        <location filename="../qml/pages/ChatPage.qml" line="385"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation>Start målingen på nytt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="331"/>
+        <location filename="../qml/pages/ChatPage.qml" line="391"/>
         <source>About the conversation</source>
         <extracomment>Chat pulley: settings and participants of the conversation</extracomment>
         <translation>Om samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="337"/>
+        <location filename="../qml/pages/ChatPage.qml" line="397"/>
+        <source>Search messages</source>
+        <extracomment>Chat pulley: search the messages of this conversation</extracomment>
+        <translation>Søk i meldinger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="403"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation>Åpne i nettleseren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="344"/>
+        <location filename="../qml/pages/ChatPage.qml" line="410"/>
         <source>Simple text editor</source>
         <extracomment>Chat pulley: back to the plain text field</extracomment>
         <translation>Enkel teksteditor</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="346"/>
+        <location filename="../qml/pages/ChatPage.qml" line="412"/>
         <source>Rich text editor</source>
         <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
         <translation>Rik teksteditor</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="352"/>
+        <location filename="../qml/pages/ChatPage.qml" line="418"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="370"/>
+        <location filename="../qml/pages/ChatPage.qml" line="436"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation>Starten på samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="380"/>
+        <location filename="../qml/pages/ChatPage.qml" line="446"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation>Fikk ikke hentet meldingene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="382"/>
+        <location filename="../qml/pages/ChatPage.qml" line="448"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation>Ingen meldinger ennå</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="425"/>
+        <location filename="../qml/pages/ChatPage.qml" line="491"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -351,49 +381,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="502"/>
+        <location filename="../qml/pages/ChatPage.qml" line="568"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation>Redigerer meldingen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="504"/>
+        <location filename="../qml/pages/ChatPage.qml" line="570"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation>Svar til %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="542"/>
+        <location filename="../qml/pages/ChatPage.qml" line="608"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation>Sender %1 (+%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="544"/>
+        <location filename="../qml/pages/ChatPage.qml" line="610"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation>Sender %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="546"/>
+        <location filename="../qml/pages/ChatPage.qml" line="612"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation>Ikke sendt: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="615"/>
+        <location filename="../qml/pages/ChatPage.qml" line="681"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation>Tar opp %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="635"/>
+        <location filename="../qml/pages/ChatPage.qml" line="701"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation>Skriv en melding</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="638"/>
+        <location filename="../qml/pages/ChatPage.qml" line="704"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation>For lang: %1 av %2 tegn</translation>
@@ -487,205 +517,265 @@
     </message>
     <message>
         <location filename="../qml/pages/ConversationInfoPage.qml" line="96"/>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="112"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="140"/>
         <source>That did not work (%1)</source>
         <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
         <translation>Det virket ikke (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="125"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="116"/>
+        <source>Pictures and videos</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Bilder og video</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="118"/>
+        <source>Files</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Filer</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="120"/>
+        <source>Voice messages</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Talemeldinger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="122"/>
+        <source>Audio</source>
+        <extracomment>Shared in a conversation: a kind (music and other sound files)</extracomment>
+        <translation>Lyd</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="124"/>
+        <source>Polls</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Avstemninger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="126"/>
+        <source>Call recordings</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Opptak av samtaler</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="128"/>
+        <source>Places</source>
+        <extracomment>Shared in a conversation: a kind</extracomment>
+        <translation>Steder</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="130"/>
+        <source>Cards</source>
+        <extracomment>Shared in a conversation: a kind (cards from a task board)</extracomment>
+        <translation>Kort</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="133"/>
+        <source>Other</source>
+        <extracomment>Shared in a conversation: everything else</extracomment>
+        <translation>Annet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="153"/>
         <source>Delete conversation</source>
         <extracomment>About a conversation: delete it for everybody</extracomment>
         <translation>Slett samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="128"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="156"/>
         <source>Deleting the conversation</source>
         <extracomment>Remorse while deleting a conversation</extracomment>
         <translation>Sletter samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="134"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="162"/>
         <source>Leave conversation</source>
         <extracomment>About a conversation</extracomment>
         <translation>Forlat samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="137"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="165"/>
         <source>Leaving the conversation</source>
         <extracomment>Remorse while leaving a conversation</extracomment>
         <translation>Forlater samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="144"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="172"/>
         <source>Unarchive</source>
         <extracomment>About a conversation: back among the others</extracomment>
         <translation>Hent fra arkivet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="146"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="174"/>
         <source>Archive</source>
         <extracomment>About a conversation: hide it from the list, kept under Archived</extracomment>
         <translation>Arkiver</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="152"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="180"/>
         <source>Change the description</source>
         <extracomment>About a conversation</extracomment>
         <translation>Endre beskrivelsen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="153"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="181"/>
         <source>Description</source>
         <translation>Beskrivelse</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="155"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="183"/>
         <source>What the conversation is about</source>
         <extracomment>Text field label</extracomment>
         <translation>Hva samtalen handler om</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="161"/>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="162"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="189"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="190"/>
         <source>Rename</source>
         <extracomment>About a conversation: rename it</extracomment>
         <translation>Gi nytt navn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="164"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="192"/>
         <source>Name of the conversation</source>
         <extracomment>Text field label</extracomment>
         <translation>Navn på samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="206"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="234"/>
         <source>Notifications</source>
         <extracomment>About a conversation: which messages notify</extracomment>
         <translation>Varsler</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="216"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="244"/>
         <source>All messages</source>
         <extracomment>Notifications for every message</extracomment>
         <translation>Alle meldinger</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="218"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="246"/>
         <source>Only mentions</source>
         <extracomment>Notifications only when you are mentioned</extracomment>
         <translation>Bare omtaler</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="220"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="248"/>
         <source>Off</source>
         <extracomment>No notifications for messages</extracomment>
         <translation>Av</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="227"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="255"/>
         <source>Notify about calls</source>
         <extracomment>About a conversation: notify when a call starts</extracomment>
         <translation>Varsle om samtaler</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="236"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="264"/>
         <source>Favorite</source>
         <extracomment>About a conversation: at the top of the list</extracomment>
         <translation>Favoritt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="246"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="274"/>
         <source>Lobby</source>
         <extracomment>About a conversation: only moderators get in until it is turned off</extracomment>
         <translation>Lobby</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="248"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="276"/>
         <source>Only moderators can take part; the others wait</source>
         <extracomment>Below the lobby switch</extracomment>
         <translation>Bare moderatorer kan delta; de andre venter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="257"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="285"/>
         <source>Allow guests</source>
         <extracomment>About a conversation: people without an account may join by the link</extracomment>
         <translation>Tillat gjester</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="259"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="287"/>
         <source>Anyone with the link can join, also without an account</source>
         <extracomment>Below the guests switch</extracomment>
         <translation>Alle med lenken kan bli med, også uten konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="268"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="296"/>
         <source>Open conversation</source>
         <extracomment>About a conversation: who finds it among open conversations</extracomment>
         <translation>Åpen samtale</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="272"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="300"/>
         <source>No, by invitation</source>
         <extracomment>Open conversation: only those added can join</extracomment>
         <translation>Nei, bare inviterte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="274"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="302"/>
         <source>For users on the server</source>
         <extracomment>Open conversation: users on the server find and join it</extracomment>
         <translation>For brukere på serveren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="276"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="304"/>
         <source>For everyone, also guest accounts</source>
         <extracomment>Open conversation: also guest accounts find it</extracomment>
         <translation>For alle, også gjestekontoer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="291"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="319"/>
         <source>Copy the link</source>
         <extracomment>About a conversation: copy its web address</extracomment>
         <translation>Kopier lenken</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="299"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="327"/>
+        <source>Shared in the conversation</source>
+        <extracomment>About a conversation: pictures, files, polls … shared in it</extracomment>
+        <translation>Delt i samtalen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="374"/>
         <source>Participants (%1)</source>
         <extracomment>About a conversation: %1 is how many</extracomment>
         <translation>Deltakere (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="310"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="385"/>
         <source>+ Add participant</source>
         <extracomment>About a conversation</extracomment>
         <translation>+ Legg til deltaker</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="345"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="420"/>
         <source>%1 (you)</source>
         <extracomment>The user in the participant list. %1 is their name</extracomment>
         <translation>%1 (deg)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="368"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="443"/>
         <source>Make moderator</source>
         <extracomment>Participant menu</extracomment>
         <translation>Gjør til moderator</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="374"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="449"/>
         <source>Remove as moderator</source>
         <extracomment>Participant menu</extracomment>
         <translation>Fjern som moderator</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="379"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="454"/>
         <source>Remove from the conversation</source>
         <extracomment>Participant menu: take them out of the conversation</extracomment>
         <translation>Fjern fra samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationInfoPage.qml" line="380"/>
+        <location filename="../qml/pages/ConversationInfoPage.qml" line="455"/>
         <source>Removing</source>
         <translation>Fjerner</translation>
     </message>
@@ -967,6 +1057,15 @@ Section of the conversation list after the favourites</extracomment>
     </message>
 </context>
 <context>
+    <name>ForwardPage</name>
+    <message>
+        <location filename="../qml/pages/ForwardPage.qml" line="40"/>
+        <source>Forward to</source>
+        <extracomment>Title when forwarding a message: choose where it goes</extracomment>
+        <translation>Videresend til</translation>
+    </message>
+</context>
+<context>
     <name>LinkDialog</name>
     <message>
         <location filename="../qml/pages/LinkDialog.qml" line="24"/>
@@ -1049,8 +1148,8 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>MessageItem</name>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="182"/>
-        <location filename="../qml/pages/MessageItem.qml" line="292"/>
+        <location filename="../qml/pages/MessageItem.qml" line="190"/>
+        <location filename="../qml/pages/MessageItem.qml" line="328"/>
         <source>Message deleted</source>
         <extracomment>A reply to a message that has been deleted
 ----------
@@ -1058,73 +1157,85 @@ A message that has been deleted</extracomment>
         <translation>Meldingen er slettet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="248"/>
+        <location filename="../qml/pages/MessageItem.qml" line="256"/>
         <source>Downloading %1 %</source>
         <extracomment>While a file downloads. %1 is the per cent done</extracomment>
         <translation>Laster ned %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="307"/>
+        <location filename="../qml/pages/MessageItem.qml" line="286"/>
+        <source>Poll · tap to vote or see the results</source>
+        <extracomment>Under a poll in the chat</extracomment>
+        <translation>Avstemning · trykk for å stemme eller se resultatet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="343"/>
         <source>edited</source>
         <extracomment>After the time of a message that has been changed</extracomment>
         <translation>redigert</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="311"/>
+        <location filename="../qml/pages/MessageItem.qml" line="347"/>
         <source>Not sent</source>
         <extracomment>A message the server refused; long press to try again</extracomment>
         <translation>Ikke sendt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="385"/>
+        <location filename="../qml/pages/MessageItem.qml" line="421"/>
         <source>Reply</source>
         <extracomment>Message menu: answer this message with a quote</extracomment>
         <translation>Svar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="391"/>
+        <location filename="../qml/pages/MessageItem.qml" line="427"/>
         <source>Copy</source>
         <extracomment>Message menu: copy the text</extracomment>
         <translation>Kopier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="397"/>
+        <location filename="../qml/pages/MessageItem.qml" line="434"/>
+        <source>Forward</source>
+        <extracomment>Message menu: send this message or file on to another conversation</extracomment>
+        <translation>Videresend</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="440"/>
         <source>Save the file</source>
         <extracomment>Message menu: download the shared file to Downloads/FjordMeet</extracomment>
         <translation>Lagre filen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="404"/>
+        <location filename="../qml/pages/MessageItem.qml" line="447"/>
         <source>Edit</source>
         <extracomment>Message menu: change your own message</extracomment>
         <translation>Rediger</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="410"/>
+        <location filename="../qml/pages/MessageItem.qml" line="453"/>
         <source>Mark as unread</source>
         <extracomment>Message menu: mark this message and the ones after it as unread, and go back to the list</extracomment>
         <translation>Marker som ulest</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="416"/>
+        <location filename="../qml/pages/MessageItem.qml" line="459"/>
         <source>Try again</source>
         <extracomment>Message menu: send a refused message again</extracomment>
         <translation>Prøv igjen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="422"/>
+        <location filename="../qml/pages/MessageItem.qml" line="465"/>
         <source>Do not send</source>
         <extracomment>Message menu: take a message out of the outbox</extracomment>
         <translation>Ikke send</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="428"/>
+        <location filename="../qml/pages/MessageItem.qml" line="471"/>
         <source>Delete</source>
         <extracomment>Message menu: delete your own message</extracomment>
         <translation>Slett</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="433"/>
+        <location filename="../qml/pages/MessageItem.qml" line="476"/>
         <source>Deleting</source>
         <extracomment>Remorse before deleting a message</extracomment>
         <translation>Sletter</translation>
@@ -1224,6 +1335,126 @@ New conversation page</extracomment>
         <source>No open conversations</source>
         <extracomment>No open conversations on the server</extracomment>
         <translation>Ingen åpne samtaler</translation>
+    </message>
+</context>
+<context>
+    <name>PollPage</name>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="59"/>
+        <source>Close the poll</source>
+        <extracomment>Poll pulley: end the poll, after which nobody can vote</extracomment>
+        <translation>Avslutt avstemningen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="62"/>
+        <source>Closing the poll</source>
+        <extracomment>Remorse before closing a poll</extracomment>
+        <translation>Avslutter avstemningen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="67"/>
+        <source>Update</source>
+        <extracomment>Fetch the poll again</extracomment>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="81"/>
+        <source>Poll</source>
+        <extracomment>Poll page title</extracomment>
+        <translation>Avstemning</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="86"/>
+        <source>By %1</source>
+        <extracomment>Below the poll title: who made it</extracomment>
+        <translation>Av %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="88"/>
+        <source>Closed</source>
+        <extracomment>Below the poll title</extracomment>
+        <translation>Avsluttet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="123"/>
+        <source>Choose one answer</source>
+        <extracomment>Poll: how to vote</extracomment>
+        <translation>Velg ett svar</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/PollPage.qml" line="126"/>
+        <source>Choose up to %n answer(s)</source>
+        <extracomment>Poll: how to vote; %n is the most answers allowed</extracomment>
+        <translation>
+            <numerusform>Velg opptil %n svar</numerusform>
+            <numerusform>Velg opptil %n svar</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="128"/>
+        <source>Choose one or more answers</source>
+        <extracomment>Poll: how to vote</extracomment>
+        <translation>Velg ett eller flere svar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="132"/>
+        <source>You have voted. The results are shown when the poll is closed.</source>
+        <extracomment>Poll with hidden results, after voting</extracomment>
+        <translation>Du har stemt. Resultatet vises når avstemningen er avsluttet.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/PollPage.qml" line="194"/>
+        <source>%n vote(s)</source>
+        <extracomment>Poll: how many have voted</extracomment>
+        <translation>
+            <numerusform>%n stemme</numerusform>
+            <numerusform>%n stemmer</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="204"/>
+        <source>Vote</source>
+        <extracomment>Poll: send the chosen answers</extracomment>
+        <translation>Stem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PollPage.qml" line="214"/>
+        <source>That did not work (%1)</source>
+        <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation>Det virket ikke (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>SearchPage</name>
+    <message>
+        <location filename="../qml/pages/SearchPage.qml" line="37"/>
+        <source>Search messages</source>
+        <extracomment>Title of the message search page</extracomment>
+        <translation>Søk i meldinger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SearchPage.qml" line="43"/>
+        <source>Search</source>
+        <extracomment>Placeholder of the message search field</extracomment>
+        <translation>Søk</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SearchPage.qml" line="56"/>
+        <source>Only messages on the phone are searched (%1)</source>
+        <extracomment>The server&apos;s search failed; %1 is why</extracomment>
+        <translation>Søker bare i meldingene på telefonen (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SearchPage.qml" line="106"/>
+        <source>More results</source>
+        <extracomment>Message search: fetch more results from the server</extracomment>
+        <translation>Flere treff</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SearchPage.qml" line="114"/>
+        <source>No messages found</source>
+        <extracomment>Message search found nothing</extracomment>
+        <translation>Fant ingen meldinger</translation>
     </message>
 </context>
 <context>
@@ -1413,6 +1644,39 @@ Settings: notifications for new messages and calls</extracomment>
         <source>Open FjordMeet and log in to your server first</source>
         <extracomment>Something was shared to the app before logging in</extracomment>
         <translation>Åpne FjordMeet og logg inn på serveren din først</translation>
+    </message>
+</context>
+<context>
+    <name>SharedItemsPage</name>
+    <message>
+        <location filename="../qml/pages/SharedItemsPage.qml" line="60"/>
+        <source>Could not open the file (%1)</source>
+        <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation>Kunne ikke åpne filen (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharedItemsPage.qml" line="97"/>
+        <source>Show in the chat</source>
+        <extracomment>Shared items: go to the message in the chat</extracomment>
+        <translation>Vis i chatten</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharedItemsPage.qml" line="103"/>
+        <source>Save the file</source>
+        <extracomment>Download the shared file to Downloads/FjordMeet</extracomment>
+        <translation>Lagre filen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharedItemsPage.qml" line="210"/>
+        <source>Could not fetch what is shared</source>
+        <extracomment>Shared items could not be fetched</extracomment>
+        <translation>Kunne ikke hente det som er delt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SharedItemsPage.qml" line="212"/>
+        <source>Nothing shared yet</source>
+        <extracomment>Nothing of this kind has been shared</extracomment>
+        <translation>Ingenting delt ennå</translation>
     </message>
 </context>
 <context>

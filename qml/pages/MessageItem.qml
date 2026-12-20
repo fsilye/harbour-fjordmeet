@@ -21,7 +21,11 @@ ListItem {
     signal replyRequested(var id)
     signal editRequested(var id)
     signal playRequested(var file)
+    signal pollRequested(int pollId)
+    signal forwardRequested(var id)
     property bool canWrite: true
+    // Found by search or shared items (0.10): shown for a moment
+    property bool marked: false
     // The voice message playing on the chat page, and how far (0..1)
     property string playingId
     property real playPosition
@@ -29,6 +33,7 @@ ListItem {
     readonly property var file: model.file
     readonly property bool hasPicture: model.hasFile && !model.voice && file.preview === true
                                        && (file.mime.indexOf("image/") === 0 || file.mime.indexOf("video/") === 0)
+    readonly property bool hasPoll: model.poll !== undefined && model.poll.id > 0 && !model.deleted
     readonly property bool hasCard: model.hasFile && !hasPicture && !model.voice && !model.deleted
     readonly property real pictureWidth: Math.min(maxBubble - 2 * pad, width * 0.7)
     readonly property real pictureHeight: file.width > 0 && file.height > 0
@@ -123,13 +128,16 @@ ListItem {
                                          quote.visible ? quote.implicitWidth : 0,
                                          picture.visible ? item.pictureWidth : 0,
                                          card.visible ? card.implicitWidth : 0,
+                                         pollCard.visible ? pollCard.implicitWidth : 0,
                                          voice.visible ? voice.implicitWidth : 0,
                                          messageText.visible ? messageText.implicitWidth : 0,
                                          foot.implicitWidth) + 2 * item.pad)
                 height: inner.height + 2 * item.pad
                 radius: Theme.paddingMedium
-                color: model.mine ? Theme.rgba(Theme.highlightBackgroundColor, 0.25)
-                                  : Theme.rgba(Theme.primaryColor, 0.08)
+                color: item.marked ? Theme.rgba(Theme.highlightBackgroundColor, 0.6)
+                                   : model.mine ? Theme.rgba(Theme.highlightBackgroundColor, 0.25)
+                                                : Theme.rgba(Theme.primaryColor, 0.08)
+                Behavior on color { ColorAnimation { duration: 300 } }
 
                 Column {
                     id: inner
@@ -254,6 +262,34 @@ ListItem {
                         }
                     }
 
+                    // A poll (0.10): tap to vote or see the results
+                    BackgroundItem {
+                        id: pollCard
+                        visible: item.hasPoll
+                        readonly property real implicitWidth: Math.max(pollName.implicitWidth, pollHint.implicitWidth) + Theme.paddingMedium
+                        width: parent.width
+                        height: visible ? pollColumn.height + Theme.paddingSmall : 0
+                        onClicked: item.pollRequested(model.poll.id)
+                        Column {
+                            id: pollColumn
+                            width: parent.width
+                            Label {
+                                id: pollName
+                                width: parent.width
+                                text: "📊 " + (item.hasPoll ? model.poll.name : "")
+                                wrapMode: Text.Wrap
+                                color: Theme.highlightColor
+                            }
+                            Label {
+                                id: pollHint
+                                //: Under a poll in the chat
+                                text: qsTr("Poll · tap to vote or see the results")
+                                font.pixelSize: Theme.fontSizeExtraSmall
+                                color: Theme.secondaryColor
+                            }
+                        }
+                    }
+
                     // A voice message: play and pause on the chat page's player
                     Row {
                         id: voice
@@ -283,7 +319,7 @@ ListItem {
 
                     Label {
                         id: messageText
-                        visible: !(model.fileOnly && !model.deleted)
+                        visible: !(model.fileOnly && !model.deleted) && !item.hasPoll
                         width: parent.width
                         wrapMode: Text.Wrap
                         textFormat: model.deleted ? Text.PlainText : Text.StyledText
@@ -390,6 +426,13 @@ ListItem {
                 //: Message menu: copy the text
                 text: qsTr("Copy")
                 onClicked: Clipboard.text = item.chat.plainText(item.messageId)
+            }
+            MenuItem {
+                visible: item.sent && !model.deleted && !model.system && !model.voice && !item.hasPoll
+                         && item.canWrite
+                //: Message menu: send this message or file on to another conversation
+                text: qsTr("Forward")
+                onClicked: item.forwardRequested(item.messageId)
             }
             MenuItem {
                 visible: item.sent && model.hasFile

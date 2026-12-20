@@ -79,7 +79,8 @@ public:
         HasFileRole,       // shares a file: not editable here
         FileRole,          // {id, name, path, mime, size, preview, width, height, link} or empty
         VoiceRole,         // a voice message
-        FileOnlyRole       // the text is only the file: show the file, not its name as text
+        FileOnlyRole,      // the text is only the file: show the file, not its name as text
+        PollRole           // {id, name} of a poll (0.10), or empty
     };
 
     explicit ChatModel(QObject *parent = nullptr);
@@ -129,6 +130,16 @@ public:
     Q_INVOKABLE QString editableText(qint64 id) const;
     // For the quote above the input field
     Q_INVOKABLE QString actorName(qint64 id) const;
+    // The text to send when forwarding (0.10): like editableText, with a
+    // shared file left as its name
+    Q_INVOKABLE QString forwardText(qint64 id) const;
+    // The shared file's path in the user's files, for forwarding; empty if none
+    Q_INVOKABLE QString filePath(qint64 id) const;
+    // Brings a message into the model (0.10, from search and shared items):
+    // pages back until it is there, then emits messageShown(row). Gives up
+    // with messageNotFound() at the beginning of the conversation.
+    Q_INVOKABLE void showMessage(qint64 id);
+    Q_INVOKABLE int rowOf(qint64 id) const { return findRow(id); }
 
 signals:
     void tokenChanged();
@@ -146,6 +157,8 @@ signals:
     // action: "edit", "delete", "reaction" or "unread"; detail: HTTP status or network error
     void actionFailed(const QString &action, const QString &detail);
     void markedUnread();
+    void messageShown(int row);
+    void messageNotFound();
 
 private:
     struct Row {
@@ -170,6 +183,7 @@ private:
         QVariantMap file;
         bool voice = false;
         bool fileOnly = false;
+        QVariantMap poll;
         mutable QString html;
         mutable bool htmlReady = false;
     };
@@ -215,6 +229,9 @@ private:
     qint64 m_lastCommonRead = 0;
     QElapsedTimer m_refreshed;   // since the newest messages were last fetched
     qint64 m_pendingSeq = 0;
+    qint64 m_seeking = 0;     // showMessage() is paging back to this message
+    int m_seekPages = 0;
+    void continueSeek();
 };
 
 #endif

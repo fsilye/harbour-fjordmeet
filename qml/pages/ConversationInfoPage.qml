@@ -8,7 +8,7 @@ import FjordMeet 1.0
 // About a conversation (mockup E): its description, notifications,
 // favourite, the participants and their roles. Pulley: rename, description,
 // lobby, guests, open conversation, archive, leave, delete.
-// What is shared in the conversation comes in 0.10.
+// What is shared in the conversation, by kind (0.10).
 Page {
     id: page
 
@@ -103,6 +103,34 @@ Page {
             if (list)
                 pageStack.pop(list)
         }
+    }
+
+    // The overview of what is shared (0.10)
+    SharedItemsModel {
+        id: shared
+        token: page.token
+    }
+    function sharedTitle(kind) {
+        switch (kind) {
+        //: Shared in a conversation: a kind
+        case "media": return qsTr("Pictures and videos")
+        //: Shared in a conversation: a kind
+        case "file": return qsTr("Files")
+        //: Shared in a conversation: a kind
+        case "voice": return qsTr("Voice messages")
+        //: Shared in a conversation: a kind (music and other sound files)
+        case "audio": return qsTr("Audio")
+        //: Shared in a conversation: a kind
+        case "poll": return qsTr("Polls")
+        //: Shared in a conversation: a kind
+        case "recording": return qsTr("Call recordings")
+        //: Shared in a conversation: a kind
+        case "location": return qsTr("Places")
+        //: Shared in a conversation: a kind (cards from a task board)
+        case "deckcard": return qsTr("Cards")
+        }
+        //: Shared in a conversation: everything else
+        return qsTr("Other")
     }
 
     ParticipantsModel {
@@ -291,6 +319,53 @@ Page {
                     text: qsTr("Copy the link")
                     color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                 }
+            }
+
+            SectionHeader {
+                visible: shared.types.length > 0
+                //: About a conversation: pictures, files, polls … shared in it
+                text: qsTr("Shared in the conversation")
+            }
+
+            Flow {
+                visible: shared.types.length > 0
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                spacing: Theme.paddingMedium
+                Repeater {
+                    model: shared.types
+                    BackgroundItem {
+                        id: box
+                        width: boxLabel.implicitWidth + 2 * Theme.paddingLarge
+                        height: Theme.itemSizeSmall
+                        onClicked: pageStack.push(Qt.resolvedUrl("SharedItemsPage.qml"), {
+                            token: page.token, objectType: modelData,
+                            title: page.sharedTitle(modelData), moderator: page.moderator
+                        })
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: Theme.paddingMedium
+                            color: "transparent"
+                            border.width: 1
+                            border.color: Theme.rgba(Theme.highlightColor, 0.5)
+                        }
+                        Label {
+                            id: boxLabel
+                            anchors.centerIn: parent
+                            readonly property int n: shared.typeCounts[modelData] || 0
+                            text: page.sharedTitle(modelData) + " · "
+                                  + (n >= shared.overviewLimit ? n + "+" : n)
+                            font.pixelSize: Theme.fontSizeSmall
+                            color: box.highlighted ? Theme.highlightColor : Theme.primaryColor
+                        }
+                    }
+                }
+            }
+
+            Item {
+                visible: shared.types.length > 0
+                width: 1
+                height: Theme.paddingMedium
             }
 
             SectionHeader {

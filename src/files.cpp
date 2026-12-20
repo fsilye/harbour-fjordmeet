@@ -4,6 +4,7 @@
 #include "files.h"
 #include "filenames.h"
 #include "account.h"
+#include "ocs.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -347,6 +348,34 @@ void Files::share()
             uploadDone();
         } else {
             uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
+        }
+    });
+}
+
+void Files::forwardFile(const QString &token, const QString &path, const QString &caption)
+{
+    if (token.isEmpty() || path.isEmpty())
+        return;
+    QVariantMap params;
+    params.insert(QStringLiteral("shareType"), 10);
+    params.insert(QStringLiteral("shareWith"), token);
+    params.insert(QStringLiteral("path"), path.startsWith(QLatin1Char('/')) ? path : QLatin1Char('/') + path);
+    params.insert(QStringLiteral("referenceId"), QString::fromLatin1(QCryptographicHash::hash(
+            QUuid::createUuid().toByteArray(), QCryptographicHash::Sha256).toHex()));
+    if (!caption.trimmed().isEmpty()) {
+        QJsonObject meta;
+        meta.insert(QStringLiteral("caption"), caption.trimmed());
+        params.insert(QStringLiteral("talkMetaData"),
+                      QString::fromUtf8(QJsonDocument(meta).toJson(QJsonDocument::Compact)));
+    }
+    Ocs::send(this, "POST", QStringLiteral("/ocs/v2.php/apps/files_sharing/api/v1/shares"), params,
+              [this, token, path](int status, const QJsonValue &, const QString &detail) {
+        if (Ocs::ok(status)) {
+            qCInfo(lcFiles) << "forwarded" << path << "to" << token;
+            emit forwarded(token);
+        } else {
+            qCInfo(lcFiles) << "forwarding" << path << "failed" << status << detail;
+            emit forwardFailed(detail);
         }
     });
 }

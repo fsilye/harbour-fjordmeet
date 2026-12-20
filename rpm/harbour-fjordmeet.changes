@@ -1,3 +1,15 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.10-1
+- Polls: a poll in the chat opens its page, to vote (one or more answers)
+  and see the results; whoever made it, and moderators, can close it.
+- Shared in the conversation (About the conversation): pictures and videos,
+  files, voice messages, polls and more, by kind; tap to open, or show the
+  message in the chat. Talk keeps no list of links, so there is none.
+- Search messages (chat pulley): the messages on the phone at once, also
+  offline, then the server's search for older ones. Tapping a result shows
+  the message in the chat, fetching older messages as needed.
+- Forward (message menu): text goes to the chosen conversation through the
+  outbox; a file is shared again, with its caption.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.9.1-1
 - The login is kept: when the stored password could not be read at start
   (the keyring is locked until the phone is unlocked after a restart, and

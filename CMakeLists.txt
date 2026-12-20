@@ -45,17 +45,25 @@ add_executable(harbour-fjordmeet
     src/ocs.cpp
     src/ocsform.cpp
     src/ocs.h
+    src/messagesearchmodel.cpp
+    src/messagesearchmodel.h
     src/openconversationsmodel.cpp
     src/openconversationsmodel.h
     src/participantsmodel.cpp
     src/participantsmodel.h
     src/peoplemodel.cpp
+    src/poll.cpp
+    src/poll.h
     src/peoplemodel.h
     src/notifier.h
     src/outbox.cpp
     src/outbox.h
     src/richtexthelper.cpp
     src/room.cpp
+    src/sharedformat.cpp
+    src/sharedformat.h
+    src/shareditemsmodel.cpp
+    src/shareditemsmodel.h
     src/room.h
     src/richtexthelper.h
     src/secretstore.cpp

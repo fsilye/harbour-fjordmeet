@@ -22,6 +22,7 @@ Q_LOGGING_CATEGORY(lcChat, "fjordmeet.chat", QtInfoMsg)
 namespace {
 const int PageSize = 100;            // messages per request (Talk allows up to 200)
 const qint64 GroupSeconds = 5 * 60;  // messages closer than this from one writer are grouped
+const int MaxSeekPages = 30;         // showMessage() pages back at most 3000 messages
 const QString MetaBeginning = QStringLiteral("beginning:");   // + token: id of the first message
 const int PollSeconds = 30;          // the server answers within this, with 304 if nothing came
 const int PollGuardMs = (PollSeconds + 15) * 1000;
@@ -312,6 +313,11 @@ ChatModel::Row ChatModel::makeRow(const QJsonObject &message) const
     const QJsonObject parameters = message.value(QStringLiteral("messageParameters")).toObject();
     for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
         const QJsonObject p = it.value().toObject();
+        if (str(p, "type") == QStringLiteral("talk-poll") && row.poll.isEmpty()) {
+            row.poll.insert(QStringLiteral("id"), p.value(QStringLiteral("id")).toVariant().toInt());
+            row.poll.insert(QStringLiteral("name"), str(p, "name"));
+            continue;
+        }
         if (str(p, "type") != QStringLiteral("file"))
             continue;
         row.hasFile = true;
@@ -412,6 +418,7 @@ QVariant ChatModel::data(const QModelIndex &index, int role) const
     case FileRole: return row.file;
     case VoiceRole: return row.voice;
     case FileOnlyRole: return row.fileOnly;
+    case PollRole: return row.poll;
     case ReadStatusRole:
         if (!row.mine || row.system || row.pending || m_testMessages > 0)
             return 0;
@@ -449,6 +456,7 @@ QHash<int, QByteArray> ChatModel::roleNames() const
         { FileRole, "file" },
         { VoiceRole, "voice" },
         { FileOnlyRole, "fileOnly" },
+        { PollRole, "poll" },
     };
 }
 
@@ -667,6 +675,8 @@ void ChatModel::request(bool older)
             setError(ServerError, QString::number(status));
         }
         emit loadingChanged();
+        if (m_seeking > 0)
+            QTimer::singleShot(0, this, [this]() { continueSeek(); });
         // After the newest messages: listen for what comes next
         if (!older) {
             if (status == 200 || status == 304) {
@@ -913,6 +923,69 @@ QString ChatModel::editableText(qint64 id) const
         text.replace(QLatin1Char('{') + it.key() + QLatin1Char('}'), replacement);
     }
     return text;
+}
+
+QString ChatModel::forwardText(qint64 id) const
+{
+    const int row = findRow(id);
+    if (row < 0 || m_rows.at(row).fileOnly)
+        return QString();   // a file alone goes as the file itself
+    const QJsonObject &message = m_rows.at(row).json;
+    QString text = str(message, "message");
+    const QJsonObject parameters = message.value(QStringLiteral("messageParameters")).toObject();
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        const QJsonObject p = it.value().toObject();
+        QString replacement = str(p, "name");
+        // A forwarded mention names the person without calling them
+        if (it.key().startsWith(QStringLiteral("mention")))
+            replacement = QLatin1Char('@') + replacement;
+        text.replace(QLatin1Char('{') + it.key() + QLatin1Char('}'), replacement);
+    }
+    return text.trimmed();
+}
+
+QString ChatModel::filePath(qint64 id) const
+{
+    const int row = findRow(id);
+    return row < 0 ? QString() : m_rows.at(row).file.value(QStringLiteral("path")).toString();
+}
+
+void ChatModel::showMessage(qint64 id)
+{
+    if (id <= 0)
+        return;
+    m_seeking = id;
+    m_seekPages = 0;
+    continueSeek();
+}
+
+void ChatModel::continueSeek()
+{
+    if (m_seeking <= 0)
+        return;
+    const int row = findRow(m_seeking);
+    if (row >= 0) {
+        m_seeking = 0;
+        emit messageShown(row);
+        return;
+    }
+    if (m_atBeginning || m_testMessages > 0 || m_seekPages >= MaxSeekPages || m_error != NoError
+            || m_rows.isEmpty() || (m_rows.last().id < m_seeking && newestId() >= m_seeking)) {
+        // Not here (hidden, deleted or expired), or the network failed
+        qCInfo(lcChat) << m_token << "message" << m_seeking << "not found";
+        m_seeking = 0;
+        emit messageNotFound();
+        return;
+    }
+    if (m_reply)
+        return;   // continues when this request is done
+    ++m_seekPages;
+    request(true);
+    if (!m_reply) {
+        // Not logged in: nothing will come
+        m_seeking = 0;
+        emit messageNotFound();
+    }
 }
 
 // Made-up messages of every kind, oldest first in time, for measuring how
