@@ -20,7 +20,7 @@ Q_LOGGING_CATEGORY(lcStore, "fjordmeet.store", QtInfoMsg)
 
 namespace {
 const QString Connection = QStringLiteral("fjordmeet");
-const int SchemaVersion = 2;   // 1: conversations; 2: messages
+const int SchemaVersion = 3;   // 1: conversations; 2: messages; 3: outbox
 
 QSqlDatabase db()
 {
@@ -143,6 +143,7 @@ bool Store::migrate()
         return true;
     if (version > SchemaVersion) {
         // Made by a newer FjordMeet: start afresh rather than guess
+        exec(QStringLiteral("DROP TABLE IF EXISTS outbox"));
         exec(QStringLiteral("DROP TABLE IF EXISTS messages"));
         exec(QStringLiteral("DROP TABLE IF EXISTS conversations"));
         exec(QStringLiteral("DROP TABLE IF EXISTS meta"));
@@ -161,6 +162,11 @@ bool Store::migrate()
         && exec(QStringLiteral(
             "CREATE TABLE IF NOT EXISTS messages ("
             " token TEXT, id INTEGER, timestamp INTEGER, json TEXT, PRIMARY KEY (token, id))"))
+        && exec(QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS outbox ("
+            " reference_id TEXT PRIMARY KEY, token TEXT, text TEXT, reply_to INTEGER,"
+            " parent_actor TEXT, parent_text TEXT, created INTEGER, failed INTEGER,"
+            " attempts INTEGER, error TEXT)"))
         && exec(QStringLiteral("PRAGMA user_version = %1").arg(SchemaVersion));
     if (ok)
         database.commit();
@@ -263,6 +269,7 @@ void Store::saveConversations(const QJsonArray &rooms, const QString &me)
     }
     // The messages of conversations the user has left
     exec(QStringLiteral("DELETE FROM messages WHERE token NOT IN (SELECT token FROM conversations)"));
+    exec(QStringLiteral("DELETE FROM outbox WHERE token NOT IN (SELECT token FROM conversations)"));
     database.commit();
 }
 
@@ -391,4 +398,73 @@ qint64 Store::oldestMessageId(const QString &token) const
     query.prepare(QStringLiteral("SELECT MIN(id) FROM messages WHERE token = ?"));
     query.addBindValue(token);
     return exec(query) && query.next() ? query.value(0).toLongLong() : 0;
+}
+
+QVector<Store::Outgoing> Store::outbox(const QString &token) const
+{
+    QVector<Outgoing> result;
+    if (!isOpen())
+        return result;
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral(
+        "SELECT reference_id, token, text, reply_to, parent_actor, parent_text, created, failed,"
+        " attempts, error FROM outbox WHERE ? OR token = ? ORDER BY created, rowid"));
+    query.addBindValue(token.isEmpty());
+    query.addBindValue(token.isNull() ? QStringLiteral("") : token);
+    if (!exec(query))
+        return result;
+    while (query.next()) {
+        Outgoing m;
+        m.referenceId = query.value(0).toString();
+        m.token = query.value(1).toString();
+        m.text = query.value(2).toString();
+        m.replyTo = query.value(3).toLongLong();
+        m.parentActor = query.value(4).toString();
+        m.parentText = query.value(5).toString();
+        m.created = query.value(6).toLongLong();
+        m.failed = query.value(7).toBool();
+        m.attempts = query.value(8).toInt();
+        m.error = query.value(9).toString();
+        result << m;
+    }
+    return result;
+}
+
+void Store::addOutgoing(const Outgoing &m)
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral(
+        "INSERT OR REPLACE INTO outbox (reference_id, token, text, reply_to, parent_actor,"
+        " parent_text, created, failed, attempts, error) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"));
+    query.addBindValue(m.referenceId);
+    query.addBindValue(m.token);
+    query.addBindValue(m.text);
+    query.addBindValue(m.replyTo);
+    query.addBindValue(m.parentActor);
+    query.addBindValue(m.parentText);
+    query.addBindValue(m.created);
+    query.addBindValue(m.failed);
+    query.addBindValue(m.attempts);
+    query.addBindValue(m.error);
+    exec(query);
+}
+
+void Store::updateOutgoing(const Outgoing &m)
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral(
+        "UPDATE outbox SET failed = ?, attempts = ?, error = ? WHERE reference_id = ?"));
+    query.addBindValue(m.failed);
+    query.addBindValue(m.attempts);
+    query.addBindValue(m.error);
+    query.addBindValue(m.referenceId);
+    exec(query);
+}
+
+void Store::removeOutgoing(const QString &referenceId)
+{
+    QSqlQuery query(db());
+    query.prepare(QStringLiteral("DELETE FROM outbox WHERE reference_id = ?"));
+    query.addBindValue(referenceId);
+    exec(query);
 }

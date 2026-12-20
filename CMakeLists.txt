@@ -29,8 +29,12 @@ add_executable(harbour-fjordmeet
     src/conversationsmodel.h
     src/framemeter.cpp
     src/framemeter.h
+    src/mentionsmodel.cpp
+    src/mentionsmodel.h
     src/messageformat.cpp
     src/messageformat.h
+    src/outbox.cpp
+    src/outbox.h
     src/secretstore.cpp
     src/secretstore.h
     src/store.cpp

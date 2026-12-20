@@ -11,6 +11,7 @@
 - **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown. No `Text.topPadding`/`bottomPadding`, no `FontMetrics` with `import QtQuick 2.0`.
 - **Check the QML:** the SDK has no qmllint. `tools/check-qml.sh <empty dir>` compiles every QML file against Qt 5.6 and Silica; register new C++ types in `tools/qmlcheck.cpp` too. It only compiles: to see a page run (e.g. a delegate with a `ListModel` of test data), create it with `QQmlComponent` under `QT_QPA_PLATFORM=minimal` and set `QT_LOGGING_TO_CONSOLE=1`, or `console.warn` goes to the journal.
 - **Tests:** `tools/run-tests.sh <empty dir>` runs `tests/store_test.cpp` (database and message text) and `tests/messageformat_test.cpp` with Qt 5.6 and SQLite from the SDK.
+- **Qt 5.6 network:** `sendCustomRequest` takes a body only as a `QIODevice` (a `QBuffer`). Build form bodies with `QUrl::toPercentEncoding`, not `QUrlQuery` (it leaves `+` and `&` in values).
 - **Long chats:** keep `MessageItem.qml` light (no Loaders, no JavaScript per message); format text in C++ (`messageformat`). The About page pulley has a scroll test with 5000 messages and a frame meter.
 - **Platform:** Sailfish OS 5.0 or newer (`versions.env`), aarch64 and armv7hl.
 - **Versions:** plan stage N is version 0.N, fixes are 0.N.1, 0.N.2. Each updates `Version:` in `rpm/harbour-fjordmeet.spec` and adds an entry at the top of `rpm/harbour-fjordmeet.changes`.
@@ -22,7 +23,7 @@
 
 | Path | Contents |
 |---|---|
-| `src/` | The app's C++: `account` (login, capabilities), `secretstore`, `authnetwork` (login for pictures QML loads), `store` (SQLite), `syncengine` (fetches from the server, log category `fjordmeet.sync`), `conversationsmodel`, `chatmodel` (one conversation's messages, log category `fjordmeet.chat`), `messageformat` (Markdown and placeholders to `Text.StyledText`, once per message), `framemeter` (scroll test) |
+| `src/` | The app's C++: `account` (login, capabilities), `secretstore`, `authnetwork` (login for pictures QML loads), `store` (SQLite), `syncengine` (fetches from the server, log category `fjordmeet.sync`), `conversationsmodel`, `chatmodel` (one conversation's messages, log category `fjordmeet.chat`), `messageformat` (Markdown and placeholders to `Text.StyledText`, once per message), `framemeter` (scroll test), `outbox` (sends in order, also what was written offline; a lost answer is checked by referenceId before sending again, log category `fjordmeet.outbox`), `mentionsmodel` (@ suggestions) |
 | `qml/` | `pages/`, `cover/`, `js/` |
 | `tests/` | `store_test.cpp`, `messageformat_test.cpp` |
 | `icons/` | `harbour-fjordmeet.svg` and the PNGs drawn from it by `tools/render-icon.py` |

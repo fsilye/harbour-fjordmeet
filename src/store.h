@@ -26,6 +26,20 @@ public:
         NoteToSelf = 6
     };
 
+    // A message waiting to be sent (the outbox)
+    struct Outgoing {
+        QString referenceId;      // 64 hex digits; the server repeats it in the sent message
+        QString token;
+        QString text;
+        qint64 replyTo = 0;
+        QString parentActor;      // the message answered, for showing it while waiting
+        QString parentText;
+        qint64 created = 0;       // ms since 1970
+        bool failed = false;      // the server refused it; waits for the user
+        int attempts = 0;         // sent this often without a clear answer
+        QString error;
+    };
+
     struct Conversation {
         QString token;
         int type = 0;
@@ -73,6 +87,12 @@ public:
     void removeMessages(const QString &token);
     qint64 newestMessageId(const QString &token) const;
     qint64 oldestMessageId(const QString &token) const;
+    // The outbox, oldest first; token empty: all conversations
+    QVector<Outgoing> outbox(const QString &token = QString()) const;
+    void addOutgoing(const Outgoing &message);
+    void updateOutgoing(const Outgoing &message);
+    void removeOutgoing(const QString &referenceId);
+
     // Whether a system message is one that Talk itself does not show
     static bool isHiddenSystemMessage(const QJsonObject &message);
 

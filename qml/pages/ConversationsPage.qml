@@ -100,7 +100,8 @@ Page {
 
         delegate: ConversationItem {
             onClicked: pageStack.push(Qt.resolvedUrl("ChatPage.qml"),
-                                      { token: model.token, displayName: model.displayName })
+                                      { token: model.token, displayName: model.displayName,
+                                        readOnly: model.readOnly })
         }
 
         ViewPlaceholder {

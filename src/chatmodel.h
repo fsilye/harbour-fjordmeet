@@ -13,6 +13,8 @@
 #include <QVector>
 
 #include "messageformat.h"
+#include "store.h"
+#include <functional>
 
 #include <QNetworkReply>
 #include <QTimer>
@@ -71,7 +73,10 @@ public:
         ParentActorRole,
         ParentTextRole,    // plain text, empty if deleted
         ParentDeletedRole,
-        ReadStatusRole     // the user's own messages: 0 unknown, 1 sent, 2 read by everybody
+        ReadStatusRole,    // the user's own messages: 0 unknown, 1 sent, 2 read by everybody
+        PendingRole,       // 0 sent, 1 waiting in the outbox, 2 refused by the server
+        ReferenceIdRole,   // for messages in the outbox
+        HasFileRole        // shares a file: not editable here
     };
 
     explicit ChatModel(QObject *parent = nullptr);
@@ -105,6 +110,23 @@ public:
     // Fetches the 100 messages before the oldest one shown
     Q_INVOKABLE void fetchOlder();
 
+    // Writing (0.6). send() goes through the outbox and works offline; the
+    // others need the network and report problems with actionFailed().
+    Q_INVOKABLE void send(const QString &text, qint64 replyTo);
+    Q_INVOKABLE void editMessage(qint64 id, const QString &text);
+    Q_INVOKABLE void deleteMessage(qint64 id);
+    Q_INVOKABLE void toggleReaction(qint64 id, const QString &emoji);
+    // Marks this message and the ones after it as unread
+    Q_INVOKABLE void markUnread(qint64 id);
+    Q_INVOKABLE void retry(const QString &referenceId);
+    Q_INVOKABLE void discard(const QString &referenceId);
+    // The message as plain text, for copying
+    Q_INVOKABLE QString plainText(qint64 id) const;
+    // The message as the user would type it: mentions as @id
+    Q_INVOKABLE QString editableText(qint64 id) const;
+    // For the quote above the input field
+    Q_INVOKABLE QString actorName(qint64 id) const;
+
 signals:
     void tokenChanged();
     void loadingChanged();
@@ -118,6 +140,9 @@ signals:
     // newest in view or offer to jump to it
     void newestArriving();
     void newestArrived(int count);
+    // action: "edit", "delete", "reaction" or "unread"; detail: HTTP status or network error
+    void actionFailed(const QString &action, const QString &detail);
+    void markedUnread();
 
 private:
     struct Row {
@@ -136,6 +161,9 @@ private:
         QString parentActor;
         QString parentText;
         bool parentDeleted = false;
+        int pending = 0;
+        QString referenceId;
+        bool hasFile = false;
         mutable QString html;
         mutable bool htmlReady = false;
     };
@@ -144,6 +172,7 @@ private:
     void load();
     void fillTest();
     int findRow(qint64 id) const;      // index, or -1
+    qint64 newestId() const;
     int insertPosition(qint64 id) const;
     void neighboursChanged(int row);
     void setAtBeginning(bool value);
@@ -156,6 +185,11 @@ private:
     void stopPolling();
     void readHeaders(QNetworkReply *reply);
     int merge(const QJsonArray &messages, bool countNew);
+    Row pendingRow(const Store::Outgoing &message);
+    void removePending(const QString &referenceId);
+    void action(const QString &name, const QByteArray &verb, const QString &path,
+                const QByteArray &body, std::function<void(const QJsonValue &data)> done);
+    void updateRow(int row, const QJsonObject &message);
 
     QVector<Row> m_rows;   // newest first
     QString m_token;
@@ -174,6 +208,7 @@ private:
     int m_failures = 0;
     qint64 m_lastCommonRead = 0;
     QElapsedTimer m_refreshed;   // since the newest messages were last fetched
+    qint64 m_pendingSeq = 0;
 };
 
 #endif

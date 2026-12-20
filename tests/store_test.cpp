@@ -94,6 +94,23 @@ int main(int argc, char **argv) {
     s.removeMessages(S("bbb"));
     CHECK(s.messages(S("bbb")).isEmpty());
 
+    // The outbox: oldest first, per conversation, survives until sent
+    s.saveConversations(arr(R"([{"token":"bbb","type":1,"displayName":"Ola"},{"token":"ccc","type":2,"displayName":"C"}])"), S("me"));
+    Store::Outgoing o1; o1.referenceId = S("r1"); o1.token = S("bbb"); o1.text = S("hei & =+"); o1.created = 2000; o1.replyTo = 11; o1.parentActor = S("Ola"); o1.parentText = S("andre");
+    Store::Outgoing o2; o2.referenceId = S("r2"); o2.token = S("ccc"); o2.text = S("to"); o2.created = 1000;
+    s.addOutgoing(o1); s.addOutgoing(o2);
+    QVector<Store::Outgoing> out = s.outbox();
+    CHECK(out.size() == 2 && out[0].referenceId == S("r2") && out[1].referenceId == S("r1"));
+    CHECK(s.outbox(S("bbb")).size() == 1 && s.outbox(S("bbb"))[0].text == S("hei & =+") && s.outbox(S("bbb"))[0].replyTo == 11 && s.outbox(S("bbb"))[0].parentActor == S("Ola"));
+    o1.attempts = 1; o1.failed = true; o1.error = S("413");
+    s.updateOutgoing(o1);
+    CHECK(s.outbox(S("bbb"))[0].attempts == 1 && s.outbox(S("bbb"))[0].failed && s.outbox(S("bbb"))[0].error == S("413"));
+    s.removeOutgoing(S("r2"));
+    CHECK(s.outbox().size() == 1);
+    // Leaving the conversation empties its outbox
+    s.saveConversations(arr(R"([{"token":"ccc","type":2,"displayName":"C"}])"), S("me"));
+    CHECK(s.outbox().isEmpty());
+
     // Another account: starts afresh
     s.setMeta(S("lastSync"), S("x"));
     CHECK(s.open(S("https://other"), S("me")));

@@ -9,12 +9,25 @@ import "../js/dates.js" as Dates
 // day, system messages in the middle, the user's own messages on the right,
 // others on the left with picture and name at the start of a run, a quoted
 // message for replies, and reactions below. Kept light: a long chat makes
-// many of these while scrolling.
-Item {
+// many of these while scrolling. Long press: the menu of mockup D, made
+// only when it opens.
+ListItem {
     id: item
 
     width: ListView.view.width
-    height: column.height + (model.grouped ? Theme.paddingSmall : Theme.paddingLarge)
+    contentHeight: column.height + (model.grouped ? Theme.paddingSmall : Theme.paddingLarge)
+    menu: model.system ? null : menuComponent
+    // The chat page answers these
+    signal replyRequested(var id)
+    signal editRequested(var id)
+    property bool canWrite: true
+
+    readonly property var chat: ListView.view ? ListView.view.model : null
+    // Repeaters below have a model of their own: use these, not model.*
+    readonly property var messageId: model.messageId
+    readonly property string referenceId: model.referenceId
+    readonly property bool sent: model.pending === 0 && !model.deleted
+    function feature(name) { return account.talkFeatures.indexOf(name) >= 0 }
 
     readonly property bool showName: !model.mine && !model.grouped
     readonly property real side: Theme.horizontalPageMargin
@@ -172,8 +185,11 @@ Item {
                                  //: After the time of a message that has been changed
                                  ? " · " + qsTr("edited") : "")
                               + (model.readStatus === 2 ? "  ✓✓" : model.readStatus === 1 ? "  ✓" : "")
+                              + (model.pending === 1 ? "  ⏱"
+                                 //: A message the server refused; long press to try again
+                                 : model.pending === 2 ? "  ⚠ " + qsTr("Not sent") : "")
                         font.pixelSize: Theme.fontSizeTiny
-                        color: Theme.secondaryColor
+                        color: model.pending === 2 ? Theme.errorColor : Theme.secondaryColor
                     }
                 }
             }
@@ -193,13 +209,19 @@ Item {
             spacing: Theme.paddingSmall
             Repeater {
                 model: item.reactions
-                delegate: Rectangle {
+                delegate: BackgroundItem {
                     width: reaction.implicitWidth + 2 * Theme.paddingMedium
                     height: reaction.implicitHeight + Theme.paddingSmall
-                    radius: height / 2
-                    color: Theme.rgba(Theme.primaryColor, 0.08)
-                    border.width: modelData.self ? 2 : 0
-                    border.color: Theme.highlightColor
+                    enabled: item.canWrite && item.feature("reactions")
+                    // Tap a reaction to give it too, or take yours back
+                    onClicked: item.chat.toggleReaction(item.messageId, modelData.emoji)
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: height / 2
+                        color: Theme.rgba(Theme.primaryColor, 0.08)
+                        border.width: modelData.self ? 2 : 0
+                        border.color: Theme.highlightColor
+                    }
                     Label {
                         id: reaction
                         anchors.centerIn: parent
@@ -207,6 +229,81 @@ Item {
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: modelData.self ? Theme.highlightColor : Theme.primaryColor
                     }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: menuComponent
+        ContextMenu {
+            // Quick reactions
+            Row {
+                visible: item.sent && item.canWrite && item.feature("reactions")
+                anchors.horizontalCenter: parent.horizontalCenter
+                Repeater {
+                    model: ["👍", "❤️", "😂", "😮", "😢", "🎉"]
+                    BackgroundItem {
+                        width: Theme.itemSizeSmall
+                        height: Theme.itemSizeSmall
+                        onClicked: {
+                            item.chat.toggleReaction(item.messageId, modelData)
+                            item.closeMenu()
+                        }
+                        Label {
+                            anchors.centerIn: parent
+                            text: modelData
+                            font.pixelSize: Theme.fontSizeLarge
+                        }
+                    }
+                }
+            }
+            MenuItem {
+                visible: item.sent && item.canWrite
+                //: Message menu: answer this message with a quote
+                text: qsTr("Reply")
+                onClicked: item.replyRequested(item.messageId)
+            }
+            MenuItem {
+                visible: !model.deleted
+                //: Message menu: copy the text
+                text: qsTr("Copy")
+                onClicked: Clipboard.text = item.chat.plainText(item.messageId)
+            }
+            MenuItem {
+                visible: item.sent && model.mine && item.canWrite && !model.hasFile
+                         && item.feature("edit-messages")
+                //: Message menu: change your own message
+                text: qsTr("Edit")
+                onClicked: item.editRequested(item.messageId)
+            }
+            MenuItem {
+                visible: item.sent
+                //: Message menu: mark this message and the ones after it as unread, and go back to the list
+                text: qsTr("Mark as unread")
+                onClicked: item.chat.markUnread(item.messageId)
+            }
+            MenuItem {
+                visible: model.pending === 2
+                //: Message menu: send a refused message again
+                text: qsTr("Try again")
+                onClicked: item.chat.retry(item.referenceId)
+            }
+            MenuItem {
+                visible: model.pending > 0
+                //: Message menu: take a message out of the outbox
+                text: qsTr("Do not send")
+                onClicked: item.chat.discard(item.referenceId)
+            }
+            MenuItem {
+                visible: item.sent && model.mine && item.canWrite && item.feature("delete-messages")
+                //: Message menu: delete your own message
+                text: qsTr("Delete")
+                onClicked: {
+                    var chat = item.chat
+                    var id = item.messageId
+                    //: Remorse before deleting a message
+                    item.remorseAction(qsTr("Deleting"), function() { chat.deleteMessage(id) })
                 }
             }
         }

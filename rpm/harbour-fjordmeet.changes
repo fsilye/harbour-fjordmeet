@@ -1,3 +1,14 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.6-1
+- Write: a text field with suggestions when you type @, and a send button.
+- An outbox: messages are kept on the phone and sent in order, also when
+  they were written offline; they show with ⏱ until sent. A send without
+  a clear answer is checked first, so nothing arrives twice (stop point 2).
+  Refused messages show "Not sent" and can be tried again or dropped.
+- Long press a message: quick reactions, reply with a quote, copy, edit
+  and delete your own messages, mark as unread (back to the list).
+- Tap a reaction to give it too, or take yours back.
+- Read-only conversations have no text field.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.5-1
 - New messages appear in the open conversation as they come (long polling,
   as Talk does without its signaling server), and mark it as read.

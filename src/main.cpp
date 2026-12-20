@@ -14,6 +14,8 @@
 #include "authnetwork.h"
 #include "chatmodel.h"
 #include "framemeter.h"
+#include "mentionsmodel.h"
+#include "outbox.h"
 #include "conversationsmodel.h"
 #include "store.h"
 #include "syncengine.h"
@@ -34,10 +36,13 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel",
                                                    QStringLiteral("Use the context property conversations"));
     qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
+    qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     Account account;
     // The local database and keeping it up to date
     SyncEngine sync(&account);
     ConversationsModel conversations(&sync);
+    // Sends what the user writes, also what was written offline
+    Outbox outbox(&account, &sync);
     // Avatars are loaded by QML: with the account's login, only for its server
     AuthNetworkFactory networkFactory;
 

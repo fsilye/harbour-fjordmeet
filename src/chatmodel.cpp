@@ -5,12 +5,15 @@
 #include "account.h"
 #include "store.h"
 #include "syncengine.h"
+#include "outbox.h"
 
+#include <QBuffer>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLoggingCategory>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QRegularExpression>
 #include <QUrl>
 #include <algorithm>
 
@@ -23,6 +26,13 @@ const QString MetaBeginning = QStringLiteral("beginning:");   // + token: id of 
 const int PollSeconds = 30;          // the server answers within this, with 304 if nothing came
 const int PollGuardMs = (PollSeconds + 15) * 1000;
 const int RetryMs[] = { 2000, 5000, 15000, 30000 };   // after failed polls
+// Messages in the outbox sort after every real one (ids are below 2^52)
+const qint64 PendingBase = qint64(1) << 52;
+
+QString tokenPath(const QString &token)
+{
+    return QString::fromLatin1(QUrl::toPercentEncoding(token));
+}
 
 qint64 number(const QJsonObject &object, const char *key)
 {
@@ -57,6 +67,46 @@ ChatModel::ChatModel(QObject *parent)
             m_pollReply->abort();
         }
     });
+    if (Outbox *outbox = Outbox::instance()) {
+        connect(outbox, &Outbox::queued, this, [this](const QString &token, const QString &referenceId) {
+            if (token != m_token)
+                return;
+            for (const Store::Outgoing &m : Store::instance().outbox(token)) {
+                if (m.referenceId != referenceId)
+                    continue;
+                removePending(referenceId);   // a retry: shown again as waiting
+                const Row row = pendingRow(m);
+                const int pos = insertPosition(row.id);
+                beginInsertRows(QModelIndex(), pos, pos);
+                m_rows.insert(pos, row);
+                endInsertRows();
+                neighboursChanged(pos);
+                emit countChanged();
+            }
+        });
+        connect(outbox, &Outbox::sent, this, [this](const QString &token, const QString &referenceId,
+                                                    const QJsonObject &message) {
+            if (token != m_token)
+                return;
+            removePending(referenceId);
+            if (!message.isEmpty())
+                merge(QJsonArray{ message }, true);
+        });
+        connect(outbox, &Outbox::failed, this, [this](const QString &token, const QString &referenceId) {
+            if (token != m_token)
+                return;
+            for (int i = 0; i < m_rows.size(); ++i) {
+                if (m_rows.at(i).referenceId == referenceId && m_rows.at(i).pending) {
+                    m_rows[i].pending = 2;
+                    emit dataChanged(index(i), index(i), { PendingRole });
+                }
+            }
+        });
+        connect(outbox, &Outbox::discarded, this, [this](const QString &token, const QString &referenceId) {
+            if (token == m_token)
+                removePending(referenceId);
+        });
+    }
     if (SyncEngine *sync = SyncEngine::instance()) {
         connect(sync, &SyncEngine::onlineChanged, this, [this, sync]() {
             // Back online: catch up at once rather than wait for the pause
@@ -148,7 +198,7 @@ void ChatModel::poll()
         // The newest messages are being fetched; listen when they are in
         return;
     }
-    const qint64 newest = m_rows.isEmpty() ? 0 : m_rows.first().id;
+    const qint64 newest = newestId();
     QString path = QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/%1?format=json&lookIntoFuture=1"
                                   "&timeout=%2&limit=%3&includeLastKnown=0&setReadMarker=1"
                                   "&markNotificationsAsRead=1")
@@ -258,6 +308,11 @@ ChatModel::Row ChatModel::makeRow(const QJsonObject &message) const
     row.deleted = str(message, "messageType") == QStringLiteral("comment_deleted");
     row.mine = row.actorType == QStringLiteral("users") && row.actorId == m_me;
     row.edited = number(message, "lastEditTimestamp") > 0;
+    row.referenceId = str(message, "referenceId");
+    for (const QJsonValue &p : message.value(QStringLiteral("messageParameters")).toObject()) {
+        if (str(p.toObject(), "type") == QStringLiteral("file"))
+            row.hasFile = true;
+    }
 
     const QJsonObject reactions = message.value(QStringLiteral("reactions")).toObject();
     QVariantList self;
@@ -333,8 +388,11 @@ QVariant ChatModel::data(const QModelIndex &index, int role) const
     case ParentActorRole: return row.parentActor;
     case ParentTextRole: return row.parentText;
     case ParentDeletedRole: return row.parentDeleted;
+    case PendingRole: return row.pending;
+    case ReferenceIdRole: return row.referenceId;
+    case HasFileRole: return row.hasFile;
     case ReadStatusRole:
-        if (!row.mine || row.system || m_testMessages > 0)
+        if (!row.mine || row.system || row.pending || m_testMessages > 0)
             return 0;
         if (m_lastCommonRead <= 0)
             return 0;
@@ -364,6 +422,9 @@ QHash<int, QByteArray> ChatModel::roleNames() const
         { ParentTextRole, "parentText" },
         { ParentDeletedRole, "parentDeleted" },
         { ReadStatusRole, "readStatus" },
+        { PendingRole, "pending" },
+        { ReferenceIdRole, "referenceId" },
+        { HasFileRole, "hasFile" },
     };
 }
 
@@ -375,12 +436,25 @@ void ChatModel::load()
         if (!expired(message))
             m_rows << makeRow(message);
     }
+    // Messages still in the outbox, at the bottom
+    for (const Store::Outgoing &m : Store::instance().outbox(m_token))
+        m_rows.insert(0, pendingRow(m));
     endResetModel();
     emit countChanged();
     const QString beginning = Store::instance().meta(MetaBeginning + m_token);
     setAtBeginning(!m_rows.isEmpty() && !beginning.isEmpty()
                    && beginning.toLongLong() >= m_rows.last().id);
     qCInfo(lcChat) << m_token << "stored:" << m_rows.size() << "messages";
+}
+
+// The newest message the server has (not one waiting in the outbox)
+qint64 ChatModel::newestId() const
+{
+    for (const Row &row : m_rows) {
+        if (!row.pending)
+            return row.id;
+    }
+    return 0;
 }
 
 int ChatModel::findRow(qint64 id) const
@@ -433,6 +507,10 @@ int ChatModel::merge(const QJsonArray &messages, bool countNew)
         }
         if (expired(message))
             continue;
+        // The user's own message, arrived by polling before the outbox heard back
+        const QString referenceId = str(message, "referenceId");
+        if (!referenceId.isEmpty())
+            removePending(referenceId);
         const qint64 id = number(message, "id");
         const int existing = findRow(id);
         if (existing >= 0) {
@@ -480,7 +558,7 @@ void ChatModel::refresh()
 
 void ChatModel::fetchOlder()
 {
-    if (m_token.isEmpty() || m_testMessages > 0 || m_atBeginning || m_reply || m_rows.isEmpty())
+    if (m_token.isEmpty() || m_testMessages > 0 || m_atBeginning || m_reply || newestId() == 0)
         return;
     request(true);
 }
@@ -525,12 +603,14 @@ void ChatModel::request(bool older)
                     if (oldestNew == 0 || id < oldestNew)
                         oldestNew = id;
                 }
-                if (messages.size() >= PageSize && oldestNew > m_rows.first().id) {
-                    qCInfo(lcChat) << m_token << "gap after" << m_rows.first().id << ": starting afresh";
+                if (messages.size() >= PageSize && newestId() > 0 && oldestNew > newestId()) {
+                    qCInfo(lcChat) << m_token << "gap after" << newestId() << ": starting afresh";
                     Store::instance().removeMessages(m_token);
                     Store::instance().setMeta(MetaBeginning + m_token, QString());
                     beginResetModel();
                     m_rows.clear();
+                    for (const Store::Outgoing &m : Store::instance().outbox(m_token))
+                        m_rows.insert(0, pendingRow(m));
                     endResetModel();
                     setAtBeginning(false);
                 }
@@ -573,6 +653,242 @@ void ChatModel::request(bool older)
                 schedulePoll(RetryMs[qMin(m_failures++, 3)]);
         }
     });
+}
+
+ChatModel::Row ChatModel::pendingRow(const Store::Outgoing &m)
+{
+    QJsonObject message;
+    message.insert(QStringLiteral("message"), m.text);
+    message.insert(QStringLiteral("messageParameters"), QJsonObject());
+    message.insert(QStringLiteral("markdown"), Account::current() && Account::current()->hasFeature(QStringLiteral("markdown-messages")));
+    message.insert(QStringLiteral("actorType"), QStringLiteral("users"));
+    message.insert(QStringLiteral("actorId"), m_me);
+    message.insert(QStringLiteral("timestamp"), double(m.created / 1000));
+    message.insert(QStringLiteral("referenceId"), m.referenceId);
+    if (m.replyTo > 0) {
+        message.insert(QStringLiteral("parent"), QJsonObject{
+            { QStringLiteral("id"), double(m.replyTo) },
+            { QStringLiteral("actorDisplayName"), m.parentActor },
+            { QStringLiteral("message"), m.parentText },
+            { QStringLiteral("messageParameters"), QJsonObject() } });
+    }
+    Row row = makeRow(message);
+    row.mine = true;
+    row.id = PendingBase + (m.created % (qint64(1) << 44)) * 16 + (m_pendingSeq++ % 16);
+    row.pending = m.failed ? 2 : 1;
+    return row;
+}
+
+void ChatModel::removePending(const QString &referenceId)
+{
+    for (int i = 0; i < m_rows.size(); ++i) {
+        if (m_rows.at(i).pending && m_rows.at(i).referenceId == referenceId) {
+            beginRemoveRows(QModelIndex(), i, i);
+            m_rows.removeAt(i);
+            endRemoveRows();
+            neighboursChanged(i - 1);
+            emit countChanged();
+            return;
+        }
+    }
+}
+
+void ChatModel::send(const QString &text, qint64 replyTo)
+{
+    const QString trimmed = text.trimmed();
+    if (trimmed.isEmpty() || m_token.isEmpty() || !Outbox::instance())
+        return;
+    QString parentActor;
+    QString parentText;
+    const int parent = replyTo > 0 ? findRow(replyTo) : -1;
+    if (parent >= 0) {
+        parentActor = m_rows.at(parent).actorName;
+        parentText = Store::plainText(m_rows.at(parent).json);
+    }
+    Outbox::instance()->send(m_token, trimmed, replyTo, parentActor, parentText);
+}
+
+void ChatModel::retry(const QString &referenceId)
+{
+    if (Outbox::instance())
+        Outbox::instance()->retry(referenceId);
+}
+
+void ChatModel::discard(const QString &referenceId)
+{
+    if (Outbox::instance())
+        Outbox::instance()->discard(referenceId);
+}
+
+void ChatModel::updateRow(int row, const QJsonObject &message)
+{
+    m_rows[row] = makeRow(message);
+    emit dataChanged(index(row), index(row));
+    Store::instance().saveMessages(m_token, QJsonArray{ message });
+}
+
+// A request that changes something on the server; done gets ocs.data
+void ChatModel::action(const QString &name, const QByteArray &verb, const QString &path,
+                       const QByteArray &body, std::function<void(const QJsonValue &)> done)
+{
+    Account *account = Account::current();
+    if (!account || !account->loggedIn())
+        return;
+    QNetworkRequest request = account->apiRequest(path);
+    QNetworkReply *reply;
+    if (body.isEmpty()) {
+        reply = account->network()->sendCustomRequest(request, verb);
+    } else {
+        // Qt 5.6 takes a body for custom verbs only as a device
+        request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
+        QBuffer *buffer = new QBuffer;
+        buffer->setData(body);
+        buffer->open(QIODevice::ReadOnly);
+        reply = account->network()->sendCustomRequest(request, verb, buffer);
+        buffer->setParent(reply);
+    }
+    QPointer<ChatModel> self(this);
+    connect(reply, &QNetworkReply::finished, this, [self, reply, name, done]() {
+        reply->deleteLater();
+        if (!self)
+            return;
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (status >= 200 && status < 300) {
+            done(QJsonDocument::fromJson(reply->readAll()).object()
+                 .value(QStringLiteral("ocs")).toObject().value(QStringLiteral("data")));
+        } else {
+            qCInfo(lcChat) << self->m_token << name << "failed" << status << reply->errorString();
+            emit self->actionFailed(name, status == 0 ? reply->errorString() : QString::number(status));
+        }
+    });
+}
+
+void ChatModel::editMessage(qint64 id, const QString &text)
+{
+    const QString trimmed = text.trimmed();
+    if (trimmed.isEmpty() || findRow(id) < 0)
+        return;
+    action(QStringLiteral("edit"), "PUT",
+           QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/%1/%2?format=json").arg(tokenPath(m_token)).arg(id),
+           "message=" + QUrl::toPercentEncoding(trimmed), [this](const QJsonValue &data) {
+        // The answer is the "message edited" system message; its parent is the message as it is now
+        const QJsonArray messages{ data.toObject() };
+        Store::instance().saveMessages(m_token, messages);
+        merge(messages, false);
+    });
+}
+
+void ChatModel::deleteMessage(qint64 id)
+{
+    if (findRow(id) < 0)
+        return;
+    action(QStringLiteral("delete"), "DELETE",
+           QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/%1/%2?format=json").arg(tokenPath(m_token)).arg(id),
+           QByteArray(), [this](const QJsonValue &data) {
+        const QJsonArray messages{ data.toObject() };
+        Store::instance().saveMessages(m_token, messages);
+        merge(messages, false);
+    });
+}
+
+void ChatModel::toggleReaction(qint64 id, const QString &emoji)
+{
+    const int row = findRow(id);
+    if (row < 0 || emoji.isEmpty() || m_rows.at(row).pending)
+        return;
+    bool mine = false;
+    for (const QJsonValue &value : m_rows.at(row).json.value(QStringLiteral("reactionsSelf")).toArray())
+        mine = mine || value.toString() == emoji;
+    const QString path = QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/reaction/%1/%2?format=json")
+            .arg(tokenPath(m_token)).arg(id);
+    const QByteArray encoded = QUrl::toPercentEncoding(emoji);
+    auto done = [this, id](const QJsonValue &data) {
+        // The answer: every reaction with who gave it
+        const int row = findRow(id);
+        if (row < 0)
+            return;
+        QJsonObject message = m_rows.at(row).json;
+        QJsonObject counts;
+        QJsonArray self;
+        const QJsonObject reactions = data.toObject();
+        for (auto it = reactions.constBegin(); it != reactions.constEnd(); ++it) {
+            const QJsonArray actors = it.value().toArray();
+            counts.insert(it.key(), actors.size());
+            for (const QJsonValue &actor : actors) {
+                const QJsonObject a = actor.toObject();
+                if (a.value(QStringLiteral("actorType")).toString() == QStringLiteral("users")
+                        && a.value(QStringLiteral("actorId")).toString() == m_me)
+                    self << it.key();
+            }
+        }
+        message.insert(QStringLiteral("reactions"), counts);
+        message.insert(QStringLiteral("reactionsSelf"), self);
+        updateRow(row, message);
+    };
+    if (mine)
+        action(QStringLiteral("reaction"), "DELETE", path + QStringLiteral("&reaction=") + QString::fromLatin1(encoded),
+               QByteArray(), done);
+    else
+        action(QStringLiteral("reaction"), "POST", path, "reaction=" + encoded, done);
+}
+
+void ChatModel::markUnread(qint64 id)
+{
+    const int row = findRow(id);
+    if (row < 0)
+        return;
+    // Read up to the message before this one
+    qint64 before = 0;
+    for (int i = row + 1; i < m_rows.size(); ++i) {
+        if (!m_rows.at(i).pending) {
+            before = m_rows.at(i).id;
+            break;
+        }
+    }
+    // Stop listening first: new messages would mark it read again
+    stopPolling();
+    action(QStringLiteral("unread"), "POST",
+           QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/%1/read?format=json").arg(tokenPath(m_token)),
+           "lastReadMessage=" + QByteArray::number(before), [this](const QJsonValue &) {
+        emit markedUnread();
+    });
+}
+
+QString ChatModel::plainText(qint64 id) const
+{
+    const int row = findRow(id);
+    return row < 0 ? QString() : Store::plainText(m_rows.at(row).json);
+}
+
+QString ChatModel::actorName(qint64 id) const
+{
+    const int row = findRow(id);
+    return row < 0 ? QString() : m_rows.at(row).actorName;
+}
+
+QString ChatModel::editableText(qint64 id) const
+{
+    const int row = findRow(id);
+    if (row < 0)
+        return QString();
+    const QJsonObject &message = m_rows.at(row).json;
+    QString text = str(message, "message");
+    const QJsonObject parameters = message.value(QStringLiteral("messageParameters")).toObject();
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        const QJsonObject p = it.value().toObject();
+        QString replacement = str(p, "name");
+        if (it.key().startsWith(QStringLiteral("mention"))) {
+            // How Talk reads a mention: @id, or @"id" when it has other characters
+            QString id = str(p, "mention-id");
+            if (id.isEmpty())
+                id = str(p, "type") == QStringLiteral("call") ? QStringLiteral("all") : str(p, "id");
+            static const QRegularExpression simple(QStringLiteral("^[A-Za-z0-9_.@'-]+$"));
+            replacement = simple.match(id).hasMatch() ? QLatin1Char('@') + id
+                                                      : QStringLiteral("@\"") + id + QLatin1Char('"');
+        }
+        text.replace(QLatin1Char('{') + it.key() + QLatin1Char('}'), replacement);
+    }
+    return text;
 }
 
 // Made-up messages of every kind, oldest first in time, for measuring how

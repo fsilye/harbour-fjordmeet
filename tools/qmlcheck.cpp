@@ -17,6 +17,7 @@
 #include "conversationsmodel.h"
 #include "chatmodel.h"
 #include "framemeter.h"
+#include "mentionsmodel.h"
 #include "syncengine.h"
 
 int main(int argc, char **argv) {
@@ -25,6 +26,7 @@ int main(int argc, char **argv) {
     qmlRegisterUncreatableType<SyncEngine>("FjordMeet", 1, 0, "SyncEngine", QStringLiteral("x"));
     qmlRegisterUncreatableType<ConversationsModel>("FjordMeet", 1, 0, "ConversationsModel", QStringLiteral("x"));
     qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
+    qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     QQmlEngine engine;
     FrameMeter meter;
     engine.rootContext()->setContextProperty(QStringLiteral("frameMeter"), &meter);

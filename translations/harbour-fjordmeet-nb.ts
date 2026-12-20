@@ -183,73 +183,121 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="68"/>
+        <location filename="../qml/pages/ChatPage.qml" line="118"/>
+        <source>Could not change the message (%1)</source>
+        <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation>Fikk ikke endret meldingen (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="120"/>
+        <source>Could not delete the message (%1)</source>
+        <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation>Fikk ikke slettet meldingen (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="122"/>
+        <source>Could not react (%1)</source>
+        <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation>Fikk ikke reagert (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="124"/>
+        <source>Could not mark as unread (%1)</source>
+        <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
+        <translation>Fikk ikke markert som ulest (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="158"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation>%1 meldinger · %2 b/s · tregeste %3 ms · %4 trege</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="73"/>
+        <location filename="../qml/pages/ChatPage.qml" line="163"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation>Uten nett · nye meldinger kommer når nettet er tilbake</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="77"/>
+        <location filename="../qml/pages/ChatPage.qml" line="167"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation>Oppdaterer …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="81"/>
+        <location filename="../qml/pages/ChatPage.qml" line="171"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation>Fikk ikke oppdatert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="105"/>
+        <location filename="../qml/pages/ChatPage.qml" line="199"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation>Start målingen på nytt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="111"/>
+        <location filename="../qml/pages/ChatPage.qml" line="205"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation>Åpne i nettleseren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="117"/>
+        <location filename="../qml/pages/ChatPage.qml" line="211"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="135"/>
+        <location filename="../qml/pages/ChatPage.qml" line="229"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation>Starten på samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="145"/>
+        <location filename="../qml/pages/ChatPage.qml" line="239"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation>Fikk ikke hentet meldingene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="147"/>
+        <location filename="../qml/pages/ChatPage.qml" line="241"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation>Ingen meldinger ennå</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="175"/>
+        <location filename="../qml/pages/ChatPage.qml" line="284"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
             <numerusform>↓ %n ny melding</numerusform>
             <numerusform>↓ %n nye meldinger</numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="361"/>
+        <source>Editing the message</source>
+        <extracomment>Above the text field while changing a message</extracomment>
+        <translation>Redigerer meldingen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="363"/>
+        <source>Reply to %1</source>
+        <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
+        <translation>Svar til %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="389"/>
+        <source>Write a message</source>
+        <extracomment>The text field of a chat</extracomment>
+        <translation>Skriv en melding</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="392"/>
+        <source>Too long: %1 of %2 characters</source>
+        <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
+        <translation>For lang: %1 av %2 tegn</translation>
     </message>
 </context>
 <context>
@@ -327,55 +375,55 @@ Section of the conversation list after the favourites</extracomment>
         <translation>Favoritter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="114"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="115"/>
         <source>No conversations match</source>
         <extracomment>Searching found nothing</extracomment>
         <translation>Ingen samtaler passer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="118"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="119"/>
         <source>Could not fetch the conversations</source>
         <extracomment>Nothing stored and the server could not be reached</extracomment>
         <translation>Fikk ikke hentet samtalene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="121"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="122"/>
         <source>No conversations yet</source>
         <extracomment>The user has no conversations on the server</extracomment>
         <translation>Ingen samtaler ennå</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="140"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="141"/>
         <source>Pull down to try again</source>
         <extracomment>Below &quot;Could not fetch the conversations&quot;</extracomment>
         <translation>Dra ned for å prøve igjen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="143"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="144"/>
         <source>Start a conversation in Talk on the web. Starting conversations here comes in a later version.</source>
         <extracomment>Below &quot;No conversations yet&quot;</extracomment>
         <translation>Start en samtale i Talk på nettet. Å starte samtaler her kommer i en senere versjon.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="124"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="125"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation>Logger ut …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="127"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="128"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation>Ikke tilkoblet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="130"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="131"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation>Logger inn …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationsPage.qml" line="146"/>
+        <location filename="../qml/pages/ConversationsPage.qml" line="147"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation>Dra ned for å logge inn på Nextcloud-serveren din</translation>
@@ -498,8 +546,8 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>MessageItem</name>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="139"/>
-        <location filename="../qml/pages/MessageItem.qml" line="158"/>
+        <location filename="../qml/pages/MessageItem.qml" line="152"/>
+        <location filename="../qml/pages/MessageItem.qml" line="171"/>
         <source>Message deleted</source>
         <extracomment>A reply to a message that has been deleted
 ----------
@@ -507,10 +555,64 @@ A message that has been deleted</extracomment>
         <translation>Meldingen er slettet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageItem.qml" line="173"/>
+        <location filename="../qml/pages/MessageItem.qml" line="186"/>
         <source>edited</source>
         <extracomment>After the time of a message that has been changed</extracomment>
         <translation>redigert</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="190"/>
+        <source>Not sent</source>
+        <extracomment>A message the server refused; long press to try again</extracomment>
+        <translation>Ikke sendt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="264"/>
+        <source>Reply</source>
+        <extracomment>Message menu: answer this message with a quote</extracomment>
+        <translation>Svar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="270"/>
+        <source>Copy</source>
+        <extracomment>Message menu: copy the text</extracomment>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="277"/>
+        <source>Edit</source>
+        <extracomment>Message menu: change your own message</extracomment>
+        <translation>Rediger</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="283"/>
+        <source>Mark as unread</source>
+        <extracomment>Message menu: mark this message and the ones after it as unread, and go back to the list</extracomment>
+        <translation>Marker som ulest</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="289"/>
+        <source>Try again</source>
+        <extracomment>Message menu: send a refused message again</extracomment>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="295"/>
+        <source>Do not send</source>
+        <extracomment>Message menu: take a message out of the outbox</extracomment>
+        <translation>Ikke send</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="301"/>
+        <source>Delete</source>
+        <extracomment>Message menu: delete your own message</extracomment>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageItem.qml" line="306"/>
+        <source>Deleting</source>
+        <extracomment>Remorse before deleting a message</extracomment>
+        <translation>Sletter</translation>
     </message>
 </context>
 <context>
