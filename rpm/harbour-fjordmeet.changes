@@ -1,3 +1,17 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.11.2-1
+- Updates take effect: the FjordMeet that keeps running for notifications
+  kept the old version in memory after an update, and opening the app only
+  brought up its window, so fixes (like the one for the login in 0.11.1)
+  did not show. The update now ends the running FjordMeet and starts the
+  background instance again; and from now on a newer version that starts
+  asks an older running one to end and takes over.
+- Logging in works when the phone's keyring (Sailfish Secrets) refuses to
+  store the app password ("Could not keep the app password safe on the
+  phone"): the password is then kept in a file only you can read, in
+  FjordMeet's own folder, which Sailjail keeps other apps out of. It is not
+  encrypted there; the keyring is still tried first. The app password can
+  be revoked on the server under Settings > Security at any time.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.11.1-1
 - The login is kept, really this time: the app's settings (server, login
   name, the last server typed, notification choices) were written next to

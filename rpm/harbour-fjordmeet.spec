@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.11.1
+Version:    0.11.2
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -77,6 +77,16 @@ desktop-file-install --delete-original \
 # Started with the user session, for notifications (it quits if they are off)
 mkdir -p %{buildroot}%{_userunitdir}/post-user-session.target.wants
 ln -s ../%{name}.service %{buildroot}%{_userunitdir}/post-user-session.target.wants/%{name}.service
+
+%post
+# Upgraded: a running FjordMeet still has the old program in memory, and
+# a new start would only bring up its window. End it, and start the
+# background instance again (it quits at once if turned off in Settings).
+if [ "$1" -gt 1 ]; then
+    systemctl-user stop %{name}.service >/dev/null 2>&1 || :
+    pkill -f /usr/bin/%{name} >/dev/null 2>&1 || :
+    systemctl-user start %{name}.service >/dev/null 2>&1 || :
+fi
 
 %preun
 # Removed, not upgraded: stop the background instance

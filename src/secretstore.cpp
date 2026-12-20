@@ -11,6 +11,13 @@
 #include <Secrets/secret.h>
 #include <Secrets/result.h>
 
+#include <QDebug>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QSaveFile>
+#include <QStandardPaths>
+
 using namespace Sailfish::Secrets;
 
 namespace {
@@ -76,7 +83,58 @@ void SecretStore::ensureCollection(Done done)
     });
 }
 
+QString SecretStore::filePath()
+{
+    // ~/.config/io.github.fsilye/harbour-fjordmeet/login
+    return QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/login");
+}
+
+bool SecretStore::inFile() const
+{
+    return QFileInfo::exists(filePath());
+}
+
+bool SecretStore::writeFile(const QByteArray &data, QString *error)
+{
+    QDir().mkpath(QFileInfo(filePath()).absolutePath());
+    QSaveFile file(filePath());
+    if (!file.open(QIODevice::WriteOnly)) {
+        *error = file.errorString();
+        return false;
+    }
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    file.write(data);
+    if (!file.commit()) {
+        *error = file.errorString();
+        return false;
+    }
+    QFile::setPermissions(filePath(), QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    return true;
+}
+
+void SecretStore::removeFile()
+{
+    QFile::remove(filePath());
+}
+
 void SecretStore::store(const QByteArray &data, Done done)
+{
+    storeInSecrets(data, [data, done](bool ok, const QString &error) {
+        if (ok) {
+            removeFile();
+            done(true, QString());
+            return;
+        }
+        qInfo() << "secrets: could not store the app password (" << error << "); using the file";
+        QString fileError;
+        if (writeFile(data, &fileError))
+            done(true, QString());
+        else
+            done(false, error + QStringLiteral("; ") + fileError);
+    });
+}
+
+void SecretStore::storeInSecrets(const QByteArray &data, Done done)
 {
     ensureCollection([this, data, done](bool ok, const QString &error) {
         if (!ok) {
@@ -103,6 +161,14 @@ void SecretStore::store(const QByteArray &data, Done done)
 
 void SecretStore::load(Loaded loaded)
 {
+    QFile file(filePath());
+    if (file.open(QIODevice::ReadOnly)) {
+        const QByteArray data = file.readAll();
+        if (!data.isEmpty()) {
+            loaded(true, data, QString());
+            return;
+        }
+    }
     StoredSecretRequest *request = new StoredSecretRequest(this);
     request->setManager(m_manager);
     request->setUserInteractionMode(SecretManager::PreventInteraction);
@@ -118,6 +184,7 @@ void SecretStore::load(Loaded loaded)
 
 void SecretStore::remove(Done done)
 {
+    removeFile();
     DeleteSecretRequest *request = new DeleteSecretRequest(this);
     request->setManager(m_manager);
     request->setUserInteractionMode(SecretManager::PreventInteraction);

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QGuiApplication>
+#include <QDebug>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QtQml>
@@ -72,8 +73,20 @@ int main(int argc, char *argv[])
     // One instance: a second start shows the first one's window
     AppService service;
     if (!service.registerOnBus()) {
-        if (background || AppService::showOther())
-            return 0;
+        // Another instance runs. After an update it may still be the old
+        // version: then this one takes over (0.11.2).
+        const QString other = AppService::otherVersion();
+        const bool older = !other.isEmpty() && other != QCoreApplication::applicationVersion();
+        if (older) {
+            qInfo() << "app: version" << other << "is running; ending it for" << QCoreApplication::applicationVersion();
+            AppService::endOther();
+        }
+        if (!older || !service.registerOnBus()) {
+            if (other.isEmpty())
+                qInfo() << "app: another instance runs (older than 0.11.2 or not answering)";
+            if (background || AppService::showOther())
+                return 0;
+        }
     }
     Settings settings;
     if (background && !settings.background())
