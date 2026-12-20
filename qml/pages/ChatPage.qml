@@ -364,6 +364,22 @@ Page {
         onForwardFailed: page.actionError = qsTr("Could not forward the file (%1)").arg(detail)
     }
 
+    // Calls (0.12): open in the web view until stop point 4 decides the way
+    readonly property bool hasCall: room.data.hasCall === true
+    readonly property bool inCall: (room.data.participantFlags || 0) > 0
+    function openCall() {
+        pageStack.push(Qt.resolvedUrl("CallTestPage.qml"),
+                       { token: page.token, displayName: page.displayName, testBar: false })
+    }
+    Timer {
+        // Whether a call goes on: asked again while the chat is open
+        interval: 15000
+        repeat: true
+        running: page.status === PageStatus.Active && page.testMessages === 0
+                 && Qt.application.state === Qt.ApplicationActive && account.callsEnabled
+        onTriggered: room.refresh()
+    }
+
     function openInfo() {
         var info = pageStack.push(Qt.resolvedUrl("ConversationInfoPage.qml"),
                                   { token: page.token, displayName: page.displayName })
@@ -394,10 +410,37 @@ Page {
         }
     }
 
+    // A call goes on (0.12): tap to join
+    BackgroundItem {
+        id: callBar
+        visible: page.hasCall && account.callsEnabled && page.testMessages === 0
+        anchors.top: header.bottom
+        width: parent.width
+        height: visible ? Theme.itemSizeSmall : 0
+        onClicked: page.openCall()
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.rgba("#3fb950", callBar.highlighted ? 0.45 : 0.25)
+        }
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2 * x
+            anchors.verticalCenter: parent.verticalCenter
+            truncationMode: TruncationMode.Fade
+            text: page.inCall
+                  //: Bar in a chat: the user is in the call (on this or another device)
+                  ? qsTr("📞 You are in the call")
+                  //: Bar in a chat: a call goes on in this conversation
+                  : qsTr("📞 A call is going on · tap to join")
+            color: Theme.primaryColor
+            font.pixelSize: Theme.fontSizeSmall
+        }
+    }
+
     SilicaListView {
         id: list
         anchors {
-            top: header.bottom
+            top: callBar.bottom
             left: parent.left
             right: parent.right
             bottom: panel.top
@@ -436,6 +479,15 @@ Page {
                 //: Chat pulley: search the messages of this conversation
                 text: qsTr("Search messages")
                 onClicked: page.openSearch()
+            }
+            MenuItem {
+                visible: page.testMessages === 0 && account.callsEnabled && !page.readOnly
+                text: page.hasCall
+                      //: Chat pulley: take part in the call going on
+                      ? qsTr("Join the call")
+                      //: Chat pulley: start a call in this conversation
+                      : qsTr("Call")
+                onClicked: page.openCall()
             }
             MenuItem {
                 visible: page.testMessages === 0 && account.callsEnabled

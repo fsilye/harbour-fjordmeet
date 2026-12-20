@@ -17,6 +17,8 @@ WebViewPage {
 
     property string token
     property string displayName
+    // The measuring bar of stop point 4; off for calls from Call / Answer (0.12)
+    property bool testBar: true
 
     allowedOrientations: Orientation.All
 
@@ -25,8 +27,11 @@ WebViewPage {
         Component.onCompleted: checkServer(page.token)
     }
 
+    // The call is open: no more ringing for it
+    Component.onCompleted: if (notifier.ringingToken === page.token) notifier.stopRinging()
+
     DisplayBlanking {
-        preventBlanking: page.status === PageStatus.Active && meter.running
+        preventBlanking: page.status === PageStatus.Active && (meter.running || !page.testBar)
     }
 
     function duration(s) {
@@ -37,8 +42,9 @@ WebViewPage {
 
     Rectangle {
         id: bar
+        visible: page.testBar
         width: parent.width
-        height: Theme.itemSizeSmall
+        height: visible ? Theme.itemSizeSmall : 0
         color: Theme.rgba(Theme.highlightDimmerColor, 0.9)
         z: 1
 

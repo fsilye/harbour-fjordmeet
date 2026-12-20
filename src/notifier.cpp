@@ -3,6 +3,8 @@
 
 #include "notifier.h"
 #include "account.h"
+#include "ocs.h"
+#include "ringer.h"
 #include "settings.h"
 #include "store.h"
 
@@ -32,6 +34,9 @@ const QString LastSeenKey = QStringLiteral("notifier/lastSeenId");
 // With push the server says when there is something; the heartbeat only
 // checks that the websocket is still there
 const int PushMinutes = 30;
+const int RingSeconds = 45;          // as long as Talk keeps calling
+const int CallWatchMs = 4000;
+const qint64 FreshCallSeconds = 120; // an older call notification does not ring
 
 BackgroundActivity::Frequency frequency(int minutes)
 {
@@ -70,7 +75,17 @@ Notifier::Notifier(Account *account, Settings *settings, QObject *parent)
     , m_account(account)
     , m_settings(settings)
     , m_activity(new BackgroundActivity(this))
+    , m_ringer(new Ringer(this))
 {
+    m_ringTimeout.setSingleShot(true);
+    m_ringTimeout.setInterval(RingSeconds * 1000);
+    connect(&m_ringTimeout, &QTimer::timeout, this, [this]() {
+        qCInfo(lcNotify) << "nobody answered" << m_ringingToken;
+        stopRinging();
+        check();   // the missed call shows as a notification
+    });
+    m_ringWatch.setInterval(CallWatchMs);
+    connect(&m_ringWatch, &QTimer::timeout, this, &Notifier::watchCall);
     m_lastSeenId = QSettings().value(LastSeenKey).toLongLong();
     m_lastDnd = settings->doNotDisturb();
 
@@ -224,6 +239,8 @@ void Notifier::check()
                 group.newestId = id;
                 group.time = QDateTime::fromString(str(n, "datetime"), Qt::ISODate);
                 group.call = str(n, "object_type") == QStringLiteral("call");
+                if (group.call)
+                    group.callId = id;
                 const QString subject = str(n, "subject");
                 const QString message = str(n, "message");
                 // Who wrote, for group conversations: Talk names them in the subject
@@ -232,6 +249,8 @@ void Notifier::check()
                         .value(QStringLiteral("name")).toString();
                 const QString room = params.value(QStringLiteral("call")).toObject()
                         .value(QStringLiteral("name")).toString();
+                if (group.call)
+                    group.caller = actor;
                 group.summary = conversationName(token);
                 if (group.summary.isEmpty())
                     group.summary = room.isEmpty() ? subject : room;
@@ -259,6 +278,17 @@ void Notifier::processed(const QList<Group> &groups, qint64 newestId)
     const bool inFront = qApp->applicationState() == Qt::ApplicationActive;
     for (const Group &group : groups) {
         tokens.insert(group.token);
+        // Ringing, or finding out whether to: the call notification stands for it
+        if (group.token == m_ringingToken || m_checkingCalls.contains(group.token))
+            continue;
+        // A new call: rings if the call is still there (also on screen)
+        const bool fresh = !group.time.isValid()
+                || group.time.secsTo(QDateTime::currentDateTime()) < FreshCallSeconds;
+        if (group.call && group.callId == group.newestId && group.newestId > m_lastSeenId && fresh
+                && !quiet()) {
+            checkCall(group, true);
+            continue;
+        }
         // Read on screen: the server takes it away when the chat marks it read
         if (inFront && group.token == m_shownToken)
             continue;
@@ -331,6 +361,118 @@ void Notifier::show(const Group &group, bool loud)
     qCInfo(lcNotify) << "shown" << group.token << group.count << (loud ? "loud" : "quiet");
 }
 
+// Rings only if the conversation has a call now that the user is not in
+void Notifier::checkCall(const Group &group, bool loud)
+{
+    m_checkingCalls.insert(group.token);
+    Ocs::send(this, "GET", Ocs::spreed(QStringLiteral("v4/room/") + Ocs::part(group.token)), QVariantMap(),
+              [this, group, loud](int status, const QJsonValue &data, const QString &detail) {
+        m_checkingCalls.remove(group.token);
+        const QJsonObject room = data.toObject();
+        const bool hasCall = room.value(QStringLiteral("hasCall")).toBool();
+        const bool inCall = room.value(QStringLiteral("participantFlags")).toInt() > 0;
+        qCInfo(lcNotify) << "call in" << group.token << ":" << status << detail
+                         << "hasCall" << hasCall << "in it" << inCall;
+        if (Ocs::ok(status) && hasCall && !inCall && m_ringingToken.isEmpty())
+            startRinging(group);
+        else if (group.token != m_ringingToken)
+            show(group, loud && !(Ocs::ok(status) && inCall));
+    });
+}
+
+void Notifier::startRinging(const Group &group)
+{
+    withdraw(group.token);
+    m_ringingToken = group.token;
+    m_ringingNotification = group.callId;
+    m_ringer->start();
+    Notification *n = new Notification(this);
+    m_callNotification = n;
+    n->setAppName(QStringLiteral("FjordMeet"));
+    n->setAppIcon(QStringLiteral("/usr/share/icons/hicolor/172x172/apps/harbour-fjordmeet.png"));
+    n->setUrgency(Notification::Critical);
+    n->setHintValue(QStringLiteral("x-nemo-display-on"), true);
+    n->setHintValue(QStringLiteral("x-nemo-priority"), 120);
+    const QString who = !group.caller.isEmpty() ? group.caller : group.summary;
+    //: Notification of an incoming call. %1 is who calls
+    const QString title = tr("%1 is calling").arg(who);
+    QString body = group.caller.isEmpty() || group.caller == group.summary
+            //: Notification of an incoming call: a call with one person
+            ? tr("Call in FjordMeet")
+            //: Notification of an incoming call in a group; %1 is the conversation
+            : tr("Call in %1").arg(group.summary);
+    n->setSummary(title);
+    n->setBody(body);
+    n->setPreviewSummary(title);
+    n->setPreviewBody(body);
+    if (group.time.isValid())
+        n->setTimestamp(group.time);
+    const QVariant open = Notification::remoteAction(QStringLiteral("default"), QString(),
+            Service, Path, Interface, QStringLiteral("openConversation"),
+            QVariantList() << group.token << QStringLiteral("answer"));
+    //: Notification button for an incoming call
+    const QVariant answer = Notification::remoteAction(QStringLiteral("answer"), tr("Answer"),
+            Service, Path, Interface, QStringLiteral("openConversation"),
+            QVariantList() << group.token << QStringLiteral("answer"));
+    //: Notification button for an incoming call
+    const QVariant decline = Notification::remoteAction(QStringLiteral("decline"), tr("Decline"),
+            Service, Path, Interface, QStringLiteral("openConversation"),
+            QVariantList() << group.token << QStringLiteral("decline"));
+    n->setRemoteActions(QVariantList() << open << answer << decline);
+    connect(n, &Notification::closed, this, [this, n](uint reason) {
+        if (m_callNotification != n)
+            return;
+        m_callNotification = nullptr;
+        n->deleteLater();
+        // Swiped away: quiet, as Decline but without telling the server
+        if (reason == Notification::DismissedByUser)
+            stopRinging();
+    });
+    n->publish();
+    m_ringTimeout.start();
+    m_ringWatch.start();
+    qCInfo(lcNotify) << "ringing" << group.token << who;
+    emit ringingChanged();
+}
+
+// Answered on another device, or the caller gave up: stop
+void Notifier::watchCall()
+{
+    if (m_ringingToken.isEmpty()) {
+        m_ringWatch.stop();
+        return;
+    }
+    const QString token = m_ringingToken;
+    Ocs::send(this, "GET", Ocs::spreed(QStringLiteral("v4/room/") + Ocs::part(token)), QVariantMap(),
+              [this, token](int status, const QJsonValue &data, const QString &) {
+        if (token != m_ringingToken || !Ocs::ok(status))
+            return;
+        const QJsonObject room = data.toObject();
+        if (!room.value(QStringLiteral("hasCall")).toBool()
+                || room.value(QStringLiteral("participantFlags")).toInt() > 0) {
+            qCInfo(lcNotify) << "call over or answered elsewhere" << token;
+            stopRinging();
+            check();
+        }
+    });
+}
+
+void Notifier::stopRinging()
+{
+    if (m_ringingToken.isEmpty())
+        return;
+    m_ringer->stop();
+    m_ringTimeout.stop();
+    m_ringWatch.stop();
+    if (Notification *n = m_callNotification) {
+        m_callNotification = nullptr;
+        n->close();
+        n->deleteLater();
+    }
+    m_ringingToken.clear();
+    emit ringingChanged();
+}
+
 void Notifier::withdraw(const QString &token)
 {
     Notification *n = m_shown.take(token);
@@ -344,6 +486,25 @@ void Notifier::withdraw(const QString &token)
 void Notifier::action(const QString &token, const QString &mode, const QString &text)
 {
     qCInfo(lcNotify) << "action" << token << mode << (text.isEmpty() ? "" : "with text");
+    if (mode == QStringLiteral("answer")) {
+        if (token == m_ringingToken)
+            stopRinging();
+        withdraw(token);
+        emit callRequested(token);
+        return;
+    }
+    if (mode == QStringLiteral("decline")) {
+        const qint64 id = token == m_ringingToken ? m_ringingNotification : 0;
+        if (token == m_ringingToken)
+            stopRinging();
+        withdraw(token);
+        if (id > 0 && m_account->loggedIn()) {
+            // Gone on the server too, so it does not come back
+            Ocs::send(this, "DELETE", QStringLiteral("/ocs/v2.php/apps/notifications/api/v2/notifications/%1").arg(id),
+                      QVariantMap(), [](int, const QJsonValue &, const QString &) {});
+        }
+        return;
+    }
     if (mode == QStringLiteral("reply") && !text.trimmed().isEmpty()) {
         // The phone may report it twice: by D-Bus and to the notification
         if (m_replied.value(token) == text)

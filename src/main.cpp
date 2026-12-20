@@ -149,6 +149,12 @@ int main(int argc, char *argv[])
             QMetaObject::invokeMethod(root, "openConversation",
                                       Q_ARG(QVariant, token), Q_ARG(QVariant, reply));
     });
+    // Answer on an incoming call (0.12): the call, on top of its chat
+    QObject::connect(&notifier, &Notifier::callRequested, app.data(), [&](const QString &token) {
+        showWindow();
+        if (QObject *root = view->rootObject())
+            QMetaObject::invokeMethod(root, "openCall", Q_ARG(QVariant, token));
+    });
     if (!background)
         showWindow();
     const int result = app->exec();

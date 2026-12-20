@@ -58,11 +58,26 @@ ApplicationWindow {
                        { token: token, displayName: c.displayName, readOnly: c.readOnly,
                          focusOnOpen: reply }, PageStackAction.Immediate)
     }
+    // Answer on an incoming call (0.12): its chat, and the call on top
+    function openCall(token) {
+        if (account.state === Account.Restoring) {
+            pending = { token: token, reply: false, call: true }
+            return
+        }
+        openConversation(token, false)
+        var current = pageStack.currentPage
+        if (current && current.hasOwnProperty("isChatPage"))
+            current.openCall()
+    }
     Connections {
         target: account
         onStateChanged: {
-            if (app.pending && account.state !== Account.Restoring)
-                app.openConversation(app.pending.token, app.pending.reply)
+            if (app.pending && account.state !== Account.Restoring) {
+                if (app.pending.call)
+                    app.openCall(app.pending.token)
+                else
+                    app.openConversation(app.pending.token, app.pending.reply)
+            }
         }
     }
 

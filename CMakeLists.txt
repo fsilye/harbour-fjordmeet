@@ -63,6 +63,8 @@ add_executable(harbour-fjordmeet
     src/outbox.cpp
     src/outbox.h
     src/richtexthelper.cpp
+    src/ringer.cpp
+    src/ringer.h
     src/room.cpp
     src/sharedformat.cpp
     src/signaling.cpp
