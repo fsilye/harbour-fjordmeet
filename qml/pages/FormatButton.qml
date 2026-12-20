@@ -3,7 +3,7 @@
 // First written by the same author for FjordTalk; licensed for FjordMeet
 // under GPL-3.0-or-later by its copyright holder.
 // Changed for FjordMeet: theme icons instead of FjordTalk's line icons,
-// and an emoji (0.12.1).
+// and a smiley for the emoji button (0.12.1, one colour since 0.12.2).
 
 /*!
     FormatButton - a square toolbar button of the rich text editor, showing
@@ -13,7 +13,7 @@
     Properties:
         text (string)     - the letter(s); used when iconSource is empty.
         iconSource (url)  - a theme icon ("image://theme/icon-m-link").
-        emoji (string)    - an emoji, as a Twemoji picture (EmojiCell).
+        smiley (bool)     - a smiley drawn in the theme colour (emoji button).
         checked (bool)    - the format is on.
         bold, italic (bool) - style of the letter.
 
@@ -27,7 +27,7 @@ BackgroundItem {
 
     property string text
     property string iconSource
-    property string emoji
+    property bool smiley
     property bool checked
     property bool bold
     property bool italic
@@ -50,14 +50,42 @@ BackgroundItem {
         font.bold: root.bold
         font.italic: root.italic
         color: root.highlighted || root.checked ? Theme.highlightColor : Theme.primaryColor
-        visible: root.iconSource === "" && root.emoji === ""
+        visible: root.iconSource === "" && !root.smiley
     }
 
-    EmojiCell {
+    // A line drawing in one colour, like the theme icons
+    Canvas {
+        id: smileyCanvas
+
+        readonly property color color: root.highlighted || root.checked ? Theme.highlightColor : Theme.primaryColor
+
         anchors.centerIn: parent
-        size: Theme.iconSizeSmallPlus
-        glyph: root.emoji
-        visible: root.emoji !== ""
+        width: Theme.iconSizeSmallPlus
+        height: width
+        visible: root.smiley
+        onColorChanged: requestPaint()
+        onPaint: {
+            var ctx = getContext("2d")
+            var w = width
+            var line = Math.max(2, Math.round(w / 14))
+            ctx.reset()
+            ctx.strokeStyle = color
+            ctx.fillStyle = color
+            ctx.lineWidth = line
+            ctx.lineCap = "round"
+            ctx.beginPath()
+            ctx.arc(w / 2, w / 2, w / 2 - line, 0, 2 * Math.PI)
+            ctx.stroke()
+            ctx.beginPath()
+            ctx.arc(w * 0.36, w * 0.4, line * 0.9, 0, 2 * Math.PI)
+            ctx.fill()
+            ctx.beginPath()
+            ctx.arc(w * 0.64, w * 0.4, line * 0.9, 0, 2 * Math.PI)
+            ctx.fill()
+            ctx.beginPath()
+            ctx.arc(w / 2, w / 2, w * 0.25, 0.15 * Math.PI, 0.85 * Math.PI)
+            ctx.stroke()
+        }
     }
 
     Image {

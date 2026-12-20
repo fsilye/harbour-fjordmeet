@@ -355,7 +355,9 @@ void Notifier::show(const Group &group, bool loud)
     QVariant reply = Notification::remoteAction(QStringLiteral("reply"), label,
             Service, Path, Interface, QStringLiteral("openConversation"),
             QVariantList() << group.token << QStringLiteral("reply"));
-    Notification::actionSetInputFormat(reply, label, true);
+    // Gives back the action with the text field; it does not change "reply"
+    // itself (before 0.12.2 the result was dropped, so there was no field)
+    reply = Notification::actionSetInputFormat(reply, label, true);
     n->setRemoteActions(QVariantList() << open << reply);
     n->publish();
     qCInfo(lcNotify) << "shown" << group.token << group.count << (loud ? "loud" : "quiet");

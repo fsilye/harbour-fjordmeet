@@ -255,7 +255,7 @@ Column {
         FormatButton {
             visible: root.canEmoji
             width: toolbar.buttonSize
-            emoji: "😀"
+            smiley: true
             onClicked: root.requestEmoji()
         }
     }

@@ -23,3 +23,9 @@ $X g++ -std=c++17 -fPIC -DQT_NO_CAST_FROM_ASCII -Iapp/src $SRC $(ls moc_*.cpp 2>
     $($X pkg-config --cflags --libs Qt5Quick Qt5Qml Qt5Network Qt5DBus Qt5Gui Qt5Sql Qt5Multimedia Qt5WebSockets Qt5Concurrent zlib keepalive nemonotifications-qt5 sailfishsecrets)
 QT_QPA_PLATFORM=minimal $X ./qmlcheck app/qml 2>&1 | grep -v "^QStandardPaths\|XDG_RUNTIME"
 '
+# Enums of the app's C++ types (Account.Restoring) need "import FjordMeet 1.0":
+# without it the function stops with a ReferenceError at run time, which the
+# compile above does not see (the notification bug of 0.12.2)
+for f in $(grep -rlE "\b(Account|SyncEngine|ConversationsModel|ChatModel|Room|Poll|Signaling)\.[A-Z][a-zA-Z]+" qml); do
+    grep -q "import FjordMeet" "$f" || { echo "error: $f uses FjordMeet enums without import FjordMeet 1.0"; exit 1; }
+done

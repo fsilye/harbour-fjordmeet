@@ -1,3 +1,12 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.12.2-1
+- Tapping a FjordMeet notification opens its chat again, not just the
+  app (the main page stopped with an error before it got there). The same
+  fix makes Answer on an incoming call open the call.
+- Replying in the notification works: the Reply button now has its text
+  field (it was lost on the way, so Reply only opened the app).
+- The emoji button in the text editor is a one-colour smiley, like the
+  other buttons, instead of a coloured emoji.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.12.1-1
 - Emoji as pictures, as in PixelFish: turn on "Emoji pictures" in
   Settings and FjordMeet downloads the Twemoji pictures (about 6 MB) and the
