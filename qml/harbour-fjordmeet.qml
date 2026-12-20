@@ -3,6 +3,7 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import Sailfish.Share 1.0
 import "pages"
 
 ApplicationWindow {
@@ -14,6 +15,19 @@ ApplicationWindow {
     Connections {
         target: account
         onOpenBrowser: Qt.openUrlExternally(url)
+    }
+
+    // Shared from Gallery, Files, Camera etc. (the .desktop file's
+    // X-Share-Methods): choose the conversation
+    ShareProvider {
+        method: "fjordmeet"
+        registerName: true
+        capabilities: ["*"]
+        onTriggered: {
+            activate()
+            pageStack.push(Qt.resolvedUrl("pages/SharePage.qml"), { resources: resources },
+                           PageStackAction.Immediate)
+        }
     }
 
     // Back to the front after a while: fetch what has changed

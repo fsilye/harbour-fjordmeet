@@ -237,3 +237,11 @@ void Outbox::complete(const Store::Outgoing &message, const QJsonObject &stored)
     emit sent(message.token, message.referenceId, stored);
     finishedOne();
 }
+
+void Outbox::sendText(const QString &token, const QString &text)
+{
+    const QString trimmed = text.trimmed();
+    if (token.isEmpty() || trimmed.isEmpty())
+        return;
+    send(token, trimmed, 0, QString(), QString());
+}

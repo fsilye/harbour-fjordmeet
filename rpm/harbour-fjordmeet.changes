@@ -1,3 +1,15 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.7-1
+- Pictures in the chat with the server's preview; tap to download and open.
+- Other files show name and size; tap to open, or "Save the file" in the
+  message menu (Downloads/FjordMeet).
+- Attach a file from the phone (the clip by the text field): it is put in
+  your Talk folder on the server and shared to the conversation, as Talk
+  does. The text written becomes the caption on servers that have them.
+- Share to FjordMeet from Gallery, Files, Camera and other apps: choose the
+  conversation, and the files are sent.
+- Voice messages: record with the microphone when the text field is empty,
+  play them in the chat.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.6-1
 - Write: a text field with suggestions when you type @, and a send button.
 - An outbox: messages are kept on the phone and sent in order, also when

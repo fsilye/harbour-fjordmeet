@@ -12,7 +12,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Passed by the RPM spec (-DAPP_VERSION=%{version})
 set(APP_VERSION "dev" CACHE STRING "Application version shown in the app")
 
-find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql LinguistTools REQUIRED)
+find_package(Qt5 COMPONENTS Core DBus Gui Network Qml Quick Sql Multimedia LinguistTools REQUIRED)
 include(FindPkgConfig)
 pkg_search_module(SAILFISH sailfishapp REQUIRED)
 pkg_search_module(SECRETS sailfishsecrets REQUIRED)
@@ -27,6 +27,10 @@ add_executable(harbour-fjordmeet
     src/chatmodel.h
     src/conversationsmodel.cpp
     src/conversationsmodel.h
+    src/filenames.cpp
+    src/filenames.h
+    src/files.cpp
+    src/files.h
     src/framemeter.cpp
     src/framemeter.h
     src/mentionsmodel.cpp
@@ -41,6 +45,8 @@ add_executable(harbour-fjordmeet
     src/store.h
     src/syncengine.cpp
     src/syncengine.h
+    src/voicerecorder.cpp
+    src/voicerecorder.h
 )
 target_include_directories(harbour-fjordmeet PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
@@ -51,7 +57,7 @@ target_compile_definitions(harbour-fjordmeet PRIVATE
     APP_VERSION="${APP_VERSION}"
     QT_NO_CAST_FROM_ASCII
 )
-target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql
+target_link_libraries(harbour-fjordmeet Qt5::DBus Qt5::Gui Qt5::Network Qt5::Qml Qt5::Quick Qt5::Sql Qt5::Multimedia
     ${SAILFISH_LDFLAGS} ${SECRETS_LDFLAGS})
 
 # Translations: translations/harbour-fjordmeet-<lang>.ts -> .qm

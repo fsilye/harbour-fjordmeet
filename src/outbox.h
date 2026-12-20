@@ -37,6 +37,8 @@ public:
     // returns its referenceId
     QString send(const QString &token, const QString &text, qint64 replyTo,
                  const QString &parentActor, const QString &parentText);
+    // Text shared to the app from another app (0.7)
+    Q_INVOKABLE void sendText(const QString &token, const QString &text);
     Q_INVOKABLE void retry(const QString &referenceId);
     Q_INVOKABLE void discard(const QString &referenceId);
 

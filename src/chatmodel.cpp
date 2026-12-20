@@ -309,10 +309,28 @@ ChatModel::Row ChatModel::makeRow(const QJsonObject &message) const
     row.mine = row.actorType == QStringLiteral("users") && row.actorId == m_me;
     row.edited = number(message, "lastEditTimestamp") > 0;
     row.referenceId = str(message, "referenceId");
-    for (const QJsonValue &p : message.value(QStringLiteral("messageParameters")).toObject()) {
-        if (str(p.toObject(), "type") == QStringLiteral("file"))
-            row.hasFile = true;
+    const QJsonObject parameters = message.value(QStringLiteral("messageParameters")).toObject();
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        const QJsonObject p = it.value().toObject();
+        if (str(p, "type") != QStringLiteral("file"))
+            continue;
+        row.hasFile = true;
+        if (row.file.isEmpty()) {
+            // Talk sends some of these as strings
+            const auto value = [&p](const char *key) { return p.value(QLatin1String(key)).toVariant(); };
+            row.file.insert(QStringLiteral("id"), value("id").toString());
+            row.file.insert(QStringLiteral("name"), str(p, "name"));
+            row.file.insert(QStringLiteral("path"), str(p, "path"));
+            row.file.insert(QStringLiteral("mime"), str(p, "mimetype"));
+            row.file.insert(QStringLiteral("size"), value("size").toLongLong());
+            row.file.insert(QStringLiteral("preview"), str(p, "preview-available") == QStringLiteral("yes"));
+            row.file.insert(QStringLiteral("width"), value("width").toInt());
+            row.file.insert(QStringLiteral("height"), value("height").toInt());
+            row.file.insert(QStringLiteral("link"), str(p, "link"));
+            row.fileOnly = str(message, "message").trimmed() == QLatin1Char('{') + it.key() + QLatin1Char('}');
+        }
     }
+    row.voice = row.hasFile && str(message, "messageType") == QStringLiteral("voice-message");
 
     const QJsonObject reactions = message.value(QStringLiteral("reactions")).toObject();
     QVariantList self;
@@ -391,6 +409,9 @@ QVariant ChatModel::data(const QModelIndex &index, int role) const
     case PendingRole: return row.pending;
     case ReferenceIdRole: return row.referenceId;
     case HasFileRole: return row.hasFile;
+    case FileRole: return row.file;
+    case VoiceRole: return row.voice;
+    case FileOnlyRole: return row.fileOnly;
     case ReadStatusRole:
         if (!row.mine || row.system || row.pending || m_testMessages > 0)
             return 0;
@@ -425,6 +446,9 @@ QHash<int, QByteArray> ChatModel::roleNames() const
         { PendingRole, "pending" },
         { ReferenceIdRole, "referenceId" },
         { HasFileRole, "hasFile" },
+        { FileRole, "file" },
+        { VoiceRole, "voice" },
+        { FileOnlyRole, "fileOnly" },
     };
 }
 
@@ -928,8 +952,25 @@ void ChatModel::fillTest()
             params.insert(QStringLiteral("actor"), QJsonObject{ { QStringLiteral("type"), QStringLiteral("user") }, { QStringLiteral("id"), QStringLiteral("kari") }, { QStringLiteral("name"), names.at(0) } });
             params.insert(QStringLiteral("user"), QJsonObject{ { QStringLiteral("type"), QStringLiteral("user") }, { QStringLiteral("id"), QStringLiteral("ola") }, { QStringLiteral("name"), names.at(1) } });
         } else if (n % 17 == 0) {
+            // A picture, a document or a voice message, in turn
+            const int kind = (n / 17) % 3;
+            const QString name = kind == 0 ? QStringLiteral("forside-%1.png").arg(n)
+                               : kind == 1 ? QStringLiteral("Budsjett %1.pdf").arg(n)
+                                           : QStringLiteral("Talk recording %1.ogg").arg(n);
             message.insert(QStringLiteral("message"), QStringLiteral("{file}"));
-            params.insert(QStringLiteral("file"), QJsonObject{ { QStringLiteral("type"), QStringLiteral("file") }, { QStringLiteral("name"), QStringLiteral("forside-%1.png").arg(n) }, { QStringLiteral("link"), QStringLiteral("https://example.org/f/%1").arg(n) } });
+            if (kind == 2)
+                message.insert(QStringLiteral("messageType"), QStringLiteral("voice-message"));
+            params.insert(QStringLiteral("file"), QJsonObject{
+                { QStringLiteral("type"), QStringLiteral("file") },
+                { QStringLiteral("id"), QString::number(1000 + n) },
+                { QStringLiteral("name"), name },
+                { QStringLiteral("path"), QStringLiteral("Talk/") + name },
+                { QStringLiteral("mimetype"), kind == 0 ? QStringLiteral("image/png") : kind == 1 ? QStringLiteral("application/pdf") : QStringLiteral("audio/ogg") },
+                { QStringLiteral("size"), QString::number(48213 + n * 1000) },
+                { QStringLiteral("preview-available"), kind == 0 ? QStringLiteral("yes") : QStringLiteral("no") },
+                { QStringLiteral("width"), QStringLiteral("1200") },
+                { QStringLiteral("height"), QStringLiteral("800") },
+                { QStringLiteral("link"), QStringLiteral("https://example.org/f/%1").arg(n) } });
         } else if (n % 11 == 0) {
             message.insert(QStringLiteral("message"), QStringLiteral("{mention-user1} tar du med skissene?"));
             params.insert(QStringLiteral("mention-user1"), QJsonObject{ { QStringLiteral("type"), QStringLiteral("user") }, { QStringLiteral("id"), people.at(2) }, { QStringLiteral("name"), names.at(2) } });

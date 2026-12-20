@@ -1,0 +1,352 @@
+// Copyright (c) 2026 Frank Paul Silye
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "files.h"
+#include "filenames.h"
+#include "account.h"
+
+#include <QCryptographicHash>
+#include <QDateTime>
+#include <QDesktopServices>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLoggingCategory>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QStandardPaths>
+#include <QUrl>
+#include <QUuid>
+
+Q_LOGGING_CATEGORY(lcFiles, "fjordmeet.files", QtInfoMsg)
+
+namespace {
+int statusOf(QNetworkReply *reply)
+{
+    return reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+}
+
+QString downloadsFolder()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + QStringLiteral("/FjordMeet");
+}
+
+QString cacheFolder()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/files");
+}
+
+QString localFile(const QString &pathOrUrl)
+{
+    const QUrl url(pathOrUrl);
+    return url.isLocalFile() ? url.toLocalFile() : pathOrUrl;
+}
+}
+
+Files *Files::s_instance = nullptr;
+
+Files::Files(Account *account, QObject *parent)
+    : QObject(parent)
+    , m_account(account)
+{
+    s_instance = this;
+}
+
+// The user's file at path (relative to their files) on the server
+QString Files::davUrl(const QString &path) const
+{
+    QString encoded;
+    for (const QString &part : path.split(QLatin1Char('/'), QString::SkipEmptyParts))
+        encoded += QLatin1Char('/') + QString::fromLatin1(QUrl::toPercentEncoding(part));
+    return QStringLiteral("/remote.php/dav/files/")
+            + QString::fromLatin1(QUrl::toPercentEncoding(m_account->userId())) + encoded;
+}
+
+void Files::open(const QString &fileId, const QString &path, const QString &name, qint64 size)
+{
+    download(fileId, path, name, size, Open);
+}
+
+void Files::save(const QString &fileId, const QString &path, const QString &name, qint64 size)
+{
+    download(fileId, path, name, size, Save);
+}
+
+void Files::fetch(const QString &fileId, const QString &path, const QString &name, qint64 size)
+{
+    download(fileId, path, name, size, Fetch);
+}
+
+void Files::download(const QString &fileId, const QString &path, const QString &name, qint64 size, Purpose purpose)
+{
+    if (!m_account->loggedIn() || path.isEmpty() || m_downloads.contains(fileId))
+        return;
+    const QString folder = purpose == Fetch ? cacheFolder() : downloadsFolder();
+    QDir().mkpath(folder);
+    // The same file downloaded before: use it; another file with the same name: number it
+    QString target;
+    for (int n = 1; n < 100; ++n) {
+        const QString candidate = folder + QLatin1Char('/') + FileNames::numbered(FileNames::safe(name), n);
+        const QFileInfo info(candidate);
+        if (!info.exists()) {
+            target = candidate;
+            break;
+        }
+        if (size > 0 && info.size() == size) {
+            const QString url = QUrl::fromLocalFile(candidate).toString();
+            if (purpose == Save)
+                emit saved(fileId, candidate);
+            if (purpose == Open)
+                QDesktopServices::openUrl(QUrl::fromLocalFile(candidate));
+            emit downloaded(fileId, url, purpose == Open);
+            return;
+        }
+    }
+    if (target.isEmpty())
+        return;
+    QNetworkReply *reply = m_account->network()->get(m_account->apiRequest(davUrl(path)));
+    m_downloads.insert(fileId, reply);
+    QFile *file = new QFile(target + QStringLiteral(".part"), reply);
+    if (!file->open(QIODevice::WriteOnly)) {
+        reply->abort();
+        m_downloads.remove(fileId);
+        emit downloadFailed(fileId, file->errorString());
+        return;
+    }
+    qCInfo(lcFiles) << "downloading" << fileId << "to" << target;
+    connect(reply, &QNetworkReply::readyRead, file, [reply, file]() { file->write(reply->readAll()); });
+    connect(reply, &QNetworkReply::downloadProgress, this, [this, fileId, size](qint64 received, qint64 total) {
+        const qint64 all = total > 0 ? total : size;
+        if (all > 0)
+            emit progress(fileId, qreal(received) / all);
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, file, fileId, target, purpose]() {
+        reply->deleteLater();
+        m_downloads.remove(fileId);
+        file->write(reply->readAll());
+        file->close();
+        const int status = statusOf(reply);
+        if (status != 200) {
+            QFile::remove(file->fileName());
+            const QString detail = status == 0 ? reply->errorString() : QString::number(status);
+            qCInfo(lcFiles) << "download" << fileId << "failed" << detail;
+            emit downloadFailed(fileId, detail);
+            return;
+        }
+        QFile::rename(file->fileName(), target);
+        qCInfo(lcFiles) << "downloaded" << fileId;
+        if (purpose == Save)
+            emit saved(fileId, target);
+        if (purpose == Open)
+            QDesktopServices::openUrl(QUrl::fromLocalFile(target));
+        emit downloaded(fileId, QUrl::fromLocalFile(target).toString(), purpose == Open);
+    });
+}
+
+QString Files::newRecordingPath(const QString &conversationName) const
+{
+    QDir().mkpath(cacheFolder());
+    const QString name = FileNames::safe(QStringLiteral("Talk recording from %1 (%2).ogg")
+            .arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss")), conversationName));
+    return cacheFolder() + QLatin1Char('/') + name;
+}
+
+QString Files::uploadName() const
+{
+    return m_hasCurrent ? QFileInfo(m_current.localPath).fileName() : QString();
+}
+
+QString Files::failedName() const
+{
+    return m_hasFailed ? QFileInfo(m_failed.localPath).fileName() : QString();
+}
+
+void Files::upload(const QString &token, const QString &localPath, const QString &caption, bool voiceMessage)
+{
+    Upload u;
+    u.token = token;
+    u.localPath = localFile(localPath);
+    u.caption = caption;
+    u.voice = voiceMessage;
+    if (!QFileInfo(u.localPath).isFile()) {
+        qCInfo(lcFiles) << "not a file:" << u.localPath;
+        return;
+    }
+    m_queue.enqueue(u);
+    emit uploadChanged();
+    startNextUpload();
+}
+
+void Files::retryUpload()
+{
+    if (!m_hasFailed)
+        return;
+    Upload u = m_failed;
+    u.remotePath.clear();
+    u.nameTry = 0;
+    m_hasFailed = false;
+    m_failedDetail.clear();
+    m_queue.prepend(u);
+    emit uploadChanged();
+    startNextUpload();
+}
+
+void Files::dismissFailed()
+{
+    m_hasFailed = false;
+    m_failedDetail.clear();
+    emit uploadChanged();
+}
+
+void Files::startNextUpload()
+{
+    if (m_hasCurrent || m_queue.isEmpty() || !m_account->loggedIn())
+        return;
+    m_current = m_queue.dequeue();
+    m_hasCurrent = true;
+    m_uploadProgress = 0;
+    emit uploadChanged();
+    qCInfo(lcFiles) << "uploading" << m_current.localPath << "to" << m_current.token;
+    ensureFolder(1);
+}
+
+void Files::uploadFailed(const QString &detail)
+{
+    qCInfo(lcFiles) << "upload failed" << detail;
+    m_failed = m_current;
+    m_hasFailed = true;
+    m_failedDetail = detail;
+    m_hasCurrent = false;
+    m_upload = nullptr;
+    emit uploadChanged();
+    startNextUpload();
+}
+
+void Files::uploadDone()
+{
+    const QString token = m_current.token;
+    // Recordings were made for this upload only
+    if (m_current.voice)
+        QFile::remove(m_current.localPath);
+    m_hasCurrent = false;
+    m_upload = nullptr;
+    emit uploadChanged();
+    emit uploaded(token);
+    startNextUpload();
+}
+
+// MKCOL each part of the Talk folder; 405 means it is there already
+void Files::ensureFolder(int depth)
+{
+    const QStringList parts = m_account->attachmentsFolder().split(QLatin1Char('/'), QString::SkipEmptyParts);
+    if (depth > parts.size()) {
+        findFreeName();
+        return;
+    }
+    const QString folder = QLatin1Char('/') + QStringList(parts.mid(0, depth)).join(QLatin1Char('/'));
+    m_upload = m_account->network()->sendCustomRequest(m_account->apiRequest(davUrl(folder)), "MKCOL");
+    QNetworkReply *reply = m_upload;
+    connect(reply, &QNetworkReply::finished, this, [this, reply, depth]() {
+        reply->deleteLater();
+        const int status = statusOf(reply);
+        if (status == 201 || status == 405)
+            ensureFolder(depth + 1);
+        else
+            uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
+    });
+}
+
+// A name not yet in the Talk folder: HEAD until 404
+void Files::findFreeName()
+{
+    ++m_current.nameTry;
+    if (m_current.nameTry > 50) {
+        uploadFailed(QStringLiteral("name"));
+        return;
+    }
+    QString folder = m_account->attachmentsFolder();
+    while (folder.endsWith(QLatin1Char('/')))
+        folder.chop(1);
+    m_current.remotePath = folder + QLatin1Char('/')
+            + FileNames::numbered(FileNames::safe(QFileInfo(m_current.localPath).fileName()), m_current.nameTry);
+    m_upload = m_account->network()->head(m_account->apiRequest(davUrl(m_current.remotePath)));
+    QNetworkReply *reply = m_upload;
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        reply->deleteLater();
+        const int status = statusOf(reply);
+        if (status == 404)
+            put();
+        else if (status == 200)
+            findFreeName();
+        else
+            uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
+    });
+}
+
+void Files::put()
+{
+    m_uploadFile = new QFile(m_current.localPath, this);
+    if (!m_uploadFile->open(QIODevice::ReadOnly)) {
+        const QString error = m_uploadFile->errorString();
+        delete m_uploadFile;
+        m_uploadFile = nullptr;
+        uploadFailed(error);
+        return;
+    }
+    QNetworkRequest request = m_account->apiRequest(davUrl(m_current.remotePath));
+    request.setHeader(QNetworkRequest::ContentLengthHeader, m_uploadFile->size());
+    request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/octet-stream"));
+    m_upload = m_account->network()->put(request, m_uploadFile);
+    m_uploadFile->setParent(m_upload);
+    QNetworkReply *reply = m_upload;
+    connect(reply, &QNetworkReply::uploadProgress, this, [this](qint64 sent, qint64 total) {
+        if (total > 0) {
+            m_uploadProgress = qreal(sent) / total;
+            emit uploadChanged();
+        }
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        reply->deleteLater();
+        m_uploadFile = nullptr;
+        const int status = statusOf(reply);
+        if (status == 201 || status == 204)
+            share();
+        else
+            uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
+    });
+}
+
+// Shares the uploaded file to the conversation: the server posts it as a message
+void Files::share()
+{
+    QJsonObject meta;
+    if (m_current.voice)
+        meta.insert(QStringLiteral("messageType"), QStringLiteral("voice-message"));
+    if (!m_current.caption.trimmed().isEmpty())
+        meta.insert(QStringLiteral("caption"), m_current.caption.trimmed());
+    const QString referenceId = QString::fromLatin1(QCryptographicHash::hash(
+            QUuid::createUuid().toByteArray(), QCryptographicHash::Sha256).toHex());
+    QByteArray body = "shareType=10&shareWith=" + QUrl::toPercentEncoding(m_current.token)
+            + "&path=" + QUrl::toPercentEncoding(m_current.remotePath)
+            + "&referenceId=" + referenceId.toLatin1();
+    if (!meta.isEmpty())
+        body += "&talkMetaData=" + QUrl::toPercentEncoding(
+                    QString::fromUtf8(QJsonDocument(meta).toJson(QJsonDocument::Compact)));
+    QNetworkRequest request = m_account->apiRequest(
+            QStringLiteral("/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json"));
+    request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
+    m_upload = m_account->network()->post(request, body);
+    QNetworkReply *reply = m_upload;
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        reply->deleteLater();
+        const int status = statusOf(reply);
+        if (status == 200) {
+            qCInfo(lcFiles) << "shared" << m_current.remotePath << "to" << m_current.token;
+            uploadDone();
+        } else {
+            uploadFailed(status == 0 ? reply->errorString() : QString::number(status));
+        }
+    });
+}

@@ -47,6 +47,8 @@ class Account : public QObject
     Q_PROPERTY(bool canCreateConversations READ canCreateConversations NOTIFY accountChanged)
     Q_PROPERTY(bool attachmentsAllowed READ attachmentsAllowed NOTIFY accountChanged)
     Q_PROPERTY(int maxMessageLength READ maxMessageLength NOTIFY accountChanged)
+    // Where shared files go in the user's files, e.g. "/Talk"
+    Q_PROPERTY(QString attachmentsFolder READ attachmentsFolder NOTIFY accountChanged)
 
 public:
     enum State {
@@ -98,6 +100,7 @@ public:
     bool canCreateConversations() const { return m_canCreateConversations; }
     bool attachmentsAllowed() const { return m_attachmentsAllowed; }
     int maxMessageLength() const { return m_maxMessageLength; }
+    QString attachmentsFolder() const { return m_attachmentsFolder.isEmpty() ? QStringLiteral("/Talk") : m_attachmentsFolder; }
 
     // Whether the server's Talk has a feature, e.g. "reactions"
     Q_INVOKABLE bool hasFeature(const QString &feature) const { return m_talkFeatures.contains(feature); }
@@ -163,6 +166,7 @@ private:
     bool m_canCreateConversations = false;
     bool m_attachmentsAllowed = false;
     int m_maxMessageLength = 0;
+    QString m_attachmentsFolder;
 };
 
 #endif

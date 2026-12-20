@@ -9,8 +9,15 @@ Exec=harbour-fjordmeet
 Name=FjordMeet
 Comment=Chat and calls with Talk on your Nextcloud server
 Comment[nb]=Chat og samtaler med Talk på Nextcloud-serveren din
+X-Share-Methods=fjordmeet;
 
 [X-Sailjail]
 OrganizationName=io.github.fsilye
 ApplicationName=harbour-fjordmeet
-Permissions=Internet;Secrets
+Permissions=Internet;Secrets;Audio;Microphone;Downloads;UserDirs;RemovableMedia;Sharing
+
+[X-Share Method fjordmeet]
+Description=Send to a conversation
+Description[nb]=Send til en samtale
+Capabilities=image/*;video/*;audio/*;text/*;application/*
+SupportsMultipleFiles=yes

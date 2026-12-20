@@ -13,12 +13,14 @@
 #include "account.h"
 #include "authnetwork.h"
 #include "chatmodel.h"
+#include "files.h"
 #include "framemeter.h"
 #include "mentionsmodel.h"
 #include "outbox.h"
 #include "conversationsmodel.h"
 #include "store.h"
 #include "syncengine.h"
+#include "voicerecorder.h"
 
 int main(int argc, char *argv[])
 {
@@ -37,12 +39,15 @@ int main(int argc, char *argv[])
                                                    QStringLiteral("Use the context property conversations"));
     qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
     qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
+    qmlRegisterType<VoiceRecorder>("FjordMeet", 1, 0, "VoiceRecorder");
     Account account;
     // The local database and keeping it up to date
     SyncEngine sync(&account);
     ConversationsModel conversations(&sync);
     // Sends what the user writes, also what was written offline
     Outbox outbox(&account, &sync);
+    // Downloads, uploads and sharing of files
+    Files files(&account);
     // Avatars are loaded by QML: with the account's login, only for its server
     AuthNetworkFactory networkFactory;
 
@@ -55,6 +60,8 @@ int main(int argc, char *argv[])
     view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
     view->rootContext()->setContextProperty(QStringLiteral("sync"), &sync);
     view->rootContext()->setContextProperty(QStringLiteral("conversations"), &conversations);
+    view->rootContext()->setContextProperty(QStringLiteral("outbox"), &outbox);
+    view->rootContext()->setContextProperty(QStringLiteral("files"), &files);
     view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
     view->setSource(SailfishApp::pathToMainQml());
     view->show();

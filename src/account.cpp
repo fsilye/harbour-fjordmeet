@@ -30,6 +30,7 @@ const QString KeyCallsEnabled = QStringLiteral("account/callsEnabled");
 const QString KeyCanCreate = QStringLiteral("account/canCreateConversations");
 const QString KeyAttachments = QStringLiteral("account/attachmentsAllowed");
 const QString KeyMaxLength = QStringLiteral("account/maxMessageLength");
+const QString KeyAttachmentsFolder = QStringLiteral("account/attachmentsFolder");
 
 // The conversation API FjordMeet is written against (Talk 12 and newer)
 const QString RequiredFeature = QStringLiteral("conversation-v4");
@@ -172,6 +173,7 @@ void Account::restore()
     m_canCreateConversations = settings.value(KeyCanCreate).toBool();
     m_attachmentsAllowed = settings.value(KeyAttachments).toBool();
     m_maxMessageLength = settings.value(KeyMaxLength).toInt();
+    m_attachmentsFolder = settings.value(KeyAttachmentsFolder).toString();
     emit accountChanged();
 
     if (m_server.isEmpty() || m_loginName.isEmpty()) {
@@ -372,6 +374,7 @@ void Account::check(const QString &server, const QString &loginName, const QStri
         m_callsEnabled = call.value(QStringLiteral("enabled")).toBool(true);
         m_canCreateConversations = conversations.value(QStringLiteral("can-create")).toBool(true);
         m_attachmentsAllowed = attachments.value(QStringLiteral("allowed")).toBool(true);
+        m_attachmentsFolder = attachments.value(QStringLiteral("folder")).toString();
         m_maxMessageLength = chat.value(QStringLiteral("max-length")).toInt(32000);
         m_serverVersion = data.value(QStringLiteral("version")).toObject()
                 .value(QStringLiteral("string")).toString();
@@ -444,6 +447,7 @@ void Account::save()
     settings.setValue(KeyCanCreate, m_canCreateConversations);
     settings.setValue(KeyAttachments, m_attachmentsAllowed);
     settings.setValue(KeyMaxLength, m_maxMessageLength);
+    settings.setValue(KeyAttachmentsFolder, m_attachmentsFolder);
 }
 
 void Account::forget()
@@ -460,6 +464,7 @@ void Account::forget()
     settings.remove(KeyCanCreate);
     settings.remove(KeyAttachments);
     settings.remove(KeyMaxLength);
+    settings.remove(KeyAttachmentsFolder);
     m_server.clear();
     m_loginName.clear();
     m_password.clear();
@@ -479,6 +484,7 @@ void Account::clearTalk()
     m_canCreateConversations = false;
     m_attachmentsAllowed = false;
     m_maxMessageLength = 0;
+    m_attachmentsFolder.clear();
 }
 
 // Asks the server to delete the app password; the answer is not awaited.

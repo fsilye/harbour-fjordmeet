@@ -20,7 +20,33 @@ ListItem {
     // The chat page answers these
     signal replyRequested(var id)
     signal editRequested(var id)
+    signal playRequested(var file)
     property bool canWrite: true
+    // The voice message playing on the chat page, and how far (0..1)
+    property string playingId
+    property real playPosition
+
+    readonly property var file: model.file
+    readonly property bool hasPicture: model.hasFile && !model.voice && file.preview === true
+                                       && (file.mime.indexOf("image/") === 0 || file.mime.indexOf("video/") === 0)
+    readonly property bool hasCard: model.hasFile && !hasPicture && !model.voice && !model.deleted
+    readonly property real pictureWidth: Math.min(maxBubble - 2 * pad, width * 0.7)
+    readonly property real pictureHeight: file.width > 0 && file.height > 0
+                                          ? Math.min(pictureWidth * file.height / file.width, pictureWidth * 1.3)
+                                          : pictureWidth * 0.75
+    property real downloadProgress: -1   // -1: not downloading
+
+    function openFile() {
+        downloadProgress = 0
+        files.open(file.id, file.path, file.name, file.size)
+    }
+
+    Connections {
+        target: model.hasFile ? files : null
+        onProgress: if (fileId === item.file.id) item.downloadProgress = fraction
+        onDownloaded: if (fileId === item.file.id) item.downloadProgress = -1
+        onDownloadFailed: if (fileId === item.file.id) item.downloadProgress = -1
+    }
 
     readonly property var chat: ListView.view ? ListView.view.model : null
     // Repeaters below have a model of their own: use these, not model.*
@@ -95,7 +121,11 @@ ListItem {
                 width: Math.min(item.maxBubble,
                                 Math.max(name.visible ? name.implicitWidth : 0,
                                          quote.visible ? quote.implicitWidth : 0,
-                                         messageText.implicitWidth, foot.implicitWidth) + 2 * item.pad)
+                                         picture.visible ? item.pictureWidth : 0,
+                                         card.visible ? card.implicitWidth : 0,
+                                         voice.visible ? voice.implicitWidth : 0,
+                                         messageText.visible ? messageText.implicitWidth : 0,
+                                         foot.implicitWidth) + 2 * item.pad)
                 height: inner.height + 2 * item.pad
                 radius: Theme.paddingMedium
                 color: model.mine ? Theme.rgba(Theme.highlightBackgroundColor, 0.25)
@@ -161,8 +191,99 @@ ListItem {
                         }
                     }
 
+                    // A picture or video: the server's preview; tap to download and open
+                    BackgroundItem {
+                        id: picture
+                        visible: item.hasPicture && !model.deleted
+                        width: item.pictureWidth
+                        height: visible ? item.pictureHeight : 0
+                        onClicked: item.openFile()
+                        Rectangle {
+                            anchors.fill: parent
+                            color: Theme.rgba(Theme.primaryColor, 0.05)
+                        }
+                        Image {
+                            anchors.fill: parent
+                            asynchronous: true
+                            fillMode: Image.PreserveAspectCrop
+                            clip: true
+                            sourceSize.height: 512
+                            // The login is added by the app's network factory
+                            source: picture.visible && account.server !== ""
+                                    ? account.server + "/index.php/core/preview?fileId=" + item.file.id
+                                      + "&x=-1&y=512&a=1"
+                                    : ""
+                        }
+                        ProgressBar {
+                            visible: item.downloadProgress >= 0
+                            anchors.centerIn: parent
+                            width: parent.width
+                            minimumValue: 0
+                            maximumValue: 1
+                            value: item.downloadProgress
+                        }
+                    }
+
+                    // Another file: name and size; tap to download and open
+                    BackgroundItem {
+                        id: card
+                        visible: item.hasCard
+                        readonly property real implicitWidth: cardName.implicitWidth + Theme.paddingMedium
+                        width: parent.width
+                        height: visible ? cardColumn.height + Theme.paddingSmall : 0
+                        onClicked: item.openFile()
+                        Column {
+                            id: cardColumn
+                            width: parent.width
+                            Label {
+                                id: cardName
+                                width: parent.width
+                                text: "📎 " + item.file.name
+                                truncationMode: TruncationMode.Fade
+                                color: Theme.highlightColor
+                            }
+                            Label {
+                                text: item.downloadProgress >= 0
+                                      //: While a file downloads. %1 is the per cent done
+                                      ? qsTr("Downloading %1 %").arg(Math.round(item.downloadProgress * 100))
+                                      : (item.file.size > 0 ? Format.formatFileSize(item.file.size) : "")
+                                visible: text !== ""
+                                font.pixelSize: Theme.fontSizeExtraSmall
+                                color: Theme.secondaryColor
+                            }
+                        }
+                    }
+
+                    // A voice message: play and pause on the chat page's player
+                    Row {
+                        id: voice
+                        visible: model.voice && !model.deleted
+                        readonly property bool playing: item.playingId !== "" && item.playingId === item.file.id
+                        readonly property real implicitWidth: playButton.width + spacing + Theme.itemSizeHuge
+                        spacing: Theme.paddingMedium
+                        IconButton {
+                            id: playButton
+                            icon.source: voice.playing ? "image://theme/icon-m-pause" : "image://theme/icon-m-play"
+                            onClicked: item.playRequested(item.file)
+                        }
+                        Column {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: inner.width - playButton.width - voice.spacing
+                            ProgressBar {
+                                width: parent.width
+                                leftMargin: 0
+                                rightMargin: 0
+                                minimumValue: 0
+                                maximumValue: 1
+                                value: voice.playing ? item.playPosition : 0
+                                indeterminate: item.downloadProgress >= 0
+                            }
+                        }
+                    }
+
                     Label {
                         id: messageText
+                        visible: !(model.fileOnly && !model.deleted)
                         width: parent.width
                         wrapMode: Text.Wrap
                         textFormat: model.deleted ? Text.PlainText : Text.StyledText
@@ -269,6 +390,12 @@ ListItem {
                 //: Message menu: copy the text
                 text: qsTr("Copy")
                 onClicked: Clipboard.text = item.chat.plainText(item.messageId)
+            }
+            MenuItem {
+                visible: item.sent && model.hasFile
+                //: Message menu: download the shared file to Downloads/FjordMeet
+                text: qsTr("Save the file")
+                onClicked: files.save(item.file.id, item.file.path, item.file.name, item.file.size)
             }
             MenuItem {
                 visible: item.sent && model.mine && item.canWrite && !model.hasFile

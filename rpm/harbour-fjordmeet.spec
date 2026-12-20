@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.6
+Version:    0.7
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet
@@ -16,6 +16,13 @@ Requires:   sailfishsecretsdaemon-secretsplugins-default
 Requires:   qt5-plugin-sqldriver-sqlite
 # Conversation pictures that the server sends as SVG
 Requires:   qt5-qtsvg-plugin-imageformat-svg
+# Voice messages: recording and playing (Ogg Vorbis)
+Requires:   qt5-qtmultimedia
+Requires:   qt5-qtdeclarative-import-multimedia
+Requires:   gstreamer1.0-plugins-base
+# Choosing a file to send, and receiving files shared from other apps
+Requires:   sailfish-components-pickers-qt5
+Requires:   sailfishshare-components
 BuildRequires:  pkgconfig(sailfishapp)
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5DBus)
@@ -24,6 +31,7 @@ BuildRequires:  pkgconfig(Qt5Network)
 BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Sql)
+BuildRequires:  pkgconfig(Qt5Multimedia)
 BuildRequires:  pkgconfig(sailfishsecrets)
 BuildRequires:  qt5-qttools-linguist
 BuildRequires:  desktop-file-utils
@@ -35,7 +43,8 @@ chat, files, notifications, and audio and video calls.
 
 This early version shows your conversations, lets you read them as new
 messages come in, and write: also offline, with the messages sent when
-the network is back.
+the network is back. Pictures, files and voice messages can be sent and
+opened, and you can share to a conversation from Gallery, Files and Camera.
 
 FjordMeet is not made by or affiliated with Nextcloud GmbH.
 

@@ -76,7 +76,10 @@ public:
         ReadStatusRole,    // the user's own messages: 0 unknown, 1 sent, 2 read by everybody
         PendingRole,       // 0 sent, 1 waiting in the outbox, 2 refused by the server
         ReferenceIdRole,   // for messages in the outbox
-        HasFileRole        // shares a file: not editable here
+        HasFileRole,       // shares a file: not editable here
+        FileRole,          // {id, name, path, mime, size, preview, width, height, link} or empty
+        VoiceRole,         // a voice message
+        FileOnlyRole       // the text is only the file: show the file, not its name as text
     };
 
     explicit ChatModel(QObject *parent = nullptr);
@@ -164,6 +167,9 @@ private:
         int pending = 0;
         QString referenceId;
         bool hasFile = false;
+        QVariantMap file;
+        bool voice = false;
+        bool fileOnly = false;
         mutable QString html;
         mutable bool htmlReady = false;
     };

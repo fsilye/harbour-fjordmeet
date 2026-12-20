@@ -3,6 +3,8 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import Sailfish.Pickers 1.0
+import QtMultimedia 5.6
 import FjordMeet 1.0
 
 // A conversation's chat (mockup B), newest at the bottom. Shows the stored
@@ -23,6 +25,92 @@ Page {
     property string replyText
     property var editId: 0
     property string actionError
+    // A short message that is not an error ("Saved to Downloads")
+    property bool actionInfo: false
+    function showInfo(text) {
+        actionError = text
+        actionInfo = true
+        errorTimer.restart()
+    }
+
+    // Files (0.7): attach from the phone; the text written becomes the caption
+    readonly property bool canAttach: account.attachmentsAllowed
+    function attach() {
+        var picker = pageStack.push("Sailfish.Pickers.ContentPickerPage", {
+            //: Title of the picker for a file to send
+            title: qsTr("Send a file")
+        })
+        picker.selectedContentPropertiesChanged.connect(function() {
+            var path = picker.selectedContentProperties.filePath
+            if (!path)
+                return
+            var caption = ""
+            if (account.hasFeature("media-caption") && !page.editId) {
+                caption = input.text.trim()
+                input.text = ""
+            }
+            files.upload(page.token, path, caption, false)
+        })
+    }
+
+    // Voice messages: one player for the page; the message shows the position
+    property string playingId
+    property string fetchingVoiceId
+    function playVoice(file) {
+        if (playingId === file.id && player.source != "") {
+            if (player.playbackState === Audio.PlayingState)
+                player.pause()
+            else
+                player.play()
+            return
+        }
+        player.stop()
+        playingId = ""
+        fetchingVoiceId = file.id
+        files.fetch(file.id, file.path, file.name, file.size)
+    }
+
+    Audio {
+        id: player
+        autoLoad: true
+        onStopped: if (position >= duration - 100) page.playingId = ""
+    }
+
+    Connections {
+        target: files
+        onDownloaded: {
+            if (fileId === page.fetchingVoiceId) {
+                page.fetchingVoiceId = ""
+                page.playingId = fileId
+                player.source = localUrl
+                player.play()
+            }
+        }
+        onDownloadFailed: {
+            if (fileId === page.fetchingVoiceId)
+                page.fetchingVoiceId = ""
+            //: %1 is the HTTP status or the network's error
+            page.actionError = qsTr("Could not download the file (%1)").arg(detail)
+            page.actionInfo = false
+            errorTimer.restart()
+        }
+        //: After "Save the file". %1 is the folder
+        onSaved: page.showInfo(qsTr("Saved in %1").arg(localPath))
+    }
+
+    VoiceRecorder {
+        id: recorder
+        onRecorded: if (path !== "") files.upload(page.token, path, "", true)
+        onErrorChanged: {
+            if (error !== "") {
+                //: %1 is the recorder's error
+                page.actionError = qsTr("Could not record (%1)").arg(error)
+                page.actionInfo = false
+                errorTimer.restart()
+            }
+        }
+    }
+    readonly property bool canRecord: account.hasFeature("voice-message-sharing") && account.attachmentsAllowed
 
     function reply(id) {
         editId = 0
@@ -87,12 +175,20 @@ Page {
     Timer {
         id: errorTimer
         interval: 5000
-        onTriggered: page.actionError = ""
+        onTriggered: {
+            page.actionError = ""
+            page.actionInfo = false
+        }
     }
 
     allowedOrientations: Orientation.All
 
     onStatusChanged: {
+        if (status === PageStatus.Deactivating) {
+            player.stop()
+            if (recorder.recording)
+                recorder.cancel()
+        }
         if (testMessages > 0)
             frameMeter.running = status === PageStatus.Active
         // Back to the list: the unread counts have changed
@@ -190,6 +286,9 @@ Page {
             canWrite: page.canWrite
             onReplyRequested: page.reply(id)
             onEditRequested: page.edit(id)
+            onPlayRequested: page.playVoice(file)
+            playingId: page.playingId
+            playPosition: player.duration > 0 ? player.position / player.duration : 0
         }
 
         PushUpMenu {
@@ -258,7 +357,7 @@ Page {
         horizontalAlignment: Text.AlignHCenter
         text: page.actionError
         font.pixelSize: Theme.fontSizeSmall
-        color: Theme.errorColor
+        color: page.actionInfo ? Theme.highlightColor : Theme.errorColor
     }
 
     // New messages below while the user reads older ones
@@ -382,8 +481,114 @@ Page {
             }
         }
 
+        // Sending a file: its name and progress, or why it failed
+        Item {
+            visible: files.uploading || files.failedName !== ""
+            width: panel.width
+            height: visible ? Theme.itemSizeSmall : 0
+            Label {
+                id: uploadLabel
+                x: Theme.horizontalPageMargin
+                y: Theme.paddingSmall
+                width: parent.width - x - (failedButtons.visible ? failedButtons.width : 0) - Theme.horizontalPageMargin
+                truncationMode: TruncationMode.Fade
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: files.uploading ? Theme.highlightColor : Theme.errorColor
+                text: files.uploading
+                      ? (files.uploadsWaiting > 0
+                         //: Sending a file. %1 is its name, %2 how many wait after it
+                         ? qsTr("Sending %1 (+%2)").arg(files.uploadName).arg(files.uploadsWaiting)
+                         //: Sending a file. %1 is its name
+                         : qsTr("Sending %1").arg(files.uploadName))
+                        //: A file could not be sent. %1 its name, %2 the HTTP status or the network's error
+                      : qsTr("Not sent: %1 (%2)").arg(files.failedName).arg(files.failedDetail)
+            }
+            ProgressBar {
+                visible: files.uploading
+                anchors.top: uploadLabel.bottom
+                width: parent.width
+                height: Theme.paddingLarge
+                leftMargin: Theme.horizontalPageMargin
+                rightMargin: Theme.horizontalPageMargin
+                minimumValue: 0
+                maximumValue: 1
+                value: files.uploadProgress
+            }
+            Row {
+                id: failedButtons
+                visible: !files.uploading && files.failedName !== ""
+                anchors {
+                    right: parent.right
+                    rightMargin: Theme.horizontalPageMargin
+                    verticalCenter: parent.verticalCenter
+                }
+                IconButton {
+                    icon.source: "image://theme/icon-m-refresh"
+                    onClicked: files.retryUpload()
+                }
+                IconButton {
+                    icon.source: "image://theme/icon-m-clear"
+                    onClicked: files.dismissFailed()
+                }
+            }
+        }
+
+        // Recording a voice message: the time, throw away or send
+        Item {
+            visible: recorder.recording
+            width: panel.width
+            height: visible ? Theme.itemSizeMedium : 0
+            IconButton {
+                id: cancelRecording
+                x: Theme.horizontalPageMargin - Theme.paddingMedium
+                anchors.verticalCenter: parent.verticalCenter
+                icon.source: "image://theme/icon-m-delete"
+                onClicked: recorder.cancel()
+            }
+            Rectangle {
+                id: recDot
+                anchors {
+                    left: cancelRecording.right
+                    leftMargin: Theme.paddingMedium
+                    verticalCenter: parent.verticalCenter
+                }
+                width: Theme.paddingLarge
+                height: width
+                radius: width / 2
+                color: Theme.errorColor
+                SequentialAnimation on opacity {
+                    running: recorder.recording
+                    loops: Animation.Infinite
+                    NumberAnimation { to: 0.2; duration: 600 }
+                    NumberAnimation { to: 1; duration: 600 }
+                }
+            }
+            Label {
+                anchors {
+                    left: recDot.right
+                    leftMargin: Theme.paddingMedium
+                    verticalCenter: parent.verticalCenter
+                }
+                //: While recording a voice message. %1 is the time, like 0:07
+                text: qsTr("Recording %1").arg(Math.floor(recorder.seconds / 60) + ":"
+                                                + ("0" + recorder.seconds % 60).slice(-2))
+                color: Theme.highlightColor
+            }
+            IconButton {
+                anchors {
+                    right: parent.right
+                    rightMargin: Theme.horizontalPageMargin - Theme.paddingMedium
+                    verticalCenter: parent.verticalCenter
+                }
+                icon.source: "image://theme/icon-m-enter-accept"
+                onClicked: recorder.stop()
+            }
+        }
+
         TextArea {
             id: input
+            visible: !recorder.recording
+            height: visible ? implicitHeight : 0
             width: panel.width
             //: The text field of a chat
             placeholderText: qsTr("Write a message")
@@ -395,10 +600,23 @@ Page {
             onTextChanged: page.updateMentions()
             onCursorPositionChanged: page.updateMentions()
             onActiveFocusChanged: page.updateMentions()
+            leftItem: IconButton {
+                visible: page.canAttach && !page.editId
+                width: visible ? implicitWidth : 0
+                icon.source: "image://theme/icon-m-attach"
+                onClicked: page.attach()
+            }
+            // An empty field with voice messages: the microphone instead
             rightItem: IconButton {
-                enabled: input.text.trim() !== "" && !page.tooLong
-                icon.source: "image://theme/icon-m-enter-accept"
-                onClicked: page.sendInput()
+                readonly property bool mic: input.text.trim() === "" && page.canRecord && !page.editId
+                enabled: mic || (input.text.trim() !== "" && !page.tooLong)
+                icon.source: mic ? "image://theme/icon-m-mic" : "image://theme/icon-m-enter-accept"
+                onClicked: {
+                    if (mic)
+                        recorder.start(files.newRecordingPath(page.displayName))
+                    else
+                        page.sendInput()
+                }
             }
         }
     }
