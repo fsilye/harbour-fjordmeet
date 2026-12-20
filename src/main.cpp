@@ -17,6 +17,8 @@
 #include "framemeter.h"
 #include "mentionsmodel.h"
 #include "outbox.h"
+#include "richtexthelper.h"
+#include "settings.h"
 #include "conversationsmodel.h"
 #include "store.h"
 #include "syncengine.h"
@@ -40,6 +42,8 @@ int main(int argc, char *argv[])
     qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
     qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     qmlRegisterType<VoiceRecorder>("FjordMeet", 1, 0, "VoiceRecorder");
+    qmlRegisterType<RichTextHelper>("FjordMeet", 1, 0, "RichTextHelper");
+    Settings settings;
     Account account;
     // The local database and keeping it up to date
     SyncEngine sync(&account);
@@ -62,6 +66,7 @@ int main(int argc, char *argv[])
     view->rootContext()->setContextProperty(QStringLiteral("conversations"), &conversations);
     view->rootContext()->setContextProperty(QStringLiteral("outbox"), &outbox);
     view->rootContext()->setContextProperty(QStringLiteral("files"), &files);
+    view->rootContext()->setContextProperty(QStringLiteral("settings"), &settings);
     view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
     view->setSource(SailfishApp::pathToMainQml());
     view->show();

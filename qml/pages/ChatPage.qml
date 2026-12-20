@@ -46,8 +46,8 @@ Page {
                 return
             var caption = ""
             if (account.hasFeature("media-caption") && !page.editId) {
-                caption = input.text.trim()
-                input.text = ""
+                caption = input.content().trim()
+                input.clear()
             }
             files.upload(page.token, path, caption, false)
         })
@@ -117,53 +117,51 @@ Page {
         replyId = id
         replyActor = chat.actorName(id)
         replyText = chat.plainText(id)
-        input.forceActiveFocus()
+        input.focusEditor()
     }
     function edit(id) {
         replyId = 0
         editId = id
-        input.text = chat.editableText(id)
-        input.cursorPosition = input.text.length
-        input.forceActiveFocus()
+        input.setText(chat.editableText(id))
+        input.focusEditor()
     }
     function cancelWriting() {
         if (editId)
-            input.text = ""
+            input.clear()
         replyId = 0
         editId = 0
     }
     function sendInput() {
-        var text = input.text
+        var text = input.content()
         if (text.trim() === "" || page.tooLong)
             return
         if (editId)
             chat.editMessage(editId, text)
         else
             chat.send(text, replyId)
-        input.text = ""
+        input.clear()
         replyId = 0
         editId = 0
         mentions.clear()
         list.positionViewAtBeginning()
     }
     readonly property int maxLength: account.maxMessageLength > 0 ? account.maxMessageLength : 32000
-    readonly property bool tooLong: input.text.length > maxLength
+    readonly property bool tooLong: input.textLength > maxLength
 
     // @ before the cursor: suggest people
     function updateMentions() {
-        var before = input.text.substring(0, input.cursorPosition)
+        var before = input.plainText().substring(0, input.cursorPosition)
         var match = /(?:^|\s)@([^\s@"]*)$/.exec(before)
-        if (match && input.activeFocus)
+        if (match && input.focused)
             mentions.find(match[1])
         else
             mentions.clear()
     }
     function insertMention(mention) {
-        var before = input.text.substring(0, input.cursorPosition)
-        var after = input.text.substring(input.cursorPosition)
-        before = before.replace(/@([^\s@"]*)$/, "@" + mention + " ")
-        input.text = before + after
-        input.cursorPosition = before.length
+        var before = input.plainText().substring(0, input.cursorPosition)
+        var match = /@([^\s@"]*)$/.exec(before)
+        if (match)
+            input.replaceBefore(match[0].length, "@" + mention + " ")
         mentions.clear()
     }
 
@@ -303,6 +301,15 @@ Page {
                 //: Opens the conversation in Talk on the web, e.g. to write until the app can
                 text: qsTr("Open in the browser")
                 onClicked: Qt.openUrlExternally(account.server + "/index.php/call/" + page.token)
+            }
+            MenuItem {
+                visible: page.canWrite
+                text: settings.richTextEditor
+                      //: Chat pulley: back to the plain text field
+                      ? qsTr("Simple text editor")
+                      //: Chat pulley: write with bold, italic, headings, lists and links
+                      : qsTr("Rich text editor")
+                onClicked: settings.richTextEditor = !settings.richTextEditor
             }
             MenuItem {
                 visible: page.testMessages === 0
@@ -585,51 +592,31 @@ Page {
             }
         }
 
-        // The clip outside the text field, on its left, so it is easy to hit
-        Item {
+        ChatInput {
+            id: input
             visible: !recorder.recording
             width: panel.width
-            height: visible ? input.height : 0
-
-            IconButton {
-                id: attachButton
-                visible: page.canAttach && !page.editId
-                x: Theme.horizontalPageMargin - Theme.paddingMedium
-                width: visible ? Theme.itemSizeSmall : 0
-                height: Theme.itemSizeSmall
-                // Level with the first line of text, also when the text grows
-                y: Math.max(0, (Math.min(input.height, Theme.itemSizeMedium) - height) / 2)
-                icon.source: "image://theme/icon-m-attach"
-                onClicked: page.attach()
+            //: The text field of a chat
+            placeholderText: qsTr("Write a message")
+            label: page.tooLong
+                   //: Below the text field: the message is longer than the server allows. %1 length, %2 the most
+                   ? qsTr("Too long: %1 of %2 characters").arg(textLength).arg(page.maxLength)
+                   : ""
+            canAttach: page.canAttach && !page.editId
+            canRecord: page.canRecord && !page.editId
+            canSend: !page.tooLong
+            onChanged: page.updateMentions()
+            onSendRequested: page.sendInput()
+            onAttachRequested: page.attach()
+            onMicRequested: recorder.start(files.newRecordingPath(page.displayName))
+            onLinkRequested: {
+                var dialog = pageStack.push(Qt.resolvedUrl("LinkDialog.qml"))
+                dialog.accepted.connect(function() { input.insertLink(dialog.url, dialog.linkText) })
             }
-
-            TextArea {
-                id: input
-                anchors.left: attachButton.visible ? attachButton.right : parent.left
-                anchors.right: parent.right
-                textLeftMargin: attachButton.visible ? Theme.paddingSmall : Theme.horizontalPageMargin
-                //: The text field of a chat
-                placeholderText: qsTr("Write a message")
-                label: page.tooLong
-                       //: Below the text field: the message is longer than the server allows. %1 length, %2 the most
-                       ? qsTr("Too long: %1 of %2 characters").arg(text.length).arg(page.maxLength)
-                       : ""
-                labelVisible: page.tooLong
-                onTextChanged: page.updateMentions()
-                onCursorPositionChanged: page.updateMentions()
-                onActiveFocusChanged: page.updateMentions()
-                // An empty field with voice messages: the microphone instead
-                rightItem: IconButton {
-                    readonly property bool mic: input.text.trim() === "" && page.canRecord && !page.editId
-                    enabled: mic || (input.text.trim() !== "" && !page.tooLong)
-                    icon.source: mic ? "image://theme/icon-m-mic" : "image://theme/icon-m-enter-accept"
-                    onClicked: {
-                        if (mic)
-                            recorder.start(files.newRecordingPath(page.displayName))
-                        else
-                            page.sendInput()
-                    }
-                }
+            Component.onCompleted: setRich(settings.richTextEditor)
+            Connections {
+                target: settings
+                onRichTextEditorChanged: input.setRich(settings.richTextEditor)
             }
         }
     }

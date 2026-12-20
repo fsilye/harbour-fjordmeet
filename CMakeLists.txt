@@ -39,8 +39,12 @@ add_executable(harbour-fjordmeet
     src/messageformat.h
     src/outbox.cpp
     src/outbox.h
+    src/richtexthelper.cpp
+    src/richtexthelper.h
     src/secretstore.cpp
     src/secretstore.h
+    src/settings.cpp
+    src/settings.h
     src/store.cpp
     src/store.h
     src/syncengine.cpp

@@ -207,91 +207,103 @@
         <translation>Kunne ikke ta opp (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="214"/>
+        <location filename="../qml/pages/ChatPage.qml" line="212"/>
         <source>Could not change the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke endret meldingen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="216"/>
+        <location filename="../qml/pages/ChatPage.qml" line="214"/>
         <source>Could not delete the message (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke slettet meldingen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="218"/>
+        <location filename="../qml/pages/ChatPage.qml" line="216"/>
         <source>Could not react (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke reagert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="220"/>
+        <location filename="../qml/pages/ChatPage.qml" line="218"/>
         <source>Could not mark as unread (%1)</source>
         <extracomment>%1 is the HTTP status or the network&apos;s error</extracomment>
         <translation>Fikk ikke markert som ulest (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="254"/>
+        <location filename="../qml/pages/ChatPage.qml" line="252"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation>%1 meldinger · %2 b/s · tregeste %3 ms · %4 trege</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="259"/>
+        <location filename="../qml/pages/ChatPage.qml" line="257"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation>Uten nett · nye meldinger kommer når nettet er tilbake</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="263"/>
+        <location filename="../qml/pages/ChatPage.qml" line="261"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation>Oppdaterer …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="267"/>
+        <location filename="../qml/pages/ChatPage.qml" line="265"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation>Fikk ikke oppdatert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="298"/>
+        <location filename="../qml/pages/ChatPage.qml" line="296"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation>Start målingen på nytt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="304"/>
+        <location filename="../qml/pages/ChatPage.qml" line="302"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation>Åpne i nettleseren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="310"/>
+        <location filename="../qml/pages/ChatPage.qml" line="309"/>
+        <source>Simple text editor</source>
+        <extracomment>Chat pulley: back to the plain text field</extracomment>
+        <translation>Enkel teksteditor</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="311"/>
+        <source>Rich text editor</source>
+        <extracomment>Chat pulley: write with bold, italic, headings, lists and links</extracomment>
+        <translation>Rik teksteditor</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="317"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="328"/>
+        <location filename="../qml/pages/ChatPage.qml" line="335"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation>Starten på samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="338"/>
+        <location filename="../qml/pages/ChatPage.qml" line="345"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation>Fikk ikke hentet meldingene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="340"/>
+        <location filename="../qml/pages/ChatPage.qml" line="347"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation>Ingen meldinger ennå</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="383"/>
+        <location filename="../qml/pages/ChatPage.qml" line="390"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -300,49 +312,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="460"/>
+        <location filename="../qml/pages/ChatPage.qml" line="467"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation>Redigerer meldingen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="462"/>
+        <location filename="../qml/pages/ChatPage.qml" line="469"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation>Svar til %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="500"/>
+        <location filename="../qml/pages/ChatPage.qml" line="507"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation>Sender %1 (+%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="502"/>
+        <location filename="../qml/pages/ChatPage.qml" line="509"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation>Sender %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="504"/>
+        <location filename="../qml/pages/ChatPage.qml" line="511"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation>Ikke sendt: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="573"/>
+        <location filename="../qml/pages/ChatPage.qml" line="580"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation>Tar opp %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="594"/>
+        <location filename="../qml/pages/ChatPage.qml" line="600"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation>Skriv en melding</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="597"/>
+        <location filename="../qml/pages/ChatPage.qml" line="603"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation>For lang: %1 av %2 tegn</translation>
@@ -532,6 +544,29 @@ Section of the conversation list after the favourites</extracomment>
         <source>The server answered with an error (%1).</source>
         <extracomment>Login error: %1 is the HTTP status</extracomment>
         <translation>Serveren svarte med en feil (%1).</translation>
+    </message>
+</context>
+<context>
+    <name>LinkDialog</name>
+    <message>
+        <location filename="../qml/pages/LinkDialog.qml" line="24"/>
+        <source>Insert</source>
+        <translation>Sett inn</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LinkDialog.qml" line="25"/>
+        <source>Link</source>
+        <translation>Lenke</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LinkDialog.qml" line="33"/>
+        <source>Web address</source>
+        <translation>Nettadresse</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LinkDialog.qml" line="45"/>
+        <source>Text to show (optional)</source>
+        <translation>Tekst som vises (valgfritt)</translation>
     </message>
 </context>
 <context>

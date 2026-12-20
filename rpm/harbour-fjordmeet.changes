@@ -1,3 +1,10 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.7.2-1
+- Rich text editor, as in FjordTalk: turn it on in the chat's push-up menu.
+  Buttons above the text box for headings, bold, italic, links and lists;
+  what you see is sent as Markdown.
+- The text box is three lines high and scrolls beyond that, with the clip
+  on its left and send (or the microphone) on its right.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.7.1-1
 - The clip for attaching a file is now outside the text field, on its
   left, with a bigger touch area.

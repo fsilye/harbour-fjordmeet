@@ -20,6 +20,7 @@
 #include "mentionsmodel.h"
 #include "syncengine.h"
 #include "voicerecorder.h"
+#include "richtexthelper.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
@@ -29,6 +30,7 @@ int main(int argc, char **argv) {
     qmlRegisterType<ChatModel>("FjordMeet", 1, 0, "ChatModel");
     qmlRegisterType<MentionsModel>("FjordMeet", 1, 0, "MentionsModel");
     qmlRegisterType<VoiceRecorder>("FjordMeet", 1, 0, "VoiceRecorder");
+    qmlRegisterType<RichTextHelper>("FjordMeet", 1, 0, "RichTextHelper");
     QQmlEngine engine;
     FrameMeter meter;
     engine.rootContext()->setContextProperty(QStringLiteral("frameMeter"), &meter);

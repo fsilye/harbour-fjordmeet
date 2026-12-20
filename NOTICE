@@ -15,6 +15,10 @@ FjordMeet is not made by or affiliated with Nextcloud GmbH. "Nextcloud" and
 "Nextcloud Talk" are trademarks of Nextcloud GmbH. "Talk" is used only to say
 which app on the server FjordMeet works with.
 
+The rich text editor (src/richtexthelper.*, qml/pages/ChatInput.qml,
+FormatButton.qml and LinkDialog.qml) was first written by the same author
+for FjordTalk and is licensed here under GPL-3.0-or-later.
+
 Third-party code
 ----------------
 
