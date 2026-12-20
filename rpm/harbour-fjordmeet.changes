@@ -1,3 +1,8 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.8.1-1
+- Attach a file: the picker now shows your pictures, videos, music and
+  documents. It reads them from the phone's media index, which the sandbox
+  only allows with the MediaIndexing permission; Thumbnails for previews.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.8-1
 - Notifications for new messages and calls: one per conversation, with the
   newest message, how many there are, and Reply (write the answer in the
