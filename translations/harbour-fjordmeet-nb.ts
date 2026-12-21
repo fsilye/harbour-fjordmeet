@@ -441,19 +441,28 @@
     </message>
 </context>
 <context>
-    <name>CallTestPage</name>
+    <name>CallPage</name>
     <message>
-        <location filename="../qml/pages/CallTestPage.qml" line="75"/>
+        <location filename="../qml/pages/CallPage.qml" line="170"/>
+        <source>Leave</source>
+        <extracomment>Call bar: leave the call and close the call page</extracomment>
+        <translation>Forlat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallPage.qml" line="211"/>
         <source>Tap ▶ to measure · tap here for the results</source>
         <extracomment>Call test bar before measuring: tap play to start</extracomment>
         <translation>Trykk ▶ for å måle · trykk her for resultatet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallTestPage.qml" line="77"/>
+        <location filename="../qml/pages/CallPage.qml" line="213"/>
         <source>%1 · CPU %2 % · ↓%3 ↑%4 kbit/s · 🔋%5 %</source>
         <extracomment>Call test bar: duration, app CPU, traffic in and out, battery. Keep it short</extracomment>
         <translation>%1 · CPU %2 % · ↓%3 ↑%4 kbit/s · 🔋%5 %</translation>
     </message>
+</context>
+<context>
+    <name>CallTestPage</name>
 </context>
 <context>
     <name>ChatPage</name>
@@ -551,109 +560,121 @@
         <translation>Kunne ikke videresende filen (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="397"/>
+        <location filename="../qml/pages/ChatPage.qml" line="400"/>
         <source>%1 messages · %2 fps · slowest %3 ms · %4 slow</source>
         <extracomment>Scroll test: %1 messages, %2 frames per second, %3 the slowest frame in ms, %4 frames slower than 33 ms</extracomment>
         <translation>%1 meldinger · %2 b/s · tregeste %3 ms · %4 trege</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="402"/>
+        <location filename="../qml/pages/ChatPage.qml" line="405"/>
         <source>Offline · new messages come when the network is back</source>
         <extracomment>No connection: the chat shows the stored messages; new ones come when the network is back</extracomment>
         <translation>Uten nett · nye meldinger kommer når nettet er tilbake</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="406"/>
+        <location filename="../qml/pages/ChatPage.qml" line="409"/>
         <source>Updating…</source>
         <extracomment>Fetching the newest messages</extracomment>
         <translation>Oppdaterer …</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="410"/>
+        <location filename="../qml/pages/ChatPage.qml" line="413"/>
         <source>Could not update (%1)</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation>Fikk ikke oppdatert (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="435"/>
+        <location filename="../qml/pages/ChatPage.qml" line="453"/>
         <source>📞 You are in the call</source>
         <extracomment>Bar in a chat: the user is in the call (on this or another device)</extracomment>
         <translation>📞 Du er med i samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="437"/>
-        <source>📞 A call is going on · tap to join</source>
+        <location filename="../qml/pages/ChatPage.qml" line="455"/>
+        <source>📞 A call is going on · join</source>
         <extracomment>Bar in a chat: a call goes on in this conversation</extracomment>
-        <translation>📞 En samtale pågår · trykk for å bli med</translation>
+        <translation>📞 En samtale pågår · bli med</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="480"/>
+        <location filename="../qml/pages/ChatPage.qml" line="517"/>
+        <source>Join with video</source>
+        <extracomment>Chat pulley: take part in the call going on, camera on</extracomment>
+        <translation>Bli med med video</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="519"/>
+        <source>Video call</source>
+        <extracomment>Chat pulley: start a call with the camera on</extracomment>
+        <translation>Videosamtale</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="526"/>
+        <source>Join with audio</source>
+        <extracomment>Chat pulley: take part in the call going on, camera off</extracomment>
+        <translation>Bli med med lyd</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="528"/>
+        <source>Audio call</source>
+        <extracomment>Chat pulley: start a call without the camera</extracomment>
+        <translation>Lydsamtale</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="498"/>
         <source>Reset the measurement</source>
         <extracomment>Scroll test: start measuring again</extracomment>
         <translation>Start målingen på nytt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="486"/>
+        <location filename="../qml/pages/ChatPage.qml" line="504"/>
         <source>About the conversation</source>
         <extracomment>Chat pulley: settings and participants of the conversation</extracomment>
         <translation>Om samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="492"/>
+        <location filename="../qml/pages/ChatPage.qml" line="510"/>
         <source>Search messages</source>
         <extracomment>Chat pulley: search the messages of this conversation</extracomment>
         <translation>Søk i meldinger</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="499"/>
-        <source>Join the call</source>
-        <extracomment>Chat pulley: take part in the call going on</extracomment>
-        <translation>Bli med i samtalen</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ChatPage.qml" line="501"/>
-        <source>Call</source>
-        <extracomment>Chat pulley: start a call in this conversation</extracomment>
-        <translation>Ring</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ChatPage.qml" line="507"/>
+        <location filename="../qml/pages/ChatPage.qml" line="534"/>
         <source>Call in the web view (test)</source>
         <extracomment>Chat pulley: stop point 4, the server&apos;s call page in the app&apos;s web view</extracomment>
         <translation>Samtale i nettvisningen (test)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="514"/>
+        <location filename="../qml/pages/ChatPage.qml" line="541"/>
         <source>Open in the browser</source>
         <extracomment>Opens the conversation in Talk on the web, e.g. to write until the app can</extracomment>
         <translation>Åpne i nettleseren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="520"/>
+        <location filename="../qml/pages/ChatPage.qml" line="547"/>
         <source>Update</source>
         <extracomment>Fetch the newest messages again</extracomment>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="538"/>
+        <location filename="../qml/pages/ChatPage.qml" line="565"/>
         <source>The start of the conversation</source>
         <extracomment>Above the first message of a conversation</extracomment>
         <translation>Starten på samtalen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="548"/>
+        <location filename="../qml/pages/ChatPage.qml" line="575"/>
         <source>Could not fetch the messages</source>
         <extracomment>Nothing stored and the messages could not be fetched</extracomment>
         <translation>Fikk ikke hentet meldingene</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="550"/>
+        <location filename="../qml/pages/ChatPage.qml" line="577"/>
         <source>No messages yet</source>
         <extracomment>A conversation without messages</extracomment>
         <translation>Ingen meldinger ennå</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ChatPage.qml" line="593"/>
+        <location filename="../qml/pages/ChatPage.qml" line="620"/>
         <source>↓ %n new message(s)</source>
         <extracomment>Button at the bottom of a chat: %n new messages came below; tap to see them</extracomment>
         <translation>
@@ -662,49 +683,49 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="686"/>
+        <location filename="../qml/pages/ChatPage.qml" line="713"/>
         <source>Editing the message</source>
         <extracomment>Above the text field while changing a message</extracomment>
         <translation>Redigerer meldingen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="688"/>
+        <location filename="../qml/pages/ChatPage.qml" line="715"/>
         <source>Reply to %1</source>
         <extracomment>Above the text field while answering. %1 is who wrote the message</extracomment>
         <translation>Svar til %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="811"/>
+        <location filename="../qml/pages/ChatPage.qml" line="838"/>
         <source>Sending %1 (+%2)</source>
         <extracomment>Sending a file. %1 is its name, %2 how many wait after it</extracomment>
         <translation>Sender %1 (+%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="813"/>
+        <location filename="../qml/pages/ChatPage.qml" line="840"/>
         <source>Sending %1</source>
         <extracomment>Sending a file. %1 is its name</extracomment>
         <translation>Sender %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="815"/>
+        <location filename="../qml/pages/ChatPage.qml" line="842"/>
         <source>Not sent: %1 (%2)</source>
         <extracomment>A file could not be sent. %1 its name, %2 the HTTP status or the network&apos;s error</extracomment>
         <translation>Ikke sendt: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="884"/>
+        <location filename="../qml/pages/ChatPage.qml" line="911"/>
         <source>Recording %1</source>
         <extracomment>While recording a voice message. %1 is the time, like 0:07</extracomment>
         <translation>Tar opp %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="904"/>
+        <location filename="../qml/pages/ChatPage.qml" line="931"/>
         <source>Write a message</source>
         <extracomment>The text field of a chat</extracomment>
         <translation>Skriv en melding</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChatPage.qml" line="907"/>
+        <location filename="../qml/pages/ChatPage.qml" line="934"/>
         <source>Too long: %1 of %2 characters</source>
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation>For lang: %1 av %2 tegn</translation>
@@ -1271,7 +1292,7 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>CoverPage</name>
     <message numerus="yes">
-        <location filename="../qml/cover/CoverPage.qml" line="70"/>
+        <location filename="../qml/cover/CoverPage.qml" line="114"/>
         <source>unread</source>
         <extracomment>Cover: next to the number of unread messages</extracomment>
         <translation>
@@ -2019,42 +2040,72 @@ Settings: notifications for new messages and calls</extracomment>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="141"/>
+        <source>Calls</source>
+        <extracomment>Settings section</extracomment>
+        <translation>Samtaler med lyd og video</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="146"/>
+        <source>Camera for video calls</source>
+        <extracomment>Settings: which camera a video call starts with</extracomment>
+        <translation>Kamera for videosamtaler</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
+        <source>Audio calls start without the camera; it can be turned on in the call.</source>
+        <extracomment>Settings: below &quot;Camera for video calls&quot;</extracomment>
+        <translation>Lydsamtaler starter uten kamera; det kan slås på i samtalen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="152"/>
+        <source>Front camera</source>
+        <extracomment>Settings: the camera on the screen side</extracomment>
+        <translation>Frontkamera</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="154"/>
+        <source>Rear camera</source>
+        <extracomment>Settings: the camera on the back</extracomment>
+        <translation>Bakkamera</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Emoji</source>
         <extracomment>Settings section</extracomment>
         <translation>Emoji</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="148"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="167"/>
         <source>Emoji pictures</source>
         <extracomment>Settings: show emoji as pictures and get an emoji button in the text editor</extracomment>
         <translation>Emoji-bilder</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="150"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="169"/>
         <source>Downloads the Twemoji pictures (about 6 MB) and the emoji names, and shows emoji with them. Adds an emoji button to the text editor. Turn off to delete them.</source>
         <extracomment>Settings: below &quot;Emoji pictures&quot;</extracomment>
         <translation>Laster ned Twemoji-bildene (rundt 6 MB) og emojinavnene, og viser emoji med dem. Legger til en emoji-knapp i teksteditoren. Slå av for å slette dem.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="169"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="188"/>
         <source>Downloading … %1 %</source>
         <extracomment>Settings, emoji: %1 is a percentage</extracomment>
         <translation>Laster ned … %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="181"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Installed · %1 · %2 MB</source>
         <extracomment>Settings, emoji: %1 the versions, %2 the size in MB</extracomment>
         <translation>Installert · %1 · %2 MB</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="185"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="204"/>
         <source>Could not download the emoji: %1</source>
         <extracomment>Settings, emoji: %1 is what went wrong</extracomment>
         <translation>Kunne ikke laste ned emojiene: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="193"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="212"/>
         <source>Try again</source>
         <extracomment>Settings, emoji: download again after it failed</extracomment>
         <translation>Prøv igjen</translation>

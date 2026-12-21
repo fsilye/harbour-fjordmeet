@@ -47,6 +47,11 @@ class Notifier : public QObject
     Q_PROPERTY(QString error READ error NOTIFY statusChanged)
     // Do not disturb is on, here or in the user's status on the server
     Q_PROPERTY(bool quiet READ quiet NOTIFY statusChanged)
+    // The call the user is in now, in the app (0.13): for the cover
+    Q_PROPERTY(QString callToken READ callToken NOTIFY callChanged)
+    Q_PROPERTY(QString callName READ callName NOTIFY callChanged)
+    Q_PROPERTY(QDateTime callStart READ callStart NOTIFY callChanged)
+    Q_PROPERTY(bool callVideo READ callVideo NOTIFY callChanged)
     // The conversation on screen: no notification for it while the app is in front
     Q_PROPERTY(QString shownToken READ shownToken WRITE setShownToken NOTIFY shownTokenChanged)
     // The conversation whose call rings now, else empty (0.12)
@@ -63,6 +68,16 @@ public:
     bool quiet() const;
     QString shownToken() const { return m_shownToken; }
     QString ringingToken() const { return m_ringingToken; }
+    QString callToken() const { return m_callToken; }
+    QString callName() const { return m_callName; }
+    QDateTime callStart() const { return m_callStart; }
+    bool callVideo() const { return m_callVideo; }
+    // From the call page: it opened, it closed
+    Q_INVOKABLE void callStarted(const QString &token, const QString &name, bool video);
+    Q_INVOKABLE void callEnded(const QString &token);
+    // From the cover: leave the call (the call page closes itself)
+    Q_INVOKABLE void requestHangup() { emit hangupRequested(); }
+
     // Stops the ringing (e.g. the call was opened in the app)
     Q_INVOKABLE void stopRinging();
     void setShownToken(const QString &token);
@@ -91,6 +106,8 @@ signals:
     // Answer was tapped: open the call (0.12)
     void callRequested(const QString &token);
     void ringingChanged();
+    void callChanged();
+    void hangupRequested();
     // The user's status as the server or the app just set it (0.12.4)
     void userStatusSeen(const QString &status);
 
@@ -138,6 +155,10 @@ private:
     QDateTime m_lastCheck;
     QString m_error;
     bool m_serverDnd = false;
+    QString m_callToken;
+    QString m_callName;
+    QDateTime m_callStart;
+    bool m_callVideo = false;
     bool m_dndFromServer = false;
     bool m_lastDnd = false;
     QString m_shownToken;

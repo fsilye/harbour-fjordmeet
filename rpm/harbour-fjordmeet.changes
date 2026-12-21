@@ -1,3 +1,17 @@
+* Mon Dec 21 2026 Frank Paul Silye 0.13-1
+- Video and audio calls, still in the server's call page in the web view
+  (way A): the chat pulley has "Video call" and "Audio call" (or "Join
+  with video" / "Join with audio"), and the call bar in the chat has
+  buttons for both. Answering a ringing call joins with audio.
+- The camera and microphone are given to the call page of your own
+  server without asking: the microphone always, the camera for video
+  calls. Other web sites get nothing.
+- Settings: which camera video calls start with, front or rear.
+- In a call: a bar with who you talk with, how long, and Leave; the
+  screen stays on, and a back swipe does not leave the call by mistake.
+- The cover shows the call and its time, with a cover action to leave.
+- A call you are in no longer rings again.
+
 * Mon Dec 21 2026 Frank Paul Silye 0.12.5-1
 - The status and status message set in FjordMeet reach Nextcloud: the
   status is always sent when saving, so it is your own choice on the server

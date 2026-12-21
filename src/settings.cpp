@@ -16,6 +16,7 @@ const QString NotificationsKey = QStringLiteral("settings/notifications");
 const QString KeepRunningKey = QStringLiteral("settings/keepRunning");
 const QString CheckMinutesKey = QStringLiteral("settings/checkMinutes");
 const QString DoNotDisturbKey = QStringLiteral("settings/doNotDisturb");
+const QString CallCameraKey = QStringLiteral("settings/callCamera");
 const QString RecentEmojiKey = QStringLiteral("settings/recentEmoji");
 }
 
@@ -47,7 +48,16 @@ Settings::Settings(QObject *parent)
     , m_checkMinutes(qBound(2, m_settings.value(CheckMinutesKey, 5).toInt(), 60))
     , m_doNotDisturb(m_settings.value(DoNotDisturbKey, false).toBool())
     , m_recentEmoji(m_settings.value(RecentEmojiKey).toStringList())
+    , m_callCamera(m_settings.value(CallCameraKey).toString() == QLatin1String("rear")
+                   ? QStringLiteral("rear") : QStringLiteral("front"))
 {
+}
+
+void Settings::setCallCamera(const QString &camera)
+{
+    const QString value = camera == QLatin1String("rear") ? QStringLiteral("rear") : QStringLiteral("front");
+    if (value != m_callCamera)
+        store(CallCameraKey, m_callCamera = value);
 }
 
 void Settings::useEmoji(const QString &glyph)

@@ -368,7 +368,7 @@ void Notifier::checkCall(const Group &group, bool loud)
         const bool inCall = room.value(QStringLiteral("participantFlags")).toInt() > 0;
         qCInfo(lcNotify) << "call in" << group.token << ":" << status << detail
                          << "hasCall" << hasCall << "in it" << inCall;
-        if (Ocs::ok(status) && hasCall && !inCall && m_ringingToken.isEmpty())
+        if (Ocs::ok(status) && hasCall && !inCall && m_ringingToken.isEmpty() && group.token != m_callToken)
             startRinging(group);
         else if (group.token != m_ringingToken)
             show(group, loud && !(Ocs::ok(status) && inCall));
@@ -534,6 +534,29 @@ void Notifier::markRead(const QString &token)
             QStringLiteral("/ocs/v2.php/apps/spreed/api/v1/chat/") + token + QStringLiteral("/read")),
             QByteArray());
     connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
+}
+
+void Notifier::callStarted(const QString &token, const QString &name, bool video)
+{
+    if (token == m_ringingToken)
+        stopRinging();
+    m_callToken = token;
+    m_callName = name;
+    m_callVideo = video;
+    m_callStart = QDateTime::currentDateTime();
+    qCInfo(lcNotify) << "in call" << token << (video ? "video" : "audio");
+    emit callChanged();
+}
+
+void Notifier::callEnded(const QString &token)
+{
+    if (token != m_callToken)
+        return;
+    m_callToken.clear();
+    m_callName.clear();
+    m_callStart = QDateTime();
+    qCInfo(lcNotify) << "call left" << token;
+    emit callChanged();
 }
 
 void Notifier::serverStatusIs(const QString &status)

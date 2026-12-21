@@ -138,6 +138,25 @@ Page {
 
             SectionHeader {
                 //: Settings section
+                text: qsTr("Calls")
+            }
+
+            ComboBox {
+                //: Settings: which camera a video call starts with
+                label: qsTr("Camera for video calls")
+                currentIndex: settings.callCamera === "rear" ? 1 : 0
+                //: Settings: below "Camera for video calls"
+                description: qsTr("Audio calls start without the camera; it can be turned on in the call.")
+                menu: ContextMenu {
+                    //: Settings: the camera on the screen side
+                    MenuItem { text: qsTr("Front camera"); onClicked: settings.callCamera = "front" }
+                    //: Settings: the camera on the back
+                    MenuItem { text: qsTr("Rear camera"); onClicked: settings.callCamera = "rear" }
+                }
+            }
+
+            SectionHeader {
+                //: Settings section
                 text: qsTr("Emoji")
             }
 

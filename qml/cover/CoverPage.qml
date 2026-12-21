@@ -23,10 +23,27 @@ CoverBackground {
     }
 
     readonly property bool allRead: conversations.unreadMessages === 0
+    // In a call (0.13): the call comes first on the cover
+    readonly property bool inCall: notifier.callToken !== ""
+    property int callSeconds: 0
+    Timer {
+        interval: 1000
+        repeat: true
+        triggeredOnStart: true
+        running: cover.inCall && cover.status === Cover.Active
+        onTriggered: cover.callSeconds = Math.max(0, Math.round((new Date() - notifier.callStart) / 1000))
+    }
+    function duration(s) {
+        var h = Math.floor(s / 3600)
+        var m = Math.floor(s / 60) % 60
+        var r = s % 60
+        return (h > 0 ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r
+    }
 
     // The icon: in the middle when all is read, else large and faint behind
     Image {
         anchors.centerIn: parent
+        visible: !cover.inCall
         anchors.verticalCenterOffset: cover.allRead ? -Theme.paddingLarge : Theme.paddingLarge
         source: "/usr/share/icons/hicolor/172x172/apps/harbour-fjordmeet.png"
         width: parent.width * (cover.allRead ? 0.5 : 1.1)
@@ -38,7 +55,7 @@ CoverBackground {
     }
 
     Label {
-        visible: cover.allRead
+        visible: cover.allRead && !cover.inCall
         anchors {
             horizontalCenter: parent.horizontalCenter
             bottom: parent.bottom
@@ -48,8 +65,35 @@ CoverBackground {
         color: Theme.highlightColor
     }
 
+    // The call going on
     Column {
-        visible: !cover.allRead
+        visible: cover.inCall
+        anchors.centerIn: parent
+        width: parent.width - 2 * Theme.paddingLarge
+        spacing: Theme.paddingMedium
+
+        Image {
+            anchors.horizontalCenter: parent.horizontalCenter
+            source: notifier.callVideo ? "image://theme/icon-m-video" : "image://theme/icon-m-call"
+        }
+        Label {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: notifier.callName
+            truncationMode: TruncationMode.Fade
+            color: Theme.primaryColor
+        }
+        Label {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: cover.duration(cover.callSeconds)
+            font.pixelSize: Theme.fontSizeLarge
+            color: Theme.highlightColor
+        }
+    }
+
+    Column {
+        visible: !cover.allRead && !cover.inCall
         x: Theme.paddingLarge
         y: Theme.paddingLarge
         width: parent.width - 2 * x
@@ -127,8 +171,17 @@ CoverBackground {
         source: "image://theme/icon-status-do-not-disturb"
     }
 
+    // In a call: leave it
     CoverActionList {
-        enabled: account.loggedIn
+        enabled: cover.inCall
+        CoverAction {
+            iconSource: "image://theme/icon-cover-cancel"
+            onTriggered: notifier.requestHangup()
+        }
+    }
+
+    CoverActionList {
+        enabled: account.loggedIn && !cover.inCall
         CoverAction {
             iconSource: "image://theme/icon-cover-refresh"
             onTriggered: sync.syncAll()

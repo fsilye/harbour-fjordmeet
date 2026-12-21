@@ -227,7 +227,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 |---|---|---|---|
 | **0.11** | «Skriver …» over HPB-websocketen (fra 0.5). **Stoppunkt 4: forsøk med vei A.** Talks samtaleside i Sailfish WebView med mikrofon og kamera. Test med og uten HPB, på wifi og mobilnett | C | Beslutning: vei A, B eller C, skrevet ned med målinger |
 | **0.12** | Lydsamtaler, én til én og i gruppe: bli med og forlat, ringing inn og ut (ngfd), øre eller høyttaler, nærhetssensor, demp | C, G | En samtale på 30 minutter uten brudd |
-| **0.13** | Video: fram- og bakkamera, ruter (C), den som snakker får ramme, liggende visning | C | |
+| **0.13** | Video: fram- og bakkamera, ruter (C), den som snakker får ramme, liggende visning. *Bygget på vei A (21.12.2026): samtalesiden i nettvisningen, kamera og mikrofon gis automatisk til egen server, kameravalg i Settings, samtalelinje med Forlat, cover under samtale.* | C | |
 | **0.14** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |
 | **0.15** | Robusthet: bytte mellom wifi og mobil under samtalen, TURN, samtale i bakgrunnen, Bluetooth-headset | | **Stoppunkt 5:** samtale mens telefonen bytter nett |
 

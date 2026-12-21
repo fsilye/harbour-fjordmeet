@@ -24,6 +24,8 @@ class Settings : public QObject
     Q_PROPERTY(int checkMinutes READ checkMinutes WRITE setCheckMinutes NOTIFY changed)
     // Notifications without sound and banner
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY changed)
+    // The camera a video call starts with: "front" or "rear" (0.13)
+    Q_PROPERTY(QString callCamera READ callCamera WRITE setCallCamera NOTIFY changed)
     // The emoji chosen last in the emoji picker, newest first (0.12.1)
     Q_PROPERTY(QStringList recentEmoji READ recentEmoji NOTIFY recentEmojiChanged)
 
@@ -48,6 +50,8 @@ public:
     void setCheckMinutes(int minutes);
     bool doNotDisturb() const { return m_doNotDisturb; }
     void setDoNotDisturb(bool on);
+    QString callCamera() const { return m_callCamera; }
+    void setCallCamera(const QString &camera);
     QStringList recentEmoji() const { return m_recentEmoji; }
     // Puts an emoji first in recentEmoji (at most 20 are kept)
     Q_INVOKABLE void useEmoji(const QString &glyph);
@@ -69,6 +73,7 @@ private:
     int m_checkMinutes = 5;
     bool m_doNotDisturb = false;
     QStringList m_recentEmoji;
+    QString m_callCamera;
 };
 
 #endif

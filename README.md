@@ -5,7 +5,7 @@ for Sailfish OS: conversations, chat, files, notifications, and audio and video
 calls with the people on your own Nextcloud server. It is a native Silica app
 that talks to the server through Talk's documented APIs.
 
-**Early work.** Version 0.12.5 shows your conversations, lets you read them as new
+**Early work.** Version 0.13 shows your conversations, lets you read them as new
 messages come in and write, also offline: messages wait in an outbox. Pictures, files and
 voice messages can be sent and opened, and other apps can share to a conversation.
 Notifications come also while the app is closed (push with notify_push, else polling).
@@ -13,7 +13,8 @@ New conversations, participants and roles, archive, leave and delete. Polls, wha
 shared in a conversation, message search and forwarding. "Is typing" with the
 server's signaling server, and a test of calls in the web view
 ([docs/STOPPUNKT4.md](docs/STOPPUNKT4.md)). Incoming calls ring, with Answer and
-Decline; the call opens in the web view for now. Emoji can be shown as
+Decline. Video and audio calls run in the server's call page in a web
+view, with the camera and microphone given to your own server only. Emoji can be shown as
 Twemoji pictures, with an emoji picker in the text editor: they are downloaded
 only when turned on in Settings (CC-BY 4.0, not part of the package). My Account
 shows your status and status message, which can be changed, and the space used. The plan
