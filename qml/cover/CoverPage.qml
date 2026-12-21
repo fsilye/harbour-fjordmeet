@@ -3,16 +3,18 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../pages"
 
-// The cover (mockup H): how many unread messages, and the newest
-// conversations with unread messages; the icon when everything is read.
-// A call in progress comes here with calls (0.11 and later).
+// The cover (mockup H): the icon when everything is read; else how many
+// unread messages and the three latest conversations (channels or direct
+// messages) with unread messages, over the icon as a faint background
+// picture (0.12.5).
 CoverBackground {
     id: cover
 
     property var unread: []
     function refresh() {
-        unread = conversations.unreadList(4)
+        unread = conversations.unreadList(3)
     }
     Component.onCompleted: refresh()
     Connections {
@@ -22,16 +24,17 @@ CoverBackground {
 
     readonly property bool allRead: conversations.unreadMessages === 0
 
+    // The icon: in the middle when all is read, else large and faint behind
     Image {
-        visible: cover.allRead
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -Theme.paddingLarge
+        anchors.verticalCenterOffset: cover.allRead ? -Theme.paddingLarge : Theme.paddingLarge
         source: "/usr/share/icons/hicolor/172x172/apps/harbour-fjordmeet.png"
-        width: parent.width * 0.5
+        width: parent.width * (cover.allRead ? 0.5 : 1.1)
         height: width
-        sourceSize.width: width
-        sourceSize.height: height
-        opacity: 0.8
+        sourceSize.width: 172
+        sourceSize.height: 172
+        opacity: cover.allRead ? 0.8 : 0.15
+        Behavior on opacity { FadeAnimation {} }
     }
 
     Label {
@@ -50,7 +53,7 @@ CoverBackground {
         x: Theme.paddingLarge
         y: Theme.paddingLarge
         width: parent.width - 2 * x
-        spacing: Theme.paddingSmall
+        spacing: Theme.paddingMedium
 
         Row {
             spacing: Theme.paddingMedium
@@ -73,13 +76,42 @@ CoverBackground {
 
         Repeater {
             model: cover.unread
-            Label {
+            Item {
                 width: parent.width
-                text: (modelData.mention ? "@ " : "") + modelData.displayName
-                truncationMode: TruncationMode.Fade
-                font.pixelSize: Theme.fontSizeSmall
-                font.bold: modelData.mention
-                color: Theme.primaryColor
+                height: Math.max(face.height, name.height)
+
+                ConversationAvatar {
+                    id: face
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: Theme.iconSizeSmallPlus
+                    token: modelData.token
+                    type: modelData.type
+                    name: modelData.name
+                    displayName: modelData.displayName
+                    avatarVersion: modelData.avatarVersion
+                }
+                Label {
+                    id: name
+                    anchors {
+                        left: face.right
+                        leftMargin: Theme.paddingSmall
+                        right: number.left
+                        rightMargin: Theme.paddingSmall
+                        verticalCenter: parent.verticalCenter
+                    }
+                    text: modelData.displayName
+                    truncationMode: TruncationMode.Fade
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    font.bold: modelData.mention
+                    color: Theme.primaryColor
+                }
+                Label {
+                    id: number
+                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    text: (modelData.mention ? "@" : "") + (modelData.unread > 99 ? "99+" : modelData.unread)
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.highlightColor
+                }
             }
         }
     }

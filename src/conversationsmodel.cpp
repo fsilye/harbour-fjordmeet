@@ -80,9 +80,14 @@ QVariantList ConversationsModel::unreadList(int max) const
     });
     QVariantList list;
     for (int i = 0; i < unread.size() && i < max; ++i) {
-        list << QVariantMap{ { QStringLiteral("displayName"), unread.at(i).displayName },
-                             { QStringLiteral("unread"), unread.at(i).unread },
-                             { QStringLiteral("mention"), unread.at(i).unreadMention } };
+        const Store::Conversation &c = unread.at(i);
+        list << QVariantMap{ { QStringLiteral("token"), c.token },
+                             { QStringLiteral("type"), c.type },
+                             { QStringLiteral("name"), c.name },
+                             { QStringLiteral("displayName"), c.displayName },
+                             { QStringLiteral("avatarVersion"), c.avatarVersion },
+                             { QStringLiteral("unread"), c.unread },
+                             { QStringLiteral("mention"), c.unreadMention } };
     }
     return list;
 }

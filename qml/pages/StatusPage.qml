@@ -23,6 +23,12 @@ Dialog {
             return "never"
         return at.toDateString() === new Date().toDateString() ? "day" : "week"
     }
+    // What the server has now, to see what was changed
+    readonly property string startIcon: myAccount.icon
+    readonly property string startMessage: myAccount.message
+    property string startKind
+    Component.onCompleted: startKind = kind
+    // A ready-made message was chosen (its text and time may still be edited)
     property bool messageTouched: false
 
     function choosePredefined(p) {
@@ -33,12 +39,20 @@ Dialog {
         messageTouched = true
     }
 
+    // The keyboard may still hold the last word (predictive text): put it
+    // into the field before it is read
+    onAcceptPendingChanged: if (acceptPending) Qt.inputMethod.commit()
+
     onAccepted: {
-        if (chosen !== myAccount.status)
-            myAccount.setStatus(chosen)
-        if (!messageTouched)
-            return
+        Qt.inputMethod.commit()
+        // Always: so it is the user's own choice on the server, not the
+        // automatic one (before 0.12.5 an unchanged choice was not sent)
+        myAccount.setStatus(chosen)
+        if (!twemoji.installed)
+            icon = iconField.text.trim()
         var text = messageField.text.trim()
+        if (!messageTouched && text === startMessage && icon === startIcon && kind === startKind)
+            return
         if (text === "") {
             if (myAccount.message !== "" || myAccount.icon !== "")
                 myAccount.clearMessage()
@@ -163,7 +177,6 @@ Dialog {
                     //: Status page: the field for the status message's emoji
                     label: qsTr("Emoji")
                     placeholderText: "😶"
-                    onTextChanged: if (activeFocus) { dialog.icon = text; dialog.messageTouched = true }
                 }
                 TextField {
                     id: messageField
@@ -172,7 +185,6 @@ Dialog {
                     //: Status page: placeholder of the status message
                     placeholderText: qsTr("What is your status?")
                     label: qsTr("Status message")
-                    onTextChanged: if (activeFocus) dialog.messageTouched = true
                     EnterKey.iconSource: "image://theme/icon-m-enter-close"
                     EnterKey.onClicked: focus = false
                 }

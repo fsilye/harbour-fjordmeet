@@ -1271,7 +1271,7 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>CoverPage</name>
     <message numerus="yes">
-        <location filename="../qml/cover/CoverPage.qml" line="67"/>
+        <location filename="../qml/cover/CoverPage.qml" line="70"/>
         <source>unread</source>
         <extracomment>Cover: next to the number of unread messages</extracomment>
         <translation>
@@ -2132,92 +2132,92 @@ Settings: notifications for new messages and calls</extracomment>
 <context>
     <name>StatusPage</name>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="67"/>
+        <location filename="../qml/pages/StatusPage.qml" line="81"/>
         <source>Save</source>
         <extracomment>Status page: accept button</extracomment>
         <translation>Lagre</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="69"/>
+        <location filename="../qml/pages/StatusPage.qml" line="83"/>
         <source>Status</source>
         <extracomment>Status page title</extracomment>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="79"/>
+        <location filename="../qml/pages/StatusPage.qml" line="93"/>
         <source>Shown to others in Talk, as on the web.</source>
         <extracomment>Status page: below the title</extracomment>
         <translation>Vises for andre i Talk, som på nettet.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="89"/>
+        <location filename="../qml/pages/StatusPage.qml" line="103"/>
         <source>Notifications without sound or banner, also on the phone. The same as Do not disturb in Settings.</source>
         <extracomment>Status page: below &quot;Do not disturb&quot;</extracomment>
         <translation>Varsler uten lyd eller banner, også på telefonen. Det samme som Ikke forstyrr i Innstillinger.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="91"/>
+        <location filename="../qml/pages/StatusPage.qml" line="105"/>
         <source>Looks offline to others</source>
         <extracomment>Status page: below &quot;Invisible&quot;</extracomment>
         <translation>Ser frakoblet ut for andre</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="130"/>
-        <location filename="../qml/pages/StatusPage.qml" line="174"/>
+        <location filename="../qml/pages/StatusPage.qml" line="144"/>
+        <location filename="../qml/pages/StatusPage.qml" line="187"/>
         <source>Status message</source>
         <extracomment>Status page section</extracomment>
         <translation>Statusmelding</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="164"/>
+        <location filename="../qml/pages/StatusPage.qml" line="178"/>
         <source>Emoji</source>
         <extracomment>Status page: the field for the status message&apos;s emoji</extracomment>
         <translation>Emoji</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="173"/>
+        <location filename="../qml/pages/StatusPage.qml" line="186"/>
         <source>What is your status?</source>
         <extracomment>Status page: placeholder of the status message</extracomment>
         <translation>Hva er statusen din?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="228"/>
+        <location filename="../qml/pages/StatusPage.qml" line="240"/>
         <source>Do not clear</source>
         <extracomment>Status page: the message stays until it is changed</extracomment>
         <translation>Ikke fjern</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="230"/>
+        <location filename="../qml/pages/StatusPage.qml" line="242"/>
         <source>30 minutes</source>
         <extracomment>Status page: clear the message after</extracomment>
         <translation>30 minutter</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="232"/>
+        <location filename="../qml/pages/StatusPage.qml" line="244"/>
         <source>1 hour</source>
         <extracomment>Status page: clear the message after</extracomment>
         <translation>1 time</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="234"/>
+        <location filename="../qml/pages/StatusPage.qml" line="246"/>
         <source>4 hours</source>
         <extracomment>Status page: clear the message after</extracomment>
         <translation>4 timer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="236"/>
+        <location filename="../qml/pages/StatusPage.qml" line="248"/>
         <source>Today</source>
         <extracomment>Status page: clear the message at the end of today</extracomment>
         <translation>I dag</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="238"/>
+        <location filename="../qml/pages/StatusPage.qml" line="250"/>
         <source>This week</source>
         <extracomment>Status page: clear the message at the end of this week</extracomment>
         <translation>Denne uken</translation>
     </message>
     <message>
-        <location filename="../qml/pages/StatusPage.qml" line="241"/>
+        <location filename="../qml/pages/StatusPage.qml" line="253"/>
         <source>Clear after</source>
         <extracomment>Status page: when the status message goes away</extracomment>
         <translation>Fjern etter</translation>

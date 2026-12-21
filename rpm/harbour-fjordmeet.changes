@@ -1,3 +1,16 @@
+* Mon Dec 21 2026 Frank Paul Silye 0.12.5-1
+- The status and status message set in FjordMeet reach Nextcloud: the
+  status is always sent when saving, so it is your own choice on the server
+  and not the automatic one (an unchanged "Online" was not sent before),
+  and the last word from the keyboard is in the message (predictive text
+  was not committed). The answers no longer put an older status or
+  message back in the app.
+- While FjordMeet is in front it tells the server you are active, as Talk
+  on the web does, so your automatic status is "Online" there too.
+- Cover: the three latest channels or direct messages with unread
+  messages, each with its picture and number; the icon is then a faint
+  background picture behind them.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.12.4-1
 - My Account, after the new mockups I-K: your picture with your status,
   name, user and server; the status and status message; the server's

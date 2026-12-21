@@ -9,6 +9,7 @@
 #include "statusformat.h"
 
 #include <QBuffer>
+#include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QLoggingCategory>
@@ -43,8 +44,36 @@ MyAccount::MyAccount(Account *account, Notifier *notifier, QObject *parent)
             emit statusChanged();
         }
     });
+    m_heartbeat.setInterval(5 * 60 * 1000);
+    connect(&m_heartbeat, &QTimer::timeout, this, &MyAccount::heartbeat);
+    auto follow = [this]() {
+        const bool front = qApp->applicationState() == Qt::ApplicationActive && m_account->loggedIn()
+                && m_account->hasUserStatus();
+        if (front && !m_heartbeat.isActive()) {
+            m_heartbeat.start();
+            heartbeat();
+        } else if (!front) {
+            m_heartbeat.stop();
+        }
+    };
+    connect(qApp, &QGuiApplication::applicationStateChanged, this, follow);
+    connect(account, &Account::stateChanged, this, follow);
     if (account->loggedIn())
         refresh();
+}
+
+void MyAccount::heartbeat()
+{
+    if (!m_account->loggedIn() || !m_account->hasUserStatus())
+        return;
+    Ocs::send(this, "PUT", statusApi(QStringLiteral("heartbeat")),
+              QVariantMap { { QStringLiteral("status"), QStringLiteral("online") } },
+              [this](int code, const QJsonValue &data, const QString &) {
+        qCInfo(lcAccount) << "heartbeat" << code;
+        // 200 with the status when it is automatic; 204 when the user chose one
+        if (code == 200 && data.isObject() && data.toObject().contains(QStringLiteral("status")))
+            read(data.toObject());
+    });
 }
 
 void MyAccount::reset()
@@ -84,16 +113,18 @@ void MyAccount::setError(const QString &error)
     emit errorChanged();
 }
 
-void MyAccount::read(const QJsonObject &data)
+void MyAccount::read(const QJsonObject &data, bool withStatus)
 {
-    m_status = data.value(QStringLiteral("status")).toString();
+    if (withStatus)
+        m_status = data.value(QStringLiteral("status")).toString();
     m_icon = data.value(QStringLiteral("icon")).toString();
     m_message = data.value(QStringLiteral("message")).toString();
     m_messageId = data.value(QStringLiteral("messageId")).toString();
     const qint64 clearAt = qint64(data.value(QStringLiteral("clearAt")).toDouble());
     m_clearAt = clearAt > 0 ? QDateTime::fromMSecsSinceEpoch(clearAt * 1000) : QDateTime();
     emit statusChanged();
-    m_notifier->serverStatusIs(m_status);
+    if (withStatus)
+        m_notifier->serverStatusIs(m_status);
 }
 
 void MyAccount::refresh(bool details)
@@ -191,15 +222,14 @@ void MyAccount::setStatus(const QString &status)
     Ocs::send(this, "PUT", statusApi(QStringLiteral("user_status/status")),
               QVariantMap { { QStringLiteral("statusType"), status } },
               [this, status](int code, const QJsonValue &data, const QString &detail) {
-        qCInfo(lcAccount) << "status" << status << code;
+        qCInfo(lcAccount) << "status" << status << code << detail;
         if (Ocs::ok(code)) {
-            if (data.isObject() && data.toObject().contains(QStringLiteral("status")))
-                read(data.toObject());
-            else {
-                m_status = status;
-                emit statusChanged();
-                m_notifier->serverStatusIs(status);
-            }
+            // Only the status: the message in this answer may be from
+            // before a message change sent at the same time
+            const QString now = data.toObject().value(QStringLiteral("status")).toString();
+            m_status = now.isEmpty() ? status : now;
+            emit statusChanged();
+            m_notifier->serverStatusIs(m_status);
             emit saved();
         }
         end(code, detail);
@@ -220,9 +250,9 @@ void MyAccount::setMessage(const QString &icon, const QString &message, const QS
     begin();
     Ocs::send(this, "PUT", statusApi(QStringLiteral("user_status/message/custom")), params,
               [this](int code, const QJsonValue &data, const QString &detail) {
-        qCInfo(lcAccount) << "custom message" << code;
+        qCInfo(lcAccount) << "custom message" << code << detail;
         if (Ocs::ok(code)) {
-            read(data.toObject());
+            read(data.toObject(), false);
             emit saved();
         }
         end(code, detail);
@@ -241,9 +271,9 @@ void MyAccount::setPredefined(const QString &id, const QString &clearKind)
     begin();
     Ocs::send(this, "PUT", statusApi(QStringLiteral("user_status/message/predefined")), params,
               [this](int code, const QJsonValue &data, const QString &detail) {
-        qCInfo(lcAccount) << "predefined message" << code;
+        qCInfo(lcAccount) << "predefined message" << code << detail;
         if (Ocs::ok(code)) {
-            read(data.toObject());
+            read(data.toObject(), false);
             emit saved();
         }
         end(code, detail);

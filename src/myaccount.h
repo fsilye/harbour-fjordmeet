@@ -6,6 +6,7 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <QTimer>
 #include <QVariantList>
 
 class Account;
@@ -80,12 +81,15 @@ signals:
     void saved();
 
 private:
-    void read(const QJsonObject &data);
+    // withStatus false: only the message (the answer to a message change
+    // may carry the status from before a change sent at the same time)
+    void read(const QJsonObject &data, bool withStatus = true);
     void fetchTalkFolder();
     void begin();
     void end(int status, const QString &detail);
     void setError(const QString &error);
     void reset();
+    void heartbeat();
 
     Account *m_account;
     Notifier *m_notifier;
@@ -101,6 +105,9 @@ private:
     qint64 m_talkFolderSize = -1;
     int m_pending = 0;
     QString m_error;
+    // Tells the server the user is active while the app is in front, as
+    // Talk on the web does, so the automatic status is right (0.12.5)
+    QTimer m_heartbeat;
 };
 
 #endif
