@@ -42,6 +42,12 @@ Label {
         case Account.ServerError:
             //: Login error: %1 is the HTTP status
             return qsTr("The server answered with an error (%1).").arg(detail)
+        case Account.BadLink:
+            //: Login error: a QR code or pasted text that is not Nextcloud's login link for an app password
+            return qsTr("This is not a login code from Nextcloud. Use the QR code from Settings > Security > Devices & sessions on your server.")
+        case Account.Refused:
+            //: Login error: the server answered 401 to the new login
+            return qsTr("The server did not accept the login. If it came from a QR code, make a new app password and try again.")
         default:
             return ""
         }

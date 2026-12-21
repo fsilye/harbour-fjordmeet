@@ -1,0 +1,1 @@
+nc://login/user:frank.silye&password:Ab3dE-fGh5J-kLm7N-pQr9S-tUv2W&server:https://sky.example.no

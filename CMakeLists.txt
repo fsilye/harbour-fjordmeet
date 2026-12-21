@@ -77,6 +77,12 @@ add_executable(harbour-fjordmeet
     src/sharedformat.h
     src/statusformat.cpp
     src/statusformat.h
+    src/loginlink.cpp
+    src/loginlink.h
+    src/qrdecoder.cpp
+    src/qrdecoder.h
+    src/qrscanner.cpp
+    src/qrscanner.h
     src/shareditemsmodel.cpp
     src/shareditemsmodel.h
     src/room.h

@@ -32,6 +32,7 @@
 #include "callmeter.h"
 #include "settings.h"
 #include "myaccount.h"
+#include "qrscanner.h"
 #include "twemoji.h"
 #include "conversationsmodel.h"
 #include "store.h"
@@ -68,6 +69,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<MessageSearchModel>("FjordMeet", 1, 0, "MessageSearchModel");
     qmlRegisterType<Signaling>("FjordMeet", 1, 0, "Signaling");
     qmlRegisterType<CallMeter>("FjordMeet", 1, 0, "CallMeter");
+    qmlRegisterType<QrScanner>("FjordMeet", 1, 0, "QrScanner");
     // Started by systemd at boot (rpm/harbour-fjordmeet.service): no window
     // until the user opens the app
     const bool background = app->arguments().contains(QStringLiteral("--background"))

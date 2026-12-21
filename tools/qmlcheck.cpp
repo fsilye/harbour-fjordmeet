@@ -31,6 +31,7 @@
 #include "signaling.h"
 #include "callmeter.h"
 #include "twemoji.h"
+#include "qrscanner.h"
 
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
@@ -49,6 +50,7 @@ int main(int argc, char **argv) {
     qmlRegisterType<SharedItemsModel>("FjordMeet", 1, 0, "SharedItemsModel");
     qmlRegisterType<MessageSearchModel>("FjordMeet", 1, 0, "MessageSearchModel");
     qmlRegisterType<Signaling>("FjordMeet", 1, 0, "Signaling");
+    qmlRegisterType<QrScanner>("FjordMeet", 1, 0, "QrScanner");
     qmlRegisterType<CallMeter>("FjordMeet", 1, 0, "CallMeter");
     QQmlEngine engine;
     FrameMeter meter;

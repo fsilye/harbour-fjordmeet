@@ -24,6 +24,11 @@ and EmojiPicker.qml) was first written by the same author for his versions of
 Tooter and PixelFish (GPL-3.0-or-later) and is licensed here under
 GPL-3.0-or-later.
 
+The QR code reader (src/qrdecoder.*) is FjordMeet's own, written from the
+QR code standard (ISO/IEC 18004). The test pictures in tests/qr/ were made
+with the segno Python library (BSD-3-Clause), which is only used to make
+them and is not part of FjordMeet.
+
 Emoji pictures and names (downloaded, not included)
 ----------------------------------------------------
 

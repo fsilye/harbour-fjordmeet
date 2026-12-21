@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QVariantMap>
 #include <QStringList>
 #include <QTimer>
 #include <QElapsedTimer>
@@ -83,7 +84,9 @@ public:
         TalkTooOld,      // Talk without the v4 conversation API (before Talk 12)
         AccessRevoked,   // the app password was removed on the server
         SecretsError,    // detail: the Secrets daemon's text
-        ServerError      // detail: HTTP status
+        ServerError,     // detail: HTTP status
+        BadLink,         // the QR code or pasted text is not a login link (0.14)
+        Refused          // the server did not take the new app password (401)
     };
     Q_ENUM(Error)
 
@@ -129,6 +132,12 @@ public:
     QNetworkAccessManager *network() const { return m_net; }
 
     Q_INVOKABLE void login(const QString &address);
+    // Logging in with the link in Nextcloud's QR code for an app password
+    // (nc://login/user:…&password:…&server:…), 0.14
+    Q_INVOKABLE void loginWithLink(const QString &link);
+    // The server and user of a login link, {server, host, user}; empty
+    // if the text is not one
+    Q_INVOKABLE QVariantMap describeLink(const QString &link) const;
     Q_INVOKABLE void cancel();
     Q_INVOKABLE void logout();
     Q_INVOKABLE void clearError();

@@ -221,24 +221,25 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | **0.9** | Samtaler: ny privat, gruppe- og åpen samtale, deltakere og roller, gjester, varslingsnivå, favoritt, arkiver, forlat og slett, lobby, åpne samtaler | E, F | Alt i E og F virker mot din server |
 | **0.10** | Mer i chatten: avstemninger (se og stemme), oversikt over det som er delt (media, filer, lenker), søk i meldinger, videresend | D, E | |
 
-### Del C – Lyd- og videosamtaler (0.11–0.15)
+### Del C – Lyd- og videosamtaler (0.11–0.16)
 
 | Trinn | Innhold | Mockup | Ferdig når |
 |---|---|---|---|
 | **0.11** | «Skriver …» over HPB-websocketen (fra 0.5). **Stoppunkt 4: forsøk med vei A.** Talks samtaleside i Sailfish WebView med mikrofon og kamera. Test med og uten HPB, på wifi og mobilnett | C | Beslutning: vei A, B eller C, skrevet ned med målinger |
 | **0.12** | Lydsamtaler, én til én og i gruppe: bli med og forlat, ringing inn og ut (ngfd), øre eller høyttaler, nærhetssensor, demp | C, G | En samtale på 30 minutter uten brudd |
 | **0.13** | Video: fram- og bakkamera, ruter (C), den som snakker får ramme, liggende visning. *Bygget på vei A (21.12.2026): samtalesiden i nettvisningen, kamera og mikrofon gis automatisk til egen server, kameravalg i Settings, samtalelinje med Forlat, cover under samtale.* | C | |
-| **0.14** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |
-| **0.15** | Robusthet: bytte mellom wifi og mobil under samtalen, TURN, samtale i bakgrunnen, Bluetooth-headset | | **Stoppunkt 5:** samtale mens telefonen bytter nett |
+| **0.14** | Innlogging med QR-koden for et app-passord fra Nextcloud (Innstillinger > Sikkerhet): skann med kamera, les fra et bilde, eller lim inn nc://login/-lenken. Egen QR-leser (GPL), ingen fremmed bibliotek. *Lagt inn 21.12.2026 etter ønske; trinnene etter er flyttet ett ned.* | | Innlogging med QR-kode virker på telefonen |
+| **0.15** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |
+| **0.16** | Robusthet: bytte mellom wifi og mobil under samtalen, TURN, samtale i bakgrunnen, Bluetooth-headset | | **Stoppunkt 5:** samtale mens telefonen bytter nett |
 
-### Del D – Sailfish og ferdigstilling (0.16–1.0)
+### Del D – Sailfish og ferdigstilling (0.17–1.0)
 
 | Trinn | Innhold |
 |---|---|
-| **0.16** | Bruke Sailfish sin Nextcloud-konto (åpen kildekode fra 2025) som alternativ til egen innlogging. Flere kontoer |
-| **0.17** | Språk: norsk bokmål fra start, så finsk, svensk og tysk. Tilgjengelighet. Nettbrett-oppsett med samtaleliste og chat side om side |
-| **0.18** | Testing mot Nextcloud og Talk i Docker i GitHub Actions: logg inn, send, motta, filer |
-| **0.19** | Valgfritt: integrasjon med Meldinger-appen (commhistory), etter hva blizzz har lært |
+| **0.17** | Bruke Sailfish sin Nextcloud-konto (åpen kildekode fra 2025) som alternativ til egen innlogging. Flere kontoer |
+| **0.18** | Språk: norsk bokmål fra start, så finsk, svensk og tysk. Tilgjengelighet. Nettbrett-oppsett med samtaleliste og chat side om side |
+| **0.19** | Testing mot Nextcloud og Talk i Docker i GitHub Actions: logg inn, send, motta, filer |
+| **0.20** | Valgfritt: integrasjon med Meldinger-appen (commhistory), etter hva blizzz har lært |
 | **1.0** | Utgivelse i Chum og OpenRepos, med skjermbilder, beskrivelse og NOTICE |
 
 ---
@@ -251,7 +252,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | Secrets | App-passordet | 0.2 |
 | Pictures, Documents, Downloads | Dele og lagre filer | 0.7 |
 | Microphone | Talemeldinger, samtaler | 0.7 / 0.12 |
-| Camera | Ta bilde, video i samtaler | 0.7 / 0.13 |
+| Camera | Ta bilde, video i samtaler, skanne QR-kode for innlogging | 0.7 / 0.13 / 0.14 |
 | Notifications | Varsler fra bakgrunnstjenesten | 0.8 |
 | Audio | Ringing og lydvalg i samtaler | 0.12 |
 | WebView | Vei A for samtaler | 0.11 |

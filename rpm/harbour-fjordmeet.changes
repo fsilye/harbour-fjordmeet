@@ -1,3 +1,17 @@
+* Mon Dec 21 2026 Frank Paul Silye 0.14-1
+- Log in with a QR code: on the server, Settings > Security > Devices &
+  sessions, create a new app password and show its QR code for mobile
+  apps; "Log in with a QR code" on the login page scans it with the
+  camera, shows the user and server, and logs in. The code can also be
+  read from a picture (a screenshot), and a copied nc://login/ link can
+  be used from the clipboard or typed into the address field; the
+  clipboard is emptied afterwards, as the link holds the app password.
+- The QR code reader is FjordMeet's own (GPL-3.0-or-later), written from
+  the QR code standard: all versions and error correction levels,
+  turned, tilted, mirrored and inverted codes.
+- Clearer errors when a code is not a login code, or when the server
+  does not accept the new login.
+
 * Mon Dec 21 2026 Frank Paul Silye 0.13-1
 - Video and audio calls, still in the server's call page in the web view
   (way A): the chat pulley has "Video call" and "Audio call" (or "Join

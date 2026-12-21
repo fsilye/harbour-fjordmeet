@@ -1453,6 +1453,18 @@ Section of the conversation list after the favourites</extracomment>
         <extracomment>Login error: %1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="47"/>
+        <source>This is not a login code from Nextcloud. Use the QR code from Settings &gt; Security &gt; Devices &amp; sessions on your server.</source>
+        <extracomment>Login error: a QR code or pasted text that is not Nextcloud&apos;s login link for an app password</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="50"/>
+        <source>The server did not accept the login. If it came from a QR code, make a new app password and try again.</source>
+        <extracomment>Login error: the server answered 401 to the new login</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ForwardPage</name>
@@ -1489,55 +1501,73 @@ Section of the conversation list after the favourites</extracomment>
 <context>
     <name>LoginPage</name>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="37"/>
+        <location filename="../qml/pages/LoginPage.qml" line="53"/>
         <source>Log in</source>
         <extracomment>Header of the login page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="47"/>
+        <location filename="../qml/pages/LoginPage.qml" line="63"/>
         <source>FjordMeet opens your server&apos;s login page in the browser. Log in there and grant access. FjordMeet then gets an app password of its own; your password never passes through the app.</source>
         <extracomment>How logging in works</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="55"/>
+        <location filename="../qml/pages/LoginPage.qml" line="71"/>
         <source>Server address</source>
         <extracomment>Text field for the address of the user&apos;s server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="71"/>
+        <location filename="../qml/pages/LoginPage.qml" line="87"/>
         <source>Log in in the browser</source>
         <extracomment>Starts logging in: opens the server&apos;s login page in the browser</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="92"/>
+        <location filename="../qml/pages/LoginPage.qml" line="95"/>
+        <source>Log in with a QR code</source>
+        <extracomment>Opens the camera to scan the QR code of an app password made on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="104"/>
+        <source>Log in as %1 on %2 (copied link)</source>
+        <extracomment>Logs in with a copied nc://login/ link. %1 is the login name, %2 the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="119"/>
+        <source>For the QR code: on your server, open Settings &gt; Security &gt; Devices &amp; sessions, create a new app password and tap &quot;Show QR code for mobile apps&quot;.</source>
+        <extracomment>Below the QR code button: where the code is on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="139"/>
         <source>Contacting the server…</source>
         <extracomment>Asking the server for its login page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="94"/>
+        <location filename="../qml/pages/LoginPage.qml" line="141"/>
         <source>Log in in the browser and grant access. FjordMeet waits here.</source>
         <extracomment>The browser is open; the app waits until the user has granted access</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="96"/>
+        <location filename="../qml/pages/LoginPage.qml" line="143"/>
         <source>Checking the server…</source>
         <extracomment>Logged in; checking that the server has Talk</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="106"/>
+        <location filename="../qml/pages/LoginPage.qml" line="153"/>
         <source>Open the browser again</source>
         <extracomment>Opens the server&apos;s login page again, e.g. if the browser was closed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="114"/>
+        <location filename="../qml/pages/LoginPage.qml" line="161"/>
         <source>Cancel</source>
         <extracomment>Stops logging in</extracomment>
         <translation type="unfinished"></translation>
@@ -1847,6 +1877,63 @@ New conversation page</extracomment>
         <location filename="../qml/pages/PollPage.qml" line="214"/>
         <source>That did not work (%1)</source>
         <extracomment>%1 is the HTTP status or the server&apos;s error</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>QrLoginPage</name>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="31"/>
+        <source>That QR code is not a login code from Nextcloud.</source>
+        <extracomment>The camera read a QR code that is not Nextcloud&apos;s login code</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="62"/>
+        <source>No QR code found in the picture.</source>
+        <extracomment>Reading a picture: no QR code was found in it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="89"/>
+        <source>Picture of the QR code</source>
+        <extracomment>Header of the picture picker: choose a screenshot of the QR code</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="101"/>
+        <source>Read from a picture</source>
+        <extracomment>Pulley: read the QR code from a picture, e.g. a screenshot</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="161"/>
+        <source>Scan the QR code</source>
+        <extracomment>Header of the page that scans Nextcloud&apos;s login QR code</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="180"/>
+        <source>On your server, open Settings &gt; Security &gt; Devices &amp; sessions, create a new app password and tap &quot;Show QR code for mobile apps&quot;. Hold the code inside the frame.</source>
+        <extracomment>Where the user finds the login QR code on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="202"/>
+        <source>Log in as %1 on %2?</source>
+        <extracomment>After scanning: %1 is the login name, %2 the server&apos;s name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="215"/>
+        <source>Log in</source>
+        <extracomment>Logs in with the scanned QR code</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="224"/>
+        <source>Scan again</source>
+        <extracomment>Throws away the scanned code and starts the camera again</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

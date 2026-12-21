@@ -4,6 +4,7 @@
 #include "account.h"
 #include "secretstore.h"
 #include "authnetwork.h"
+#include "loginlink.h"
 
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -281,6 +282,44 @@ void Account::login(const QString &address)
     });
 }
 
+void Account::loginWithLink(const QString &link)
+{
+    if (m_state != LoggedOut)
+        return;
+    clearError();
+    QString server, loginName, password;
+    if (!LoginLink::parse(link, &server, &loginName, &password)) {
+        fail(BadLink);
+        return;
+    }
+    server = normalize(server);
+    if (server.isEmpty()) {
+        fail(BadLink);
+        return;
+    }
+    m_lastServer = server;
+    QSettings().setValue(KeyLastServer, server);
+    emit accountChanged();
+    ++m_generation;
+    setState(Checking);
+    check(server, loginName, password, true);
+}
+
+QVariantMap Account::describeLink(const QString &link) const
+{
+    QString server, loginName;
+    if (!LoginLink::parse(link, &server, &loginName, nullptr))
+        return QVariantMap();
+    server = normalize(server);
+    if (server.isEmpty())
+        return QVariantMap();
+    QVariantMap map;
+    map.insert(QStringLiteral("server"), server);
+    map.insert(QStringLiteral("host"), QUrl(server).host());
+    map.insert(QStringLiteral("user"), loginName);
+    return map;
+}
+
 void Account::poll()
 {
     if (m_state != Waiting)
@@ -357,7 +396,7 @@ void Account::check(const QString &server, const QString &loginName, const QStri
         }
         if (status == 401) {
             if (fresh) {
-                fail(ServerError, QString::number(status));
+                fail(Refused);
                 setState(LoggedOut);
             } else if (!m_unauthorizedOnce) {
                 // Once could be the server's hiccup (or its brute-force

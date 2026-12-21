@@ -7,6 +7,8 @@ import FjordMeet 1.0
 
 // Logging in with the server's own login page (Login Flow v2): the user
 // types the address, the browser opens, the app waits for the app password.
+// Or with the QR code of an app password made on the server (0.14):
+// scanned, or its nc://login/ link pasted.
 Page {
     id: page
 
@@ -14,11 +16,25 @@ Page {
 
     readonly property bool idle: account.state === Account.LoggedOut
     readonly property bool loggedIn: account.loggedIn
-    onLoggedInChanged: if (loggedIn) pageStack.pop()
+    onLoggedInChanged: {
+        if (!loggedIn)
+            return
+        // The link holds the app password: do not leave it in the clipboard
+        if (fromClipboard && account.describeLink(Clipboard.text).server !== undefined)
+            Clipboard.text = ""
+        pageStack.pop()
+    }
+
+    // A login link in the clipboard, {server, host, user} or {}
+    readonly property var clipboardLink: Clipboard.hasText ? account.describeLink(Clipboard.text) : ({})
+    property bool fromClipboard: false
 
     function start() {
         address.focus = false
-        account.login(address.text)
+        if (account.describeLink(address.text).server !== undefined)
+            account.loginWithLink(address.text)
+        else
+            account.login(address.text)
     }
 
     Component.onCompleted: account.clearError()
@@ -70,6 +86,37 @@ Page {
                 //: Starts logging in: opens the server's login page in the browser
                 text: qsTr("Log in in the browser")
                 onClicked: page.start()
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: page.idle
+                //: Opens the camera to scan the QR code of an app password made on the server
+                text: qsTr("Log in with a QR code")
+                onClicked: pageStack.push(Qt.resolvedUrl("QrLoginPage.qml"))
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: page.idle && page.clipboardLink.server !== undefined
+                width: Math.min(implicitWidth, parent.width - 2 * Theme.horizontalPageMargin)
+                //: Logs in with a copied nc://login/ link. %1 is the login name, %2 the server
+                text: qsTr("Log in as %1 on %2 (copied link)").arg(page.clipboardLink.user || "").arg(page.clipboardLink.host || "")
+                onClicked: {
+                    page.fromClipboard = true
+                    account.loginWithLink(Clipboard.text)
+                }
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: page.idle
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeExtraSmall
+                //: Below the QR code button: where the code is on the server
+                text: qsTr("For the QR code: on your server, open Settings > Security > Devices & sessions, create a new app password and tap \"Show QR code for mobile apps\".")
             }
 
             BusyIndicator {
