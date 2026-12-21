@@ -51,10 +51,11 @@ Page {
         flash.mode: Camera.FlashOff
     }
 
+    readonly property bool scanning: camera.cameraStatus === Camera.ActiveStatus && !page.haveLink
+                                     && page.status === PageStatus.Active
+
     QrScanner {
         id: scanner
-        camera: camera
-        running: camera.cameraStatus === Camera.ActiveStatus && !page.haveLink
         onFound: page.use(text)
         onFileDone: {
             if (text === "") {
@@ -67,13 +68,12 @@ Page {
         }
     }
 
-    // Where the camera's frames cannot be read directly: grabs of the viewfinder
+    // A few times a second, what is inside the frame is read
     Timer {
-        interval: 500
+        interval: 400
         repeat: true
-        running: scanner.running && !scanner.probing && !scanner.busy
-        onTriggered: viewfinder.grabToImage(function(result) { scanner.scanGrab(result) },
-                                            Qt.size(viewfinder.width, viewfinder.height))
+        running: page.scanning
+        onTriggered: scanner.scanItem(aim)
     }
 
     Timer {
@@ -97,6 +97,17 @@ Page {
 
         PullDownMenu {
             MenuItem {
+                //: Pulley: saves what the scanner sees, to send to the developer if codes are not read
+                text: qsTr("Save a picture for troubleshooting")
+                visible: scanner.count > 0
+                onClicked: {
+                    var path = scanner.saveLastPicture()
+                    //: %1 is where the picture was saved
+                    page.notice = path !== "" ? qsTr("Saved to %1").arg(path) : qsTr("Could not save the picture.")
+                    noticeTimer.restart()
+                }
+            }
+            MenuItem {
                 //: Pulley: read the QR code from a picture, e.g. a screenshot
                 text: qsTr("Read from a picture")
                 onClicked: pageStack.push(picturePicker)
@@ -113,7 +124,9 @@ Page {
             anchors.fill: parent
             source: camera
             fillMode: VideoOutput.PreserveAspectCrop
-            autoOrientation: true
+            // As the page, which is always upright: the automatic orientation
+            // turns Sailfish's viewfinder a quarter turn too far
+            orientation: 0
             visible: !page.haveLink
         }
 
@@ -165,12 +178,16 @@ Page {
         Rectangle {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
             visible: !page.haveLink
-            height: hint.height + 2 * Theme.paddingLarge
+            height: hints.height + 2 * Theme.paddingLarge
             color: Theme.rgba("black", 0.55)
-            Label {
-                id: hint
+            Column {
+                id: hints
                 anchors.centerIn: parent
                 width: parent.width - 2 * Theme.horizontalPageMargin
+                spacing: Theme.paddingSmall
+            Label {
+                id: hint
+                width: parent.width
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Theme.fontSizeSmall
@@ -178,6 +195,15 @@ Page {
                 text: page.notice !== "" ? page.notice
                         //: Where the user finds the login QR code on the server
                       : qsTr("On your server, open Settings > Security > Devices & sessions, create a new app password and tap \"Show QR code for mobile apps\". Hold the code inside the frame.")
+            }
+            Label {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryColor
+                //: Below the scanner's hint: how many pictures from the camera have been looked at
+                text: page.scanning ? qsTr("Looking for a code … %n picture(s) read", "", scanner.count) : ""
+            }
             }
         }
 

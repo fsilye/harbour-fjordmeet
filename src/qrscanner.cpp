@@ -4,71 +4,19 @@
 #include "qrscanner.h"
 #include "qrdecoder.h"
 
-#include <QCamera>
+#include <algorithm>
+
+#include <QDateTime>
+#include <QDir>
 #include <QImageReader>
 #include <QLoggingCategory>
-#include <QMediaObject>
-#include <QVideoFrame>
-#include <QVideoProbe>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QStandardPaths>
+#include <QUrl>
 #include <QtConcurrent>
 
 Q_LOGGING_CATEGORY(lcScanner, "fjordmeet.qr")
-
-namespace {
-
-// At most this often a frame is read (milliseconds)
-const int FrameInterval = 250;
-
-// The brightness of a camera frame as a grey picture; null if the frame
-// is in a format that cannot be read in memory
-QImage greyOf(const QVideoFrame &source)
-{
-    QVideoFrame frame(source);
-    if (!frame.isValid() || !frame.map(QAbstractVideoBuffer::ReadOnly))
-        return QImage();
-    const int w = frame.width(), h = frame.height();
-    const uchar *bits = frame.bits();
-    const int stride = frame.bytesPerLine();
-    QImage image;
-    switch (frame.pixelFormat()) {
-    case QVideoFrame::Format_NV12:
-    case QVideoFrame::Format_NV21:
-    case QVideoFrame::Format_YUV420P:
-    case QVideoFrame::Format_YV12:
-    case QVideoFrame::Format_IMC1:
-    case QVideoFrame::Format_IMC2:
-    case QVideoFrame::Format_IMC3:
-    case QVideoFrame::Format_IMC4:
-    case QVideoFrame::Format_Y8:
-        // The first plane is the brightness
-        image = QImage(w, h, QImage::Format_Grayscale8);
-        for (int y = 0; y < h; ++y)
-            memcpy(image.scanLine(y), bits + y * stride, size_t(w));
-        break;
-    case QVideoFrame::Format_YUYV:
-    case QVideoFrame::Format_UYVY: {
-        const int first = frame.pixelFormat() == QVideoFrame::Format_YUYV ? 0 : 1;
-        image = QImage(w, h, QImage::Format_Grayscale8);
-        for (int y = 0; y < h; ++y) {
-            const uchar *line = bits + y * stride;
-            uchar *out = image.scanLine(y);
-            for (int x = 0; x < w; ++x)
-                out[x] = line[2 * x + first];
-        }
-        break;
-    }
-    default: {
-        const QImage::Format format = QVideoFrame::imageFormatFromPixelFormat(frame.pixelFormat());
-        if (format != QImage::Format_Invalid)
-            image = QImage(bits, w, h, stride, format).convertToFormat(QImage::Format_Grayscale8);
-        break;
-    }
-    }
-    frame.unmap();
-    return image;
-}
-
-}
 
 QrScanner::QrScanner(QObject *parent)
     : QObject(parent)
@@ -81,79 +29,30 @@ QrScanner::~QrScanner()
     m_watcher.waitForFinished();
 }
 
-void QrScanner::setCamera(QObject *camera)
+void QrScanner::scanItem(QQuickItem *item)
 {
-    if (m_camera == camera)
+    if (!item || busy())
         return;
-    m_camera = camera;
-    emit cameraChanged();
-    connectProbe();
-}
-
-void QrScanner::setRunning(bool running)
-{
-    if (m_running == running)
+    QQuickWindow *window = item->window();
+    if (!window || !item->isVisible())
         return;
-    m_running = running;
-    emit runningChanged();
-    if (running && !m_probe)
-        connectProbe();
-}
-
-// The QML Camera's QCamera, through its mediaObject property
-void QrScanner::connectProbe()
-{
-    if (m_probe) {
-        delete m_probe;
-        m_probe = nullptr;
-    }
-    if (m_probing) {
-        m_probing = false;
-        emit probingChanged();
-    }
-    if (!m_camera)
+    const QImage shot = window->grabWindow();
+    if (shot.isNull())
         return;
-    QMediaObject *media = qobject_cast<QMediaObject *>(m_camera->property("mediaObject").value<QObject *>());
-    if (!media)
+    // The item's place in the window, in the grab's pixels
+    // (a little inside, so the frame's corner marks are left out)
+    const double inset = std::min(item->width(), item->height()) * 0.04;
+    const QRectF area = item->mapRectToScene(QRectF(inset, inset, item->width() - 2 * inset, item->height() - 2 * inset));
+    const double sx = double(shot.width()) / window->width();
+    const double sy = double(shot.height()) / window->height();
+    const QRect crop = QRect(qRound(area.x() * sx), qRound(area.y() * sy),
+                             qRound(area.width() * sx), qRound(area.height() * sy))
+            .intersected(shot.rect());
+    if (crop.width() < 21 || crop.height() < 21)
         return;
-    m_probe = new QVideoProbe(this);
-    if (!m_probe->setSource(media)) {
-        qCInfo(lcScanner) << "the camera gives no frames to read; using grabs of the viewfinder";
-        delete m_probe;
-        m_probe = nullptr;
-        return;
-    }
-    connect(m_probe, &QVideoProbe::videoFrameProbed, this, &QrScanner::frame);
-}
-
-void QrScanner::frame(const QVideoFrame &frame)
-{
-    if (!m_running || busy() || (m_last.isValid() && m_last.elapsed() < FrameInterval))
-        return;
-    const QImage image = greyOf(frame);
-    if (image.isNull()) {
-        // Frames only on the graphics card: the page grabs instead
-        if (m_probing) {
-            m_probing = false;
-            emit probingChanged();
-        }
-        return;
-    }
-    if (!m_probing) {
-        qCInfo(lcScanner) << "reading camera frames" << frame.pixelFormat() << frame.width() << frame.height();
-        m_probing = true;
-        emit probingChanged();
-    }
-    start(image, false);
-}
-
-void QrScanner::scanGrab(QObject *grabResult)
-{
-    if (!grabResult || !m_running || busy())
-        return;
-    const QImage image = grabResult->property("image").value<QImage>();
-    if (!image.isNull())
-        start(image, false);
+    if (m_count == 0)
+        qCInfo(lcScanner) << "window" << window->size() << "grab" << shot.size() << shot.format() << "reading" << crop;
+    start(shot.copy(crop), false);
 }
 
 void QrScanner::scanFile(const QString &path)
@@ -165,6 +64,7 @@ void QrScanner::scanFile(const QString &path)
     reader.setAutoTransform(true);
     const QImage image = reader.read();
     if (image.isNull()) {
+        qCInfo(lcScanner) << "cannot read" << local << reader.errorString();
         emit fileDone(QString());
         return;
     }
@@ -172,10 +72,21 @@ void QrScanner::scanFile(const QString &path)
     start(image, true);
 }
 
+QString QrScanner::saveLastPicture() const
+{
+    if (m_last.isNull())
+        return QString();
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
+    QDir().mkpath(folder);
+    const QString path = folder + QStringLiteral("/fjordmeet-qr-")
+            + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")) + QStringLiteral(".png");
+    return m_last.save(path) ? path : QString();
+}
+
 void QrScanner::start(const QImage &image, bool fromFile)
 {
     m_fromFile = fromFile;
-    m_last.start();
+    m_last = image;
     m_watcher.setFuture(QtConcurrent::run([image]() { return QrDecoder::decode(image); }));
     emit busyChanged();
 }
@@ -184,8 +95,10 @@ void QrScanner::done()
 {
     emit busyChanged();
     const QString text = m_watcher.result();
+    ++m_count;
+    emit countChanged();
     if (m_fromFile)
         emit fileDone(text);
-    else if (!text.isEmpty() && m_running)
+    else if (!text.isEmpty())
         emit found(text);
 }

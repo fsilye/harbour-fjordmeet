@@ -110,6 +110,28 @@ static QImage blurred(const QImage &picture)
             .scaled(size, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
 }
 
+// A photographed screen glows: light spreads into the dark modules, so
+// they come out thin (each pass takes one pixel off every dark edge)
+static QImage glowing(const QImage &picture, int passes)
+{
+    QImage out = picture.convertToFormat(QImage::Format_RGB32);
+    for (int pass = 0; pass < passes; ++pass) {
+        const QImage in = out;
+        for (int y = 1; y + 1 < in.height(); ++y) {
+            QRgb *line = reinterpret_cast<QRgb *>(out.scanLine(y));
+            for (int x = 1; x + 1 < in.width(); ++x) {
+                int g = 0;
+                for (int dy = -1; dy <= 1; ++dy) {
+                    for (int dx = -1; dx <= 1; ++dx)
+                        g = qMax(g, qGray(in.pixel(x + dx, y + dy)));
+                }
+                line[x] = qRgb(g, g, g);
+            }
+        }
+    }
+    return out;
+}
+
 static QImage inverted(const QImage &picture)
 {
     QImage copy = picture.convertToFormat(QImage::Format_RGB32);
@@ -210,6 +232,20 @@ int main(int argc, char **argv)
             addNoise(&noisy, 25);
             expect(noisy, "tilted, uneven light and noise");
             expect(blurred(photo), "tilted and blurred");
+        }
+
+        // A photo of a bright laptop screen: dark modules come out thin,
+        // a quarter of a module off each dark edge (as measured in a real
+        // photo), a little blurred and turned
+        for (const int moduleSize : {6, 8}) {
+            const QImage dots = enlarged(code, moduleSize);
+            QTransform slight;
+            const int dotsSide = dots.width();
+            slight.translate(dotsSide * 0.6, dotsSide * 0.6);
+            slight.rotate(90 + 4);
+            slight.translate(-dotsSide / 2.0, -dotsSide / 2.0);
+            expect(blurred(glowing(scene(dots, slight, int(dotsSide * 1.2), true), moduleSize / 4)),
+                   moduleSize == 6 ? "glowing screen, modules of 6" : "glowing screen, modules of 8");
         }
 
         expect(big.mirrored(true, false), "mirrored");

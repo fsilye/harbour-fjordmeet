@@ -1,3 +1,17 @@
+* Mon Dec 21 2026 Frank Paul Silye 0.14.1-1
+- QR codes photographed from a screen are read: a bright screen glows in
+  the photo, so the dark lines of the code come out thin; the code
+  reader now measures from edge to edge, which the glow does not change,
+  and leans towards dark for thin dark modules. Small codes in big
+  pictures are read too.
+- The scanner reads the part of the screen inside the frame, a few times
+  a second, as other Sailfish code readers do (the camera's own frames
+  are not readable in memory there).
+- The camera picture is upright and fills the page (it was a quarter
+  turn off).
+- The scanner shows how many pictures it has looked at, and the pulley
+  can save the last one to Downloads for troubleshooting.
+
 * Mon Dec 21 2026 Frank Paul Silye 0.14-1
 - Log in with a QR code: on the server, Settings > Security > Devices &
   sessions, create a new app password and show its QR code for mobile

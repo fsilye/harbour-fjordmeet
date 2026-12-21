@@ -1889,7 +1889,7 @@ New conversation page</extracomment>
         <translation>Den QR-koden er ikke en innloggingskode fra Nextcloud.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="62"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="63"/>
         <source>No QR code found in the picture.</source>
         <extracomment>Reading a picture: no QR code was found in it</extracomment>
         <translation>Fant ingen QR-kode i bildet.</translation>
@@ -1902,36 +1902,62 @@ New conversation page</extracomment>
     </message>
     <message>
         <location filename="../qml/pages/QrLoginPage.qml" line="101"/>
+        <source>Save a picture for troubleshooting</source>
+        <extracomment>Pulley: saves what the scanner sees, to send to the developer if codes are not read</extracomment>
+        <translation>Lagre et bilde til feilsøking</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="106"/>
+        <source>Saved to %1</source>
+        <extracomment>%1 is where the picture was saved</extracomment>
+        <translation>Lagret i %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="106"/>
+        <source>Could not save the picture.</source>
+        <translation>Kunne ikke lagre bildet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLoginPage.qml" line="112"/>
         <source>Read from a picture</source>
         <extracomment>Pulley: read the QR code from a picture, e.g. a screenshot</extracomment>
         <translation>Les fra et bilde</translation>
     </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="161"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="174"/>
         <source>Scan the QR code</source>
         <extracomment>Header of the page that scans Nextcloud&apos;s login QR code</extracomment>
         <translation>Skann QR-koden</translation>
     </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="180"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="197"/>
         <source>On your server, open Settings &gt; Security &gt; Devices &amp; sessions, create a new app password and tap &quot;Show QR code for mobile apps&quot;. Hold the code inside the frame.</source>
         <extracomment>Where the user finds the login QR code on the server</extracomment>
         <translation>Åpne Innstillinger &gt; Sikkerhet &gt; Enheter og økter på serveren din, lag et nytt app-passord og trykk «Vis QR-kode for mobilapper». Hold koden inne i rammen.</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/QrLoginPage.qml" line="205"/>
+        <source>Looking for a code … %n picture(s) read</source>
+        <extracomment>Below the scanner&apos;s hint: how many pictures from the camera have been looked at</extracomment>
+        <translation>
+            <numerusform>Ser etter en kode … %n bilde lest</numerusform>
+            <numerusform>Ser etter en kode … %n bilder lest</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="202"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="228"/>
         <source>Log in as %1 on %2?</source>
         <extracomment>After scanning: %1 is the login name, %2 the server&apos;s name</extracomment>
         <translation>Logge inn som %1 på %2?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="215"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="241"/>
         <source>Log in</source>
         <extracomment>Logs in with the scanned QR code</extracomment>
         <translation>Logg inn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/QrLoginPage.qml" line="224"/>
+        <location filename="../qml/pages/QrLoginPage.qml" line="250"/>
         <source>Scan again</source>
         <extracomment>Throws away the scanned code and starts the camera again</extracomment>
         <translation>Skann på nytt</translation>

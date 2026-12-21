@@ -541,18 +541,19 @@ struct Picture {
     }
 };
 
-// Grey values of the picture, at most 1000 pixels on the long side
-QImage greyOf(const QImage &image)
+// Grey values of the picture, at most limit pixels on the long side
+QImage greyOf(const QImage &image, int limit)
 {
     QImage scaled = image;
     const int longSide = std::max(image.width(), image.height());
-    if (longSide > 1000)
-        scaled = image.scaled(image.size() * (1000.0 / longSide), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    if (longSide > limit)
+        scaled = image.scaled(image.size() * (double(limit) / longSide), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
     return scaled.convertToFormat(QImage::Format_Grayscale8);
 }
 
-// Dark where darker than the neighbourhood (threshold following the light)
-Picture localThreshold(const QImage &grey)
+// Dark where darker than the neighbourhood (threshold following the light);
+// the neighbourhood reaches the long side / reach each way
+Picture localThreshold(const QImage &grey, int reach = 12)
 {
     Picture p;
     p.width = grey.width();
@@ -568,7 +569,7 @@ Picture localThreshold(const QImage &grey)
             sum[(y + 1) * (w + 1) + x + 1] = sum[y * (w + 1) + x + 1] + row;
         }
     }
-    const int r = std::max(4, std::max(w, h) / 12);
+    const int r = std::max(4, std::max(w, h) / reach);
     for (int y = 0; y < h; ++y) {
         const uchar *line = grey.constScanLine(y);
         const int y0 = std::max(0, y - r), y1 = std::min(h, y + r + 1);
@@ -642,28 +643,45 @@ struct Finder {
     int hits = 0;
 };
 
-// Whether five runs have the 1:1:3:1:1 rhythm of a finder pattern
+// Whether five runs have the 1:1:3:1:1 rhythm of a finder pattern. A
+// photographed screen glows: light spreads into dark, so dark runs come out
+// thin and light ones wide. The distances from one edge to the next edge
+// of the same kind (dark + light pairs, 2:4:4:2) do not change with that,
+// so those are compared.
 bool finderRhythm(const int runs[5])
 {
-    int total = 0;
     for (int i = 0; i < 5; ++i) {
         if (runs[i] == 0)
             return false;
-        total += runs[i];
     }
-    if (total < 7)
+    const int pairs[4] = {runs[0] + runs[1], runs[1] + runs[2], runs[2] + runs[3], runs[3] + runs[4]};
+    const double module = (pairs[0] + pairs[1] + pairs[2] + pairs[3]) / 12.0;
+    if (module < 1)
         return false;
-    const double module = total / 7.0;
-    const double slack = std::max(module * 0.6, 1.0);
-    return std::abs(runs[0] - module) < slack && std::abs(runs[1] - module) < slack
-            && std::abs(runs[2] - 3 * module) < 3 * slack
-            && std::abs(runs[3] - module) < slack && std::abs(runs[4] - module) < slack;
+    const double slack = std::max(module * 0.7, 1.0);
+    if (std::abs(pairs[0] - 2 * module) > slack || std::abs(pairs[3] - 2 * module) > slack
+            || std::abs(pairs[1] - 4 * module) > 1.5 * slack || std::abs(pairs[2] - 4 * module) > 1.5 * slack)
+        return false;
+    // The middle square is the widest dark part, and no part is far off
+    if (runs[2] < runs[0] || runs[2] < runs[4] || runs[2] < 1.5 * module || runs[2] > 4.5 * module)
+        return false;
+    for (int i = 0; i < 5; i += 4) {
+        if (runs[i] > 2 * module || runs[i + (i ? -1 : 1)] > 2.5 * module)
+            return false;
+    }
+    return true;
+}
+
+// The size of a module from five finder runs, as above
+double finderModule(const int runs[5])
+{
+    return (runs[0] + 2.0 * runs[1] + 2.0 * runs[2] + 2.0 * runs[3] + runs[4]) / 12.0;
 }
 
 // Reads the finder rhythm through (x, y) in direction (dx, dy). On success
 // gives how far the centre of the middle square is from (x, y), and the
-// width of the whole pattern.
-bool crossFinder(const Picture &p, int x, int y, int dx, int dy, int limit, double *offset, int *width)
+// size of a module along that line.
+bool crossFinder(const Picture &p, int x, int y, int dx, int dy, int limit, double *offset, double *module)
 {
     if (!p.at(x, y))
         return false;
@@ -706,7 +724,7 @@ bool crossFinder(const Picture &p, int x, int y, int dx, int dy, int limit, doub
     if (!finderRhythm(runs))
         return false;
     *offset = (forward - (back - 1)) / 2.0;
-    *width = runs[0] + runs[1] + runs[2] + runs[3] + runs[4];
+    *module = finderModule(runs);
     return true;
 }
 
@@ -734,25 +752,26 @@ std::vector<Finder> findFinders(const Picture &p)
             const int runs[5] = {lengths[k], lengths[k + 1], lengths[k + 2], lengths[k + 3], lengths[k + 4]};
             if (!finderRhythm(runs))
                 continue;
-            const int across = runs[0] + runs[1] + runs[2] + runs[3] + runs[4];
+            const double across = finderModule(runs);
+            const int limit = int(across * 14) + 2;
             double cx = starts[k + 2] + lengths[k + 2] / 2.0;
             double offset = 0;
-            int down = 0;
-            if (!crossFinder(p, int(cx), y, 0, 1, across * 2, &offset, &down))
+            double down = 0;
+            if (!crossFinder(p, int(cx), y, 0, 1, limit, &offset, &down))
                 continue;
             if (down < across * 0.5 || down > across * 2.0)
                 continue;
             // Pixel i covers i to i + 1, so its middle is i + 0.5
             const double cy = y + 0.5 + offset;
-            int again = 0;
-            if (!crossFinder(p, int(cx), int(cy), 1, 0, across * 2, &offset, &again))
+            double again = 0;
+            if (!crossFinder(p, int(cx), int(cy), 1, 0, limit, &offset, &again))
                 continue;
             cx = int(cx) + 0.5 + offset;
             // Along a diagonal too, so that text and lines are not taken
-            int slant = 0;
-            if (!crossFinder(p, int(cx), int(cy), 1, 1, across * 3, &offset, &slant))
+            double slant = 0;
+            if (!crossFinder(p, int(cx), int(cy), 1, 1, limit, &offset, &slant))
                 continue;
-            const double module = (again + down) / 14.0;
+            const double module = (again + down) / 2;
             bool merged = false;
             for (Finder &f : found) {
                 if (std::abs(f.centre.x - cx) <= f.module * 2 && std::abs(f.centre.y - cy) <= f.module * 2
@@ -996,7 +1015,9 @@ struct Mapper {
 };
 
 // Reads every module at its middle; with modules of three pixels or more,
-// by the majority of the 3 x 3 pixels there (noise in a photo)
+// by the 3 x 3 pixels there: a dark middle with some dark around, or most
+// of them dark (noise in a photo, and dark modules that a glowing screen
+// has made thin)
 Grid sample(const Picture &p, const Mapper &map, int size, bool mirrored, double module)
 {
     Grid g;
@@ -1004,6 +1025,7 @@ Grid sample(const Picture &p, const Mapper &map, int size, bool mirrored, double
     g.modules.assign(size * size, 0);
     const int reach = module >= 3 ? 1 : 0;
     const int half = (2 * reach + 1) * (2 * reach + 1) / 2;
+    const int some = reach ? 3 : 1;
     for (int y = 0; y < size; ++y) {
         for (int x = 0; x < size; ++x) {
             const Point at = mirrored ? map.map(y + 0.5, x + 0.5) : map.map(x + 0.5, y + 0.5);
@@ -1013,7 +1035,7 @@ Grid sample(const Picture &p, const Mapper &map, int size, bool mirrored, double
                 for (int dx = -reach; dx <= reach; ++dx)
                     dark += p.at(px + dx, py + dy) ? 1 : 0;
             }
-            g.modules[y * size + x] = dark > half ? 1 : 0;
+            g.modules[y * size + x] = dark > half || (p.at(px, py) && dark >= some) ? 1 : 0;
         }
     }
     return g;
@@ -1177,21 +1199,33 @@ QString decode(const QImage &image)
 {
     if (image.isNull() || image.width() < 21 || image.height() < 21)
         return QString();
-    const QImage grey = greyOf(image);
-    QString text = readPicture(localThreshold(grey));
-    if (text.isEmpty())
-        text = readPicture(globalThreshold(grey));
-    if (text.isEmpty()) {
-        // Light on dark (a code shown inverted)
-        QImage inverted = grey;
-        for (int y = 0; y < inverted.height(); ++y) {
-            uchar *line = inverted.scanLine(y);
-            for (int x = 0; x < inverted.width(); ++x)
-                line[x] = uchar(255 - line[x]);
+    // A big picture (a photo) where the code is small is read again
+    // closer to its own size
+    const int longSide = std::max(image.width(), image.height());
+    for (int limit : {1000, 2000}) {
+        if (limit > 1000 && longSide <= 1000)
+            break;
+        const QImage grey = greyOf(image, limit);
+        QString text = readPicture(localThreshold(grey));
+        // A small code in a big picture: a closer neighbourhood
+        if (text.isEmpty())
+            text = readPicture(localThreshold(grey, 40));
+        if (text.isEmpty())
+            text = readPicture(globalThreshold(grey));
+        if (text.isEmpty()) {
+            // Light on dark (a code shown inverted)
+            QImage inverted = grey;
+            for (int y = 0; y < inverted.height(); ++y) {
+                uchar *line = inverted.scanLine(y);
+                for (int x = 0; x < inverted.width(); ++x)
+                    line[x] = uchar(255 - line[x]);
+            }
+            text = readPicture(localThreshold(inverted));
         }
-        text = readPicture(localThreshold(inverted));
+        if (!text.isEmpty())
+            return text;
     }
-    return text;
+    return QString();
 }
 
 QString decodeModules(const QVector<bool> &modules, int size)
