@@ -1,3 +1,10 @@
+* Tue Dec 22 2026 Frank Paul Silye 0.14.3-1
+- Calls start and are answered for real: Talk's page in the call view
+  doesn't join a call by itself, so FjordMeet now presses its join
+  button (and the one in its media settings window) until the server
+  says you are in the call, for at most a minute. Before, the page only
+  showed the conversation, and nobody was called.
+
 * Tue Dec 22 2026 Frank Paul Silye 0.14.2-1
 - Audio calls connect: the call page gets the microphone and the camera,
   as in a video call, and Talk's page is told to start with the camera

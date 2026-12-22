@@ -100,6 +100,18 @@ int ParticipantsModel::othersInCall() const
     return n;
 }
 
+bool ParticipantsModel::meInCall() const
+{
+    const QString me = Account::current() ? Account::current()->userId() : QString();
+    for (const QJsonObject &p : m_rows) {
+        if (p.value(QStringLiteral("actorType")).toString() == QStringLiteral("users")
+                && p.value(QStringLiteral("actorId")).toString() == me
+                && p.value(QStringLiteral("inCall")).toInt() > 0)
+            return true;
+    }
+    return false;
+}
+
 void ParticipantsModel::act(const QString &action, const QByteArray &verb, const QString &path, const QVariantMap &params)
 {
     Ocs::send(this, verb, path, params, [this, action](int status, const QJsonValue &, const QString &detail) {

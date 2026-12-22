@@ -18,7 +18,9 @@ import FjordMeet 1.0
 // conversation in its own storage ("videoDisabled_<token>", read when the
 // call is joined). Refusing the camera instead left audio calls without a
 // connection. A call we start rings (ring-back tone) until someone else is
-// in it. A bar at the top shows who, how long, and
+// in it. Talk's page doesn't join a call by itself: FjordMeet presses its
+// join button, and the one in its media settings window, until the server
+// says we are in the call (0.14.3). A bar at the top shows who, how long, and
 // Leave; with testBar the measurements of stop point 4 instead. The first
 // time, log in to the server in the web view; it remembers the login.
 WebViewPage {
@@ -105,18 +107,78 @@ WebViewPage {
         })
     }
 
-    // Who else is in the call, while it rings
+    // Who is in the call: me (joining) and the others (ringing)
     ParticipantsModel {
         id: participants
-        token: page.ringBack ? page.token : ""
-        onCountChanged: if (othersInCall > 0) page.answered = true
+        token: page.testBar ? "" : page.token
+        onCountChanged: {
+            if (othersInCall > 0)
+                page.answered = true
+            if (meInCall && page.joining) {
+                console.log("call: in the call")
+                page.joining = false
+            }
+        }
     }
 
     Timer {
-        interval: 3000
+        interval: page.joining ? 2000 : 3000
         repeat: true
-        running: page.ringing
+        running: page.ringing || page.joining
         onTriggered: participants.refresh()
+    }
+
+    // Pressing Talk's join buttons: from the page being loaded until we
+    // are in the call, at most a minute. The buttons are found by their
+    // class names in the page ("join-call", in the top bar and in the
+    // media settings window); "none" means the page has none now (still
+    // loading, or the login page)
+    property bool joining: false
+    property int joinTries: 0
+    property real lastTopClick: 0
+    function pressJoin() {
+        var script = "(function() {"
+                + " function usable(b) { return b && b.tagName === 'BUTTON' && !b.disabled && b.offsetParent !== null; }"
+                + " var m = document.querySelector('.media-settings button.join-call');"
+                + " if (usable(m)) { m.click(); return 'media'; }"
+                + " var all = document.querySelectorAll('button.join-call, .join-call-actions--split button');"
+                + " for (var i = 0; i < all.length; i++) {"
+                + " if (all[i].closest && all[i].closest('.media-settings')) continue;"
+                + " if (usable(all[i])) return 'top'; }"
+                + " return 'none'; })()"
+        web.runJavaScript(script, function(result) {
+            if (result === "top") {
+                var now = Date.now()
+                if (now - page.lastTopClick < 5000)
+                    return // the media settings window may be on its way
+                page.lastTopClick = now
+                web.runJavaScript("(function() {"
+                        + " var all = document.querySelectorAll('button.join-call, .join-call-actions--split button');"
+                        + " for (var i = 0; i < all.length; i++) {"
+                        + " var b = all[i];"
+                        + " if (b.closest && b.closest('.media-settings')) continue;"
+                        + " if (!b.disabled && b.offsetParent !== null) { b.click(); return true; } }"
+                        + " return false; })()")
+            }
+            if (result !== "none" || page.joinTries % 10 === 0)
+                console.log("call: join button", result, "try", page.joinTries)
+        }, function(error) {
+            console.log("call: could not look for the join button:", error)
+        })
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: page.joining
+        onTriggered: {
+            if (++page.joinTries > 60) {
+                console.log("call: not in the call after a minute; join in the page")
+                page.joining = false
+                return
+            }
+            page.pressJoin()
+        }
     }
 
     // Nobody answers: the tone stops after a minute, the call stays open
@@ -305,7 +367,15 @@ WebViewPage {
             bottom: parent.bottom
         }
         url: account.server + "/index.php/call/" + page.token
-        onLoadedChanged: if (loaded) page.setVideoChoice()
+        onLoadedChanged: {
+            if (!loaded)
+                return
+            page.setVideoChoice()
+            if (!page.testBar && !participants.meInCall) {
+                page.joinTries = 0
+                page.joining = true
+            }
+        }
         popupProvider: PopupProvider {
             webrtcPermissionPopup: devicesRequest
         }

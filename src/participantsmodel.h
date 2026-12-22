@@ -20,6 +20,8 @@ class ParticipantsModel : public QAbstractListModel
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
     // Others than me in the call now (0.14.2: the ring-back tone stops)
     Q_PROPERTY(int othersInCall READ othersInCall NOTIFY countChanged)
+    // I am in the call (0.14.3: the call page stops pressing Join)
+    Q_PROPERTY(bool meInCall READ meInCall NOTIFY countChanged)
 
 public:
     enum Roles {
@@ -40,6 +42,7 @@ public:
     void setToken(const QString &token);
     bool loading() const { return m_loading; }
     int othersInCall() const;
+    bool meInCall() const;
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
