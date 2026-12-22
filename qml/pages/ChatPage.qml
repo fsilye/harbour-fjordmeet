@@ -375,7 +375,7 @@ Page {
     function openCall(video) {
         pageStack.push(Qt.resolvedUrl("CallPage.qml"),
                        { token: page.token, displayName: page.displayName, testBar: false,
-                         video: video === true })
+                         video: video === true, ringBack: !page.hasCall })
     }
     Timer {
         // Whether a call goes on: asked again while the chat is open

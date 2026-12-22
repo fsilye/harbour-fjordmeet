@@ -1,3 +1,11 @@
+* Tue Dec 22 2026 Frank Paul Silye 0.14.2-1
+- Audio calls connect: the call page gets the microphone and the camera,
+  as in a video call, and Talk's page is told to start with the camera
+  off (as when the user turns it off in Talk). Refusing the camera left
+  audio calls without a connection.
+- A call you start rings (the ring-back tone) until someone else is in
+  it, for at most a minute.
+
 * Mon Dec 21 2026 Frank Paul Silye 0.14.1-1
 - QR codes photographed from a screen are read: a bright screen glows in
   the photo, so the dark lines of the code come out thin; the code

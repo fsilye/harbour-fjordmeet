@@ -5,14 +5,20 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Sailfish.WebView 1.0
 import Sailfish.WebView.Popups 1.0
+import QtMultimedia 5.6
 import Nemo.KeepAlive 1.2
 import FjordMeet 1.0
 
 // A call (way A, 0.11 test page; real calls since 0.12, video in 0.13):
 // the server's own call page in the Sailfish web view (Gecko). FjordMeet
 // answers the page's request for microphone and camera itself, for its
-// own server: a video call gets the camera chosen in Settings, an audio
-// call only the microphone. A bar at the top shows who, how long, and
+// own server: microphone and the camera chosen in Settings. An audio call
+// (0.14.2) asks Talk's page itself to start with the camera off, as Talk
+// does when the user turns it off there: the page keeps that per
+// conversation in its own storage ("videoDisabled_<token>", read when the
+// call is joined). Refusing the camera instead left audio calls without a
+// connection. A call we start rings (ring-back tone) until someone else is
+// in it. A bar at the top shows who, how long, and
 // Leave; with testBar the measurements of stop point 4 instead. The first
 // time, log in to the server in the web view; it remembers the login.
 WebViewPage {
@@ -24,11 +30,11 @@ WebViewPage {
     property bool video: true
     // The measuring bar of stop point 4 (the test page in the chat pulley)
     property bool testBar: true
+    // A call we start: the ring-back tone plays until someone else joins
+    property bool ringBack: false
+    readonly property bool ringing: ringBack && !answered && ringTimer.running
+    property bool answered: false
 
-    // Requests for camera and microphone in the first seconds follow
-    // "video"; later ones come from the user's own choice in the page
-    // (e.g. turning the camera on), so they get what they ask for
-    property bool starting: true
     property int seconds: 0
 
     allowedOrientations: Orientation.All
@@ -69,7 +75,9 @@ WebViewPage {
         var choices = {}
         if ("microphone" in devices)
             choices.microphone = 0
-        if ("camera" in devices && (page.video || !page.starting))
+        // Also in an audio call: Talk asks for both, and keeps the camera
+        // off itself (setVideoChoice)
+        if ("camera" in devices)
             choices.camera = page.cameraIndex(devices.camera)
         console.log("call: devices", JSON.stringify(devices), "->", JSON.stringify(choices))
         if (Object.keys(choices).length === 0) {
@@ -78,24 +86,63 @@ WebViewPage {
         }
         request.choices = choices
         request.accepted()
-        // The page's own retry (e.g. audio only) comes at once; after that
-        // a request is the user's doing
-        if (page.starting && startTimer.interval !== 5000) {
-            startTimer.interval = 5000
-            startTimer.restart()
-        }
+    }
+
+    // Talk's page reads this when the call is joined: an audio call starts
+    // with the camera off, a video call with it on. The key is the page's
+    // storage name ("talk" scope, persistent) in the two forms it has had
+    function setVideoChoice() {
+        var script = "(function(token, off) {"
+                + " var keys = ['nextcloud_per_' + btoa('talk') + '_videoDisabled_' + token,"
+                + " 'nextcloud_per_talk_videoDisabled_' + token];"
+                + " for (var i = 0; i < keys.length; i++) {"
+                + " if (off) localStorage.setItem(keys[i], 'true'); else localStorage.removeItem(keys[i]); }"
+                + " return off; })(" + JSON.stringify(page.token) + ", " + (page.video ? "false" : "true") + ")"
+        web.runJavaScript(script, function(result) {
+            console.log("call: camera off at the start:", result)
+        }, function(error) {
+            console.log("call: could not set the camera choice:", error)
+        })
+    }
+
+    // Who else is in the call, while it rings
+    ParticipantsModel {
+        id: participants
+        token: page.ringBack ? page.token : ""
+        onCountChanged: if (othersInCall > 0) page.answered = true
+    }
+
+    Timer {
+        interval: 3000
+        repeat: true
+        running: page.ringing
+        onTriggered: participants.refresh()
+    }
+
+    // Nobody answers: the tone stops after a minute, the call stays open
+    Timer {
+        id: ringTimer
+        interval: 60000
+        running: page.ringBack
+    }
+
+    SoundEffect {
+        id: ringTone
+        source: Qt.resolvedUrl("../sounds/ringback.wav")
+        loops: SoundEffect.Infinite
+        volume: 0.6
+    }
+
+    onRingingChanged: {
+        if (ringing)
+            ringTone.play()
+        else
+            ringTone.stop()
     }
 
     CallMeter {
         id: meter
         Component.onCompleted: if (page.testBar) checkServer(page.token)
-    }
-
-    Timer {
-        id: startTimer
-        interval: 20000
-        running: true
-        onTriggered: page.starting = false
     }
 
     Timer {
@@ -106,8 +153,15 @@ WebViewPage {
     }
 
     // The call is open: no ringing for it; the cover shows it
-    Component.onCompleted: notifier.callStarted(page.token, page.displayName, page.video)
-    Component.onDestruction: notifier.callEnded(page.token)
+    Component.onCompleted: {
+        notifier.callStarted(page.token, page.displayName, page.video)
+        if (page.ringing)
+            ringTone.play()
+    }
+    Component.onDestruction: {
+        ringTone.stop()
+        notifier.callEnded(page.token)
+    }
 
     Connections {
         target: notifier
@@ -251,6 +305,7 @@ WebViewPage {
             bottom: parent.bottom
         }
         url: account.server + "/index.php/call/" + page.token
+        onLoadedChanged: if (loaded) page.setVideoChoice()
         popupProvider: PopupProvider {
             webrtcPermissionPopup: devicesRequest
         }

@@ -18,6 +18,8 @@ class ParticipantsModel : public QAbstractListModel
     Q_PROPERTY(QString token READ token WRITE setToken NOTIFY tokenChanged)
     Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+    // Others than me in the call now (0.14.2: the ring-back tone stops)
+    Q_PROPERTY(int othersInCall READ othersInCall NOTIFY countChanged)
 
 public:
     enum Roles {
@@ -37,6 +39,7 @@ public:
     QString token() const { return m_token; }
     void setToken(const QString &token);
     bool loading() const { return m_loading; }
+    int othersInCall() const;
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
