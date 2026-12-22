@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
     // Notifications for new messages, also while the window is closed
     Notifier notifier(&account, &settings);
     // My account: status and status message, space used (0.12.4)
-    MyAccount myAccount(&account, &notifier);
+    MyAccount myAccount(&account, &notifier, &settings);
     QObject::connect(&notifier, &Notifier::replyRequested, &outbox, &Outbox::sendText);
     QObject::connect(&service, &AppService::conversationRequested, &notifier, &Notifier::action);
     // Avatars are loaded by QML: with the account's login, only for its server

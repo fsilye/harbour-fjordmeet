@@ -2238,6 +2238,24 @@ Settings: notifications for new messages and calls</extracomment>
         <extracomment>Settings, emoji: download again after it failed</extracomment>
         <translation>Prøv igjen</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="0"/>
+        <source>Status</source>
+        <extracomment>Settings section about the user&apos;s status</extracomment>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="0"/>
+        <source>In a meeting from the calendar</source>
+        <extracomment>Settings: status &quot;In a meeting&quot; from the Nextcloud calendar</extracomment>
+        <translation>«I møte» fra kalenderen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="0"/>
+        <source>While your Nextcloud calendar has a meeting, your status is “In a meeting” with a calendar icon. FjordMeet asks Nextcloud every 5 minutes, also in the background, so it comes and goes on time. Nextcloud on the web can still set it when this is off.</source>
+        <extracomment>Settings: below &quot;In a meeting from the calendar&quot;</extracomment>
+        <translation>Mens kalenderen din i Nextcloud har et møte, er statusen din «I møte» med et kalenderikon. FjordMeet spør Nextcloud hvert 5. minutt, også i bakgrunnen, så den kommer og går i tide. Nextcloud på nettet kan fortsatt sette den når dette er av.</translation>
+    </message>
 </context>
 <context>
     <name>SharePage</name>
@@ -2535,6 +2553,18 @@ Settings: notifications for new messages and calls</extracomment>
         <source>Offline</source>
         <extracomment>User status</extracomment>
         <translation>Frakoblet</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="0"/>
+        <source>In a meeting</source>
+        <extracomment>User status set from the Nextcloud calendar: a meeting is going on now</extracomment>
+        <translation>I møte</translation>
+    </message>
+    <message>
+        <location filename="../qml/js/status.js" line="0"/>
+        <source>Perhaps in a meeting</source>
+        <extracomment>User status set from the Nextcloud calendar: a meeting marked as tentative</extracomment>
+        <translation>Kanskje i møte</translation>
     </message>
 </context>
 </TS>

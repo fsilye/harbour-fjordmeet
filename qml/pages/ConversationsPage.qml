@@ -134,7 +134,23 @@ Page {
                     StatusDot {
                         anchors { right: meAvatar.right; bottom: meAvatar.bottom; margins: -Theme.paddingSmall / 2 }
                         size: Theme.paddingLarge
-                        status: account.hasUserStatus ? myAccount.status : ""
+                        status: account.hasUserStatus && !myAccount.inMeeting ? myAccount.status : ""
+                    }
+                    // In a meeting from the calendar (0.15): a calendar badge
+                    Rectangle {
+                        visible: account.hasUserStatus && myAccount.inMeeting
+                        anchors { right: meAvatar.right; bottom: meAvatar.bottom; margins: -Theme.paddingSmall }
+                        width: Theme.iconSizeSmall
+                        height: width
+                        radius: width / 2
+                        color: Theme.rgba(Theme.highlightDimmerColor, 1.0)
+                        Image {
+                            anchors.centerIn: parent
+                            width: parent.width * 0.8
+                            height: width
+                            sourceSize { width: width; height: height }
+                            source: "image://theme/icon-s-date?#db0606"
+                        }
                     }
                 }
             }

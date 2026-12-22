@@ -148,12 +148,22 @@ Page {
                             size: Theme.paddingLarge
                             status: myAccount.status !== "" ? myAccount.status : "offline"
                             ringColor: "transparent"
+                            opacity: myAccount.inMeeting ? 0 : 1
+                        }
+                        // In a meeting from the calendar (0.15): the calendar icon
+                        Image {
+                            anchors.centerIn: dot
+                            visible: myAccount.inMeeting
+                            width: Theme.iconSizeSmall
+                            height: width
+                            sourceSize { width: width; height: height }
+                            source: "image://theme/icon-s-date?" + Status.color(myAccount.status)
                         }
                         Label {
                             id: statusName
                             anchors { left: dot.right; leftMargin: Theme.paddingMedium; right: change.left }
                             truncationMode: TruncationMode.Fade
-                            text: myAccount.status !== "" ? Status.name(myAccount.status)
+                            text: myAccount.status !== "" ? Status.name(myAccount.status, myAccount.messageId)
                                                             //: Account page: the status is being fetched
                                                           : qsTr("Fetching the status …")
                             font.bold: true

@@ -1,3 +1,11 @@
+* Tue Dec 22 2026 Frank Paul Silye 0.15-1
+- In a meeting from the calendar: while your Nextcloud calendar has a
+  meeting, your status is "In a meeting" with a calendar icon, on your
+  picture in the conversation list and on My Account. Nextcloud 28 and
+  newer set it when asked for the status, so FjordMeet asks every 5
+  minutes, also in the background. On by default; Settings > Status turns
+  it off.
+
 * Tue Dec 22 2026 Frank Paul Silye 0.14.4-1
 - Joining the call starts as soon as the call page opens, instead of
   waiting for the web view to say the page is loaded, which may never

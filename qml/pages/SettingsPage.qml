@@ -122,6 +122,23 @@ Page {
             }
 
             SectionHeader {
+                visible: account.hasUserStatus
+                //: Settings section about the user's status
+                text: qsTr("Status")
+            }
+
+            TextSwitch {
+                visible: account.hasUserStatus
+                //: Settings: status "In a meeting" from the Nextcloud calendar
+                text: qsTr("In a meeting from the calendar")
+                //: Settings: below "In a meeting from the calendar"
+                description: qsTr("While your Nextcloud calendar has a meeting, your status is “In a meeting” with a calendar icon. FjordMeet asks Nextcloud every 5 minutes, also in the background, so it comes and goes on time. Nextcloud on the web can still set it when this is off.")
+                checked: settings.calendarStatus
+                automaticCheck: false
+                onClicked: settings.calendarStatus = !settings.calendarStatus
+            }
+
+            SectionHeader {
                 //: Settings section
                 text: qsTr("Writing")
             }

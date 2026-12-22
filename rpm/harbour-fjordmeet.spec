@@ -4,7 +4,7 @@
 Name:       harbour-fjordmeet
 
 Summary:    Chat and calls with Talk on your Nextcloud server
-Version:    0.14.4
+Version:    0.15
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordmeet

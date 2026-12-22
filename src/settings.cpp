@@ -17,6 +17,7 @@ const QString KeepRunningKey = QStringLiteral("settings/keepRunning");
 const QString CheckMinutesKey = QStringLiteral("settings/checkMinutes");
 const QString DoNotDisturbKey = QStringLiteral("settings/doNotDisturb");
 const QString CallCameraKey = QStringLiteral("settings/callCamera");
+const QString CalendarStatusKey = QStringLiteral("settings/calendarStatus");
 const QString RecentEmojiKey = QStringLiteral("settings/recentEmoji");
 }
 
@@ -50,7 +51,14 @@ Settings::Settings(QObject *parent)
     , m_recentEmoji(m_settings.value(RecentEmojiKey).toStringList())
     , m_callCamera(m_settings.value(CallCameraKey).toString() == QLatin1String("rear")
                    ? QStringLiteral("rear") : QStringLiteral("front"))
+    , m_calendarStatus(m_settings.value(CalendarStatusKey, true).toBool())
 {
+}
+
+void Settings::setCalendarStatus(bool on)
+{
+    if (on != m_calendarStatus)
+        store(CalendarStatusKey, m_calendarStatus = on);
 }
 
 void Settings::setCallCamera(const QString &camera)

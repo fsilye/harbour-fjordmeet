@@ -6,6 +6,7 @@
 #include "account.h"
 #include "notifier.h"
 #include "ocs.h"
+#include "settings.h"
 #include "statusformat.h"
 
 #include <QBuffer>
@@ -26,11 +27,17 @@ QString statusApi(const QString &path)
 }
 }
 
-MyAccount::MyAccount(Account *account, Notifier *notifier, QObject *parent)
+MyAccount::MyAccount(Account *account, Notifier *notifier, Settings *settings, QObject *parent)
     : QObject(parent)
     , m_account(account)
     , m_notifier(notifier)
+    , m_settings(settings)
 {
+    m_calendarTimer.setInterval(5 * 60 * 1000);
+    connect(&m_calendarTimer, &QTimer::timeout, this, [this]() { refresh(); });
+    connect(settings, &Settings::changed, this, &MyAccount::followCalendar);
+    connect(account, &Account::stateChanged, this, &MyAccount::followCalendar);
+    connect(account, &Account::accountChanged, this, &MyAccount::followCalendar);
     connect(account, &Account::stateChanged, this, [this]() {
         if (m_account->loggedIn())
             refresh();
@@ -60,6 +67,25 @@ MyAccount::MyAccount(Account *account, Notifier *notifier, QObject *parent)
     connect(account, &Account::stateChanged, this, follow);
     if (account->loggedIn())
         refresh();
+    followCalendar();
+}
+
+bool MyAccount::isCalendarMessage(const QString &messageId)
+{
+    return messageId == QLatin1String("meeting") || messageId == QLatin1String("busy-tentative");
+}
+
+void MyAccount::followCalendar()
+{
+    const bool on = m_settings->calendarStatus() && m_account->loggedIn() && m_account->hasUserStatus();
+    if (on && !m_calendarTimer.isActive()) {
+        qCInfo(lcAccount) << "status from the calendar: on";
+        m_calendarTimer.start();
+        refresh();
+    } else if (!on && m_calendarTimer.isActive()) {
+        qCInfo(lcAccount) << "status from the calendar: off";
+        m_calendarTimer.stop();
+    }
 }
 
 void MyAccount::heartbeat()

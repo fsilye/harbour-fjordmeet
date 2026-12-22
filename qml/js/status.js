@@ -5,7 +5,13 @@
 // The user's status (0.12.4): its name and the colour of its dot, as
 // Talk on the web shows them
 
-function name(status) {
+// messageId: "meeting" (or "busy-tentative") when the status is from the
+// calendar (0.15)
+function name(status, messageId) {
+    //: User status set from the Nextcloud calendar: a meeting is going on now
+    if (messageId === "meeting") return qsTr("In a meeting")
+    //: User status set from the Nextcloud calendar: a meeting marked as tentative
+    if (messageId === "busy-tentative") return qsTr("Perhaps in a meeting")
     switch (status) {
     //: User status
     case "online": return qsTr("Online")

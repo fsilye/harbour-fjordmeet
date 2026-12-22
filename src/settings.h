@@ -26,6 +26,9 @@ class Settings : public QObject
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY changed)
     // The camera a video call starts with: "front" or "rear" (0.13)
     Q_PROPERTY(QString callCamera READ callCamera WRITE setCallCamera NOTIFY changed)
+    // "In a meeting" from the Nextcloud calendar (0.15): the server sets it
+    // when asked for the status; on, FjordMeet asks every 5 minutes
+    Q_PROPERTY(bool calendarStatus READ calendarStatus WRITE setCalendarStatus NOTIFY changed)
     // The emoji chosen last in the emoji picker, newest first (0.12.1)
     Q_PROPERTY(QStringList recentEmoji READ recentEmoji NOTIFY recentEmojiChanged)
 
@@ -52,6 +55,8 @@ public:
     void setDoNotDisturb(bool on);
     QString callCamera() const { return m_callCamera; }
     void setCallCamera(const QString &camera);
+    bool calendarStatus() const { return m_calendarStatus; }
+    void setCalendarStatus(bool on);
     QStringList recentEmoji() const { return m_recentEmoji; }
     // Puts an emoji first in recentEmoji (at most 20 are kept)
     Q_INVOKABLE void useEmoji(const QString &glyph);
@@ -74,6 +79,7 @@ private:
     bool m_doNotDisturb = false;
     QStringList m_recentEmoji;
     QString m_callCamera;
+    bool m_calendarStatus = true;
 };
 
 #endif

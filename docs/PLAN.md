@@ -221,7 +221,7 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | **0.9** | Samtaler: ny privat, gruppe- og åpen samtale, deltakere og roller, gjester, varslingsnivå, favoritt, arkiver, forlat og slett, lobby, åpne samtaler | E, F | Alt i E og F virker mot din server |
 | **0.10** | Mer i chatten: avstemninger (se og stemme), oversikt over det som er delt (media, filer, lenker), søk i meldinger, videresend | D, E | |
 
-### Del C – Lyd- og videosamtaler (0.11–0.16)
+### Del C – Lyd- og videosamtaler (0.11–0.17)
 
 | Trinn | Innhold | Mockup | Ferdig når |
 |---|---|---|---|
@@ -229,17 +229,18 @@ Hvert trinn er en versjon (trinn N = 0.N). Rettelser blir 0.N.1, 0.N.2.
 | **0.12** | Lydsamtaler, én til én og i gruppe: bli med og forlat, ringing inn og ut (ngfd), øre eller høyttaler, nærhetssensor, demp | C, G | En samtale på 30 minutter uten brudd |
 | **0.13** | Video: fram- og bakkamera, ruter (C), den som snakker får ramme, liggende visning. *Bygget på vei A (21.12.2026): samtalesiden i nettvisningen, kamera og mikrofon gis automatisk til egen server, kameravalg i Settings, samtalelinje med Forlat, cover under samtale.* | C | |
 | **0.14** | Innlogging med QR-koden for et app-passord fra Nextcloud (Innstillinger > Sikkerhet): skann med kamera, les fra et bilde, eller lim inn nc://login/-lenken. Egen QR-leser (GPL), ingen fremmed bibliotek. *Lagt inn 21.12.2026 etter ønske; trinnene etter er flyttet ett ned.* | | Innlogging med QR-kode virker på telefonen |
-| **0.15** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |
-| **0.16** | Robusthet: bytte mellom wifi og mobil under samtalen, TURN, samtale i bakgrunnen, Bluetooth-headset | | **Stoppunkt 5:** samtale mens telefonen bytter nett |
+| **0.15** | Status «I møte» fra kalenderen i Nextcloud: Nextcloud 28 og nyere setter det når statusen hentes, så FjordMeet spør hvert 5. minutt (også i bakgrunnen) og viser «I møte» med kalenderikon. Valg i Innstillinger. Bare Nextcloud 28 og nyere. *Lagt inn 22.12.2026 etter ønske; trinnene etter er flyttet ett ned.* | | Statusen blir «I møte» når et møte i kalenderen begynner, og går bort når det slutter |
+| **0.16** | Se skjermdeling fra andre, rekk opp hånden, reaksjoner i samtalen, melding om opptak | C | |
+| **0.17** | Robusthet: bytte mellom wifi og mobil under samtalen, TURN, samtale i bakgrunnen, Bluetooth-headset | | **Stoppunkt 5:** samtale mens telefonen bytter nett |
 
-### Del D – Sailfish og ferdigstilling (0.17–1.0)
+### Del D – Sailfish og ferdigstilling (0.18–1.0)
 
 | Trinn | Innhold |
 |---|---|
-| **0.17** | Bruke Sailfish sin Nextcloud-konto (åpen kildekode fra 2025) som alternativ til egen innlogging. Flere kontoer |
-| **0.18** | Språk: norsk bokmål fra start, så finsk, svensk og tysk. Tilgjengelighet. Nettbrett-oppsett med samtaleliste og chat side om side |
-| **0.19** | Testing mot Nextcloud og Talk i Docker i GitHub Actions: logg inn, send, motta, filer |
-| **0.20** | Valgfritt: integrasjon med Meldinger-appen (commhistory), etter hva blizzz har lært |
+| **0.18** | Bruke Sailfish sin Nextcloud-konto (åpen kildekode fra 2025) som alternativ til egen innlogging. Flere kontoer |
+| **0.19** | Språk: norsk bokmål fra start, så finsk, svensk og tysk. Tilgjengelighet. Nettbrett-oppsett med samtaleliste og chat side om side |
+| **0.20** | Testing mot Nextcloud og Talk i Docker i GitHub Actions: logg inn, send, motta, filer |
+| **0.21** | Valgfritt: integrasjon med Meldinger-appen (commhistory), etter hva blizzz har lært |
 | **1.0** | Utgivelse i Chum og OpenRepos, med skjermbilder, beskrivelse og NOTICE |
 
 ---
