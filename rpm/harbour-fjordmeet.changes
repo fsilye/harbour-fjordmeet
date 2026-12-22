@@ -1,3 +1,11 @@
+* Tue Dec 22 2026 Frank Paul Silye 0.16-1
+- Schedule a meeting from a conversation (pull-up menu): title, day,
+  start, length, which of your calendars, everyone or chosen
+  participants, and a description. Talk puts the meeting in the calendar
+  with the conversation's call link and sends the invitations by email.
+  Needs Talk 21 (Nextcloud 31) and newer, and moderator rights in the
+  conversation.
+
 * Tue Dec 22 2026 Frank Paul Silye 0.15-1
 - In a meeting from the calendar: while your Nextcloud calendar has a
   meeting, your status is "In a meeting" with a calendar icon, on your

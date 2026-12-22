@@ -23,6 +23,7 @@
 #include "richtexthelper.h"
 #include "room.h"
 #include "participantsmodel.h"
+#include "calendars.h"
 #include "peoplemodel.h"
 #include "openconversationsmodel.h"
 #include "poll.h"
@@ -44,6 +45,7 @@ int main(int argc, char **argv) {
     qmlRegisterType<RichTextHelper>("FjordMeet", 1, 0, "RichTextHelper");
     qmlRegisterType<Room>("FjordMeet", 1, 0, "Room");
     qmlRegisterType<ParticipantsModel>("FjordMeet", 1, 0, "ParticipantsModel");
+    qmlRegisterType<Calendars>("FjordMeet", 1, 0, "Calendars");
     qmlRegisterType<PeopleModel>("FjordMeet", 1, 0, "PeopleModel");
     qmlRegisterType<OpenConversationsModel>("FjordMeet", 1, 0, "OpenConversationsModel");
     qmlRegisterType<Poll>("FjordMeet", 1, 0, "Poll");

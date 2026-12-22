@@ -4,6 +4,7 @@
 #ifndef FJORDMEET_ROOM_H
 #define FJORDMEET_ROOM_H
 
+#include <QDateTime>
 #include <QObject>
 #include <QVariantMap>
 
@@ -68,6 +69,17 @@ public:
     // name may be empty when invite names a group or team (its name is used)
     Q_INVOKABLE void createGroup(const QString &name, const QString &invite = QString(),
                                  const QString &source = QString());
+
+    // A meeting in the user's calendar for this conversation (0.16; Talk 21,
+    // feature "schedule-meeting", moderators): Talk makes the event, with
+    // the call link as its place, and invites by email. attendeeIds: the
+    // participants to invite; everyone when inviteAll. Title and
+    // description may be empty (Talk then takes the conversation's).
+    // actionDone("meeting") or actionFailed("meeting", detail), detail
+    // ending in Talk's reason: calendar, email, start, end or conversation
+    Q_INVOKABLE void scheduleMeeting(const QString &calendarUri, const QDateTime &start, const QDateTime &end,
+                                     const QString &title, const QString &description,
+                                     bool inviteAll, const QVariantList &attendeeIds);
 
 signals:
     void tokenChanged();

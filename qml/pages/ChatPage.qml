@@ -505,6 +505,15 @@ Page {
                 onClicked: page.openInfo()
             }
             MenuItem {
+                // Talk 21 (Nextcloud 31) and newer, for moderators (0.16)
+                visible: page.testMessages === 0 && page.moderator && account.hasFeature("schedule-meeting")
+                         && room.data.type !== 5
+                //: Chat pulley: put a meeting for this conversation in the calendar and invite the participants
+                text: qsTr("Schedule a meeting")
+                onClicked: pageStack.push(Qt.resolvedUrl("ScheduleMeetingPage.qml"),
+                                          { token: page.token, conversationName: page.displayName })
+            }
+            MenuItem {
                 visible: page.testMessages === 0
                 //: Chat pulley: search the messages of this conversation
                 text: qsTr("Search messages")

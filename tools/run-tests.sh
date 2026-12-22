@@ -8,7 +8,7 @@ set -e
 WORK=${1:?usage: tools/run-tests.sh <empty work dir>}
 . "$(dirname "$0")/../versions.env"
 mkdir -p "$WORK"
-cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp src/signalingformat.h src/signalingformat.cpp src/meterformat.h src/meterformat.cpp src/twemoji.h src/twemoji.cpp src/statusformat.h src/statusformat.cpp src/loginlink.h src/loginlink.cpp src/qrdecoder.h src/qrdecoder.cpp tests/*.cpp "$WORK/"
+cp src/store.h src/store.cpp src/messageformat.h src/messageformat.cpp src/filenames.h src/filenames.cpp src/ocs.h src/ocsform.cpp src/sharedformat.h src/sharedformat.cpp src/signalingformat.h src/signalingformat.cpp src/meterformat.h src/meterformat.cpp src/twemoji.h src/twemoji.cpp src/statusformat.h src/statusformat.cpp src/calendarformat.h src/calendarformat.cpp src/loginlink.h src/loginlink.cpp src/qrdecoder.h src/qrdecoder.cpp tests/*.cpp "$WORK/"
 cp -r tests/qr "$WORK/qr"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
@@ -35,6 +35,8 @@ $X g++ $F twemoji.cpp moc_twemoji.cpp twemoji_test.cpp -o twemoji_test $($X pkg-
 $X ./twemoji_test || rc=1
 $X g++ $F statusformat.cpp statusformat_test.cpp -o statusformat_test $($X pkg-config --cflags --libs Qt5Core)
 $X ./statusformat_test || rc=1
+$X g++ $F calendarformat.cpp calendarformat_test.cpp -o calendarformat_test $($X pkg-config --cflags --libs Qt5Core)
+$X ./calendarformat_test || rc=1
 $X g++ $F loginlink.cpp loginlink_test.cpp -o loginlink_test $($X pkg-config --cflags --libs Qt5Core)
 $X ./loginlink_test || rc=1
 $X g++ $F -O2 qrdecoder.cpp qrdecoder_test.cpp -o qrdecoder_test $($X pkg-config --cflags --libs Qt5Gui Qt5Core)

@@ -5,6 +5,7 @@
 #include "ocs.h"
 #include "syncengine.h"
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QLoggingCategory>
 
@@ -77,6 +78,41 @@ void Room::act(const QString &action, const QByteArray &verb, const QString &pat
             emit gone();
         else
             refresh();
+    });
+}
+
+void Room::scheduleMeeting(const QString &calendarUri, const QDateTime &start, const QDateTime &end,
+                           const QString &title, const QString &description,
+                           bool inviteAll, const QVariantList &attendeeIds)
+{
+    if (m_token.isEmpty())
+        return;
+    // JSON: Talk compares the attendee ids as numbers, which a form can't send
+    QJsonObject body {
+        { QStringLiteral("calendarUri"), calendarUri },
+        { QStringLiteral("start"), double(start.toMSecsSinceEpoch() / 1000) },
+        { QStringLiteral("end"), double(end.toMSecsSinceEpoch() / 1000) },
+    };
+    if (!title.trimmed().isEmpty())
+        body.insert(QStringLiteral("title"), title.trimmed());
+    if (!description.trimmed().isEmpty())
+        body.insert(QStringLiteral("description"), description.trimmed());
+    if (!inviteAll) {
+        QJsonArray ids;
+        for (const QVariant &id : attendeeIds)
+            ids.append(id.toInt());
+        body.insert(QStringLiteral("attendeeIds"), ids);
+    }
+    const QString action = QStringLiteral("meeting");
+    Ocs::sendJson(this, "POST", base() + QStringLiteral("/meeting"), body,
+                  [this, action](int status, const QJsonValue &, const QString &detail) {
+        if (!Ocs::ok(status)) {
+            qCInfo(lcRoom) << m_token << action << "failed" << detail;
+            emit actionFailed(action, detail);
+            return;
+        }
+        qCInfo(lcRoom) << m_token << action;
+        emit actionDone(action);
     });
 }
 

@@ -745,6 +745,12 @@
         <extracomment>Below the text field: the message is longer than the server allows. %1 length, %2 the most</extracomment>
         <translation>For lang: %1 av %2 tegn</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/ChatPage.qml" line="0"/>
+        <source>Schedule a meeting</source>
+        <extracomment>Chat pulley: put a meeting for this conversation in the calendar and invite the participants</extracomment>
+        <translation>Sett opp et møte</translation>
+    </message>
 </context>
 <context>
     <name>ConversationInfoPage</name>
@@ -2565,6 +2571,183 @@ Settings: notifications for new messages and calls</extracomment>
         <source>Perhaps in a meeting</source>
         <extracomment>User status set from the Nextcloud calendar: a meeting marked as tentative</extracomment>
         <translation>Kanskje i møte</translation>
+    </message>
+</context>
+<context>
+    <name>ScheduleMeetingPage</name>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>%1 min</source>
+        <extracomment>Meeting length in minutes; %1 is the number</extracomment>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>1 hour</source>
+        <extracomment>Meeting length: one hour</extracomment>
+        <translation>1 time</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>1½ hours</source>
+        <extracomment>Meeting length: one and a half hours</extracomment>
+        <translation>1½ time</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>%1 hours</source>
+        <extracomment>Meeting length in whole hours; %1 is the number</extracomment>
+        <translation>%1 timer</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>The meeting could not be put in this calendar. Choose another one.</source>
+        <extracomment>Scheduling a meeting failed: the calendar can&apos;t take it</extracomment>
+        <translation>Møtet kunne ikke legges i denne kalenderen. Velg en annen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Your Nextcloud account has no email address, which the invitation needs. Add one in Nextcloud&apos;s personal settings.</source>
+        <extracomment>Scheduling a meeting failed: the user has no email address in Nextcloud</extracomment>
+        <translation>Nextcloud-kontoen din har ingen e-postadresse, og den trengs for invitasjonen. Legg inn en under personlige innstillinger i Nextcloud.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>The start has already passed. Choose a later time.</source>
+        <extracomment>Scheduling a meeting failed: the start is in the past</extracomment>
+        <translation>Starttiden har allerede passert. Velg et senere tidspunkt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>The meeting must end after it starts.</source>
+        <extracomment>Scheduling a meeting failed: the end is before the start</extracomment>
+        <translation>Møtet må slutte etter at det begynner.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>A meeting can&apos;t be scheduled in this conversation.</source>
+        <extracomment>Scheduling a meeting failed: not possible in this conversation</extracomment>
+        <translation>Det kan ikke settes opp et møte i denne samtalen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Could not schedule the meeting (%1)</source>
+        <extracomment>Scheduling a meeting failed; %1 is the server&apos;s error</extracomment>
+        <translation>Kunne ikke sette opp møtet (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Meeting scheduled</source>
+        <extracomment>Notice after a meeting was put in the calendar and the invitations sent</extracomment>
+        <translation>Møtet er satt opp</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Schedule a meeting</source>
+        <extracomment>Title of the page for scheduling a meeting from a conversation</extracomment>
+        <translation>Sett opp et møte</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Title</source>
+        <extracomment>Schedule a meeting: the meeting&apos;s title</extracomment>
+        <translation>Tittel</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Day</source>
+        <extracomment>Schedule a meeting: the day</extracomment>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Start</source>
+        <extracomment>Schedule a meeting: when it starts</extracomment>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Length</source>
+        <extracomment>Schedule a meeting: how long it lasts</extracomment>
+        <translation>Varighet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Calendar</source>
+        <extracomment>Schedule a meeting: the user&apos;s calendar the meeting goes in</extracomment>
+        <translation>Kalender</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Fetching the calendars …</source>
+        <extracomment>Schedule a meeting: the calendars are being read</extracomment>
+        <translation>Henter kalenderne …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Could not read the calendars (%1)</source>
+        <extracomment>Schedule a meeting: reading the calendars failed; %1 is the error</extracomment>
+        <translation>Kunne ikke lese kalenderne (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>You have no calendar in Nextcloud that you can write in.</source>
+        <extracomment>Schedule a meeting: the user has no calendar to put the meeting in</extracomment>
+        <translation>Du har ingen kalender i Nextcloud som du kan skrive i.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Invite</source>
+        <extracomment>Schedule a meeting: who gets an invitation</extracomment>
+        <translation>Inviter</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Invitations go by email to participants with an email address in Nextcloud.</source>
+        <extracomment>Schedule a meeting: footnote about invitations</extracomment>
+        <translation>Invitasjonene sendes på e-post til deltakere som har e-postadresse i Nextcloud.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Everyone in the conversation</source>
+        <extracomment>Schedule a meeting: invite everyone in the conversation</extracomment>
+        <translation>Alle i samtalen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Chosen participants</source>
+        <extracomment>Schedule a meeting: choose who is invited</extracomment>
+        <translation>Valgte deltakere</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Description</source>
+        <extracomment>Schedule a meeting: optional text for the invitation</extracomment>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Description (optional)</source>
+        <extracomment>Schedule a meeting: placeholder of the description</extracomment>
+        <translation>Beskrivelse (valgfri)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Scheduling …</source>
+        <extracomment>Schedule a meeting: put it in the calendar and send the invitations</extracomment>
+        <translation>Setter opp …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>Schedule</source>
+        <extracomment>Schedule a meeting: put it in the calendar and send the invitations</extracomment>
+        <translation>Sett opp</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ScheduleMeetingPage.qml" line="0"/>
+        <source>The start has already passed.</source>
+        <extracomment>Schedule a meeting: the chosen start has passed</extracomment>
+        <translation>Starttiden har allerede passert.</translation>
     </message>
 </context>
 </TS>

@@ -58,6 +58,8 @@ add_executable(harbour-fjordmeet
     src/openconversationsmodel.h
     src/participantsmodel.cpp
     src/participantsmodel.h
+    src/calendars.h
+    src/calendarformat.h
     src/peoplemodel.cpp
     src/poll.cpp
     src/poll.h
@@ -69,6 +71,8 @@ add_executable(harbour-fjordmeet
     src/ringer.cpp
     src/ringer.h
     src/room.cpp
+    src/calendars.cpp
+    src/calendarformat.cpp
     src/sharedformat.cpp
     src/signaling.cpp
     src/signaling.h

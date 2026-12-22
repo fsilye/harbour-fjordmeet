@@ -4,6 +4,7 @@
 #ifndef FJORDMEET_OCS_H
 #define FJORDMEET_OCS_H
 
+#include <QJsonObject>
 #include <QJsonValue>
 #include <QObject>
 #include <QString>
@@ -31,6 +32,11 @@ QString part(const QString &text);
 using Done = std::function<void(int status, const QJsonValue &data, const QString &detail)>;
 void send(QObject *context, const QByteArray &verb, const QString &path,
           const QVariantMap &params, Done done);
+
+// The same with a JSON body, for parameters a form can't carry: numbers
+// that must stay numbers, an empty list, null (0.16)
+void sendJson(QObject *context, const QByteArray &verb, const QString &path,
+              const QJsonObject &body, Done done);
 
 inline bool ok(int status) { return status >= 200 && status < 300; }
 

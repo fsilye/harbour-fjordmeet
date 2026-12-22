@@ -13,15 +13,33 @@
 
 namespace Ocs {
 
+namespace {
+void sendBody(QObject *context, const QByteArray &verb, const QString &path,
+              const QByteArray &body, const QString &type, Done done);
+}
+
 void send(QObject *context, const QByteArray &verb, const QString &path,
           const QVariantMap &params, Done done)
+{
+    sendBody(context, verb, path, form(params), QStringLiteral("application/x-www-form-urlencoded"), done);
+}
+
+void sendJson(QObject *context, const QByteArray &verb, const QString &path,
+              const QJsonObject &body, Done done)
+{
+    sendBody(context, verb, path, QJsonDocument(body).toJson(QJsonDocument::Compact),
+             QStringLiteral("application/json"), done);
+}
+
+namespace {
+void sendBody(QObject *context, const QByteArray &verb, const QString &path,
+              const QByteArray &body, const QString &type, Done done)
 {
     Account *account = Account::current();
     if (!account || !account->loggedIn()) {
         done(0, QJsonValue(), QStringLiteral("not logged in"));
         return;
     }
-    const QByteArray body = form(params);
     QString target = path;
     if (verb == "GET" && !body.isEmpty())
         target += (path.contains(QLatin1Char('?')) ? QLatin1Char('&') : QLatin1Char('?')) + QString::fromLatin1(body);
@@ -33,7 +51,7 @@ void send(QObject *context, const QByteArray &verb, const QString &path,
         reply = account->network()->sendCustomRequest(request, verb);
     } else {
         // Qt 5.6 takes a body for custom verbs only as a device
-        request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
+        request.setHeader(QNetworkRequest::ContentTypeHeader, type);
         QBuffer *buffer = new QBuffer;
         buffer->setData(body);
         buffer->open(QIODevice::ReadOnly);
@@ -60,6 +78,7 @@ void send(QObject *context, const QByteArray &verb, const QString &path,
         }
         done(status, data, detail);
     });
+}
 }
 
 }
