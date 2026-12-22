@@ -449,6 +449,24 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/CallPage.qml" line="0"/>
+        <source>connecting…</source>
+        <extracomment>Call bar while FjordMeet looks for the join button in Talk&apos;s page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallPage.qml" line="0"/>
+        <source>joining…</source>
+        <extracomment>Call bar after FjordMeet pressed the join button in Talk&apos;s page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallPage.qml" line="0"/>
+        <source>tap the call button in the page</source>
+        <extracomment>Call bar: FjordMeet could not join; the user taps Talk&apos;s own button</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../qml/pages/CallPage.qml" line="211"/>
         <source>Tap ▶ to measure · tap here for the results</source>
         <extracomment>Call test bar before measuring: tap play to start</extracomment>

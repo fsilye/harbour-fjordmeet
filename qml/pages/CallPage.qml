@@ -70,7 +70,7 @@ WebViewPage {
         var devices = request.devices || {}
         var origin = page.host(request.origin)
         if (origin === "" || origin !== page.host(account.server)) {
-            console.log("call: devices refused for", request.origin)
+            console.warn("call: devices refused for", request.origin)
             request.rejected()
             return
         }
@@ -78,33 +78,16 @@ WebViewPage {
         if ("microphone" in devices)
             choices.microphone = 0
         // Also in an audio call: Talk asks for both, and keeps the camera
-        // off itself (setVideoChoice)
+        // off itself (the camera choice in pressJoin)
         if ("camera" in devices)
             choices.camera = page.cameraIndex(devices.camera)
-        console.log("call: devices", JSON.stringify(devices), "->", JSON.stringify(choices))
+        console.warn("call: devices", JSON.stringify(devices), "->", JSON.stringify(choices))
         if (Object.keys(choices).length === 0) {
             request.rejected()
             return
         }
         request.choices = choices
         request.accepted()
-    }
-
-    // Talk's page reads this when the call is joined: an audio call starts
-    // with the camera off, a video call with it on. The key is the page's
-    // storage name ("talk" scope, persistent) in the two forms it has had
-    function setVideoChoice() {
-        var script = "(function(token, off) {"
-                + " var keys = ['nextcloud_per_' + btoa('talk') + '_videoDisabled_' + token,"
-                + " 'nextcloud_per_talk_videoDisabled_' + token];"
-                + " for (var i = 0; i < keys.length; i++) {"
-                + " if (off) localStorage.setItem(keys[i], 'true'); else localStorage.removeItem(keys[i]); }"
-                + " return off; })(" + JSON.stringify(page.token) + ", " + (page.video ? "false" : "true") + ")"
-        web.runJavaScript(script, function(result) {
-            console.log("call: camera off at the start:", result)
-        }, function(error) {
-            console.log("call: could not set the camera choice:", error)
-        })
     }
 
     // Who is in the call: me (joining) and the others (ringing)
@@ -114,56 +97,70 @@ WebViewPage {
         onCountChanged: {
             if (othersInCall > 0)
                 page.answered = true
-            if (meInCall && page.joining) {
-                console.log("call: in the call")
+            if (meInCall && page.joinState !== "joined") {
+                console.warn("call: in the call")
                 page.joining = false
+                page.joinState = "joined"
             }
         }
     }
 
     Timer {
+        // Also after giving up: joining by hand in the page shows too
         interval: page.joining ? 2000 : 3000
         repeat: true
-        running: page.ringing || page.joining
+        running: page.ringing || (!page.testBar && page.joinState !== "joined")
         onTriggered: participants.refresh()
     }
 
-    // Pressing Talk's join buttons: from the page being loaded until we
-    // are in the call, at most a minute. The buttons are found by their
-    // class names in the page ("join-call", in the top bar and in the
-    // media settings window); "none" means the page has none now (still
-    // loading, or the login page)
-    property bool joining: false
+    // Pressing Talk's join buttons, from the start until we are in the
+    // call, at most 90 s (0.14.4: no longer waiting for the web view's
+    // "loaded", which may not come). Each second one script: the camera
+    // choice (Talk's page reads videoDisabled_<token> when it joins: an
+    // audio call starts with the camera off), then the join button in the media settings
+    // window, else the one in the top bar (at most every 5 s, as the
+    // window may be on its way). The buttons are found by their class
+    // name in the page ("join-call"); "none" lists the buttons that look
+    // like call buttons, for the log
+    property bool joining: !testBar
     property int joinTries: 0
     property real lastTopClick: 0
+    property string joinState: "loading" // loading, pressed, joined, failed
     function pressJoin() {
-        var script = "(function() {"
-                + " function usable(b) { return b && b.tagName === 'BUTTON' && !b.disabled && b.offsetParent !== null; }"
-                + " var m = document.querySelector('.media-settings button.join-call');"
-                + " if (usable(m)) { m.click(); return 'media'; }"
-                + " var all = document.querySelectorAll('button.join-call, .join-call-actions--split button');"
-                + " for (var i = 0; i < all.length; i++) {"
-                + " if (all[i].closest && all[i].closest('.media-settings')) continue;"
-                + " if (usable(all[i])) return 'top'; }"
-                + " return 'none'; })()"
+        var allowTop = Date.now() - page.lastTopClick >= 5000
+        var script = "(function(token, off, allowTop) {"
+                + " try { var keys = ['nextcloud_per_' + btoa('talk') + '_videoDisabled_' + token,"
+                + " 'nextcloud_per_talk_videoDisabled_' + token];"
+                + " for (var k = 0; k < keys.length; k++) {"
+                + " if (off) localStorage.setItem(keys[k], 'true'); else localStorage.removeItem(keys[k]); }"
+                + " } catch (e) {}"
+                + " function usable(b) { return b && !b.disabled && (b.offsetWidth > 0 || b.offsetHeight > 0); }"
+                + " var m = document.querySelectorAll('.media-settings button.join-call, .media-settings .join-call button');"
+                + " for (var i = 0; i < m.length; i++) if (usable(m[i])) { m[i].click(); return 'media'; }"
+                + " var all = document.querySelectorAll('button.join-call, .join-call button, .join-call-actions--split button');"
+                + " for (var j = 0; j < all.length; j++) {"
+                + " var b = all[j];"
+                + " if (b.closest && b.closest('.media-settings')) continue;"
+                + " if (usable(b)) { if (allowTop) { b.click(); return 'top'; } return 'wait'; } }"
+                + " var seen = [], buttons = document.querySelectorAll('button');"
+                + " for (var n = 0; n < buttons.length && seen.length < 6; n++) {"
+                + " var d = (String(buttons[n].className) + ' ' + (buttons[n].getAttribute('aria-label') || '')).toLowerCase();"
+                + " if (d.indexOf('call') >= 0) seen.push(d.replace(/\\s+/g, ' ').trim()); }"
+                + " return 'none ' + document.readyState + ' ' + location.pathname + ' buttons ' + buttons.length + ' [' + seen.join(' | ') + ']';"
+                + " })(" + JSON.stringify(page.token) + ", " + (page.video ? "false" : "true") + ", " + allowTop + ")"
         web.runJavaScript(script, function(result) {
+            result = String(result)
             if (result === "top") {
-                var now = Date.now()
-                if (now - page.lastTopClick < 5000)
-                    return // the media settings window may be on its way
-                page.lastTopClick = now
-                web.runJavaScript("(function() {"
-                        + " var all = document.querySelectorAll('button.join-call, .join-call-actions--split button');"
-                        + " for (var i = 0; i < all.length; i++) {"
-                        + " var b = all[i];"
-                        + " if (b.closest && b.closest('.media-settings')) continue;"
-                        + " if (!b.disabled && b.offsetParent !== null) { b.click(); return true; } }"
-                        + " return false; })()")
+                page.lastTopClick = Date.now()
+                page.joinState = "pressed"
+            } else if (result === "media") {
+                page.joinState = "pressed"
             }
-            if (result !== "none" || page.joinTries % 10 === 0)
-                console.log("call: join button", result, "try", page.joinTries)
+            if (result !== "wait" && (result.indexOf("none") !== 0 || page.joinTries % 10 === 1))
+                console.warn("call: join", page.joinTries, result)
         }, function(error) {
-            console.log("call: could not look for the join button:", error)
+            if (page.joinTries % 10 === 1)
+                console.warn("call: join script failed:", error)
         })
     }
 
@@ -172,8 +169,9 @@ WebViewPage {
         repeat: true
         running: page.joining
         onTriggered: {
-            if (++page.joinTries > 60) {
-                console.log("call: not in the call after a minute; join in the page")
+            if (++page.joinTries > 90) {
+                console.warn("call: not in the call after 90 s; join in the page")
+                page.joinState = "failed"
                 page.joining = false
                 return
             }
@@ -210,7 +208,7 @@ WebViewPage {
     Timer {
         interval: 1000
         repeat: true
-        running: !page.testBar
+        running: !page.testBar && page.joinState === "joined"
         onTriggered: page.seconds++
     }
 
@@ -261,7 +259,17 @@ WebViewPage {
             truncationMode: TruncationMode.Fade
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.highlightColor
-            text: (page.video ? "🎥 " : "📞 ") + page.displayName + " · " + page.duration(page.seconds)
+            text: (page.video ? "🎥 " : "📞 ") + page.displayName + " · "
+                  + (page.joinState === "loading"
+                     //: Call bar while FjordMeet looks for the join button in Talk's page
+                     ? qsTr("connecting…")
+                     : page.joinState === "pressed"
+                       //: Call bar after FjordMeet pressed the join button in Talk's page
+                       ? qsTr("joining…")
+                       : page.joinState === "failed"
+                         //: Call bar: FjordMeet could not join; the user taps Talk's own button
+                         ? qsTr("tap the call button in the page")
+                         : page.duration(page.seconds))
         }
 
         BackgroundItem {
@@ -367,15 +375,6 @@ WebViewPage {
             bottom: parent.bottom
         }
         url: account.server + "/index.php/call/" + page.token
-        onLoadedChanged: {
-            if (!loaded)
-                return
-            page.setVideoChoice()
-            if (!page.testBar && !participants.meInCall) {
-                page.joinTries = 0
-                page.joining = true
-            }
-        }
         popupProvider: PopupProvider {
             webrtcPermissionPopup: devicesRequest
         }
